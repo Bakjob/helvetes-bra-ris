@@ -18,7 +18,10 @@ formatet) — se [[../03-felsokning/hyprland-lua-migration]] för status och kä
 - `keybinds.lua` — alla keybindings, inkl. `XF86PowerOff` → `power-button.sh`
   (2026-09-15/18, se [[../02-beslut/changelog]]) och skärmdump →
   `screenshot.sh` (2026-09-18).
-- `rules.lua` — fönsterregler.
+- `rules.lua` — fönsterregler. Överst `suppress-maximize-events` (2026-12-07):
+  ignorerar maximize-önskemål från appar, annars öppnas kitty maximerad och täcker
+  grannen i stället för att tilas bredvid. Fanns i standardconfigen, föll bort i
+  Lua-flytten.
 - `autostart.lua` — vad som startar vid `hyprland.start`: `hyprpaper`
   (wallpaper, ersatte `swaybg` 2026-09-14), `hyprctl setcursor Adwaita 24`,
   `hypridle`, `hyprsunset` (blåljusfilter, ny 2026-09-18),

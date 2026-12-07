@@ -2,6 +2,13 @@
 
 Nyast överst.
 
+## 2026-12-07 — Nya fönster tilas igen i stället för att maximeras
+
+Super+Enter öppnade kitty ovanpå Claude-fönstret. Orsak: kitty bad om att bli
+maximerad, och Hyprland gjorde som den sa. Lade tillbaka standardregeln
+`suppress_event = "maximize"` för alla fönster i `hypr/rules.lua`, se
+[[../01-appar/hyprland]]. Testat: kitty hamnar på höger halva.
+
 ## 2026-10-09 — Skärmeffekter med galleri
 
 Jakob ville ha alla föreslagna shaders som inställningar med förhandsvisning.
