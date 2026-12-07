@@ -1,3 +1,12 @@
+-- Ignorera maximize-önskemål från appar (t.ex. kitty). Annars öppnas nya
+-- fönster maximerade och täcker grannen i stället för att tilas bredvid.
+-- Regeln finns i Hyprlands standardconfig men föll bort i Lua-flytten.
+hl.window_rule({
+    name = "suppress-maximize-events",
+    match = { class = ".*" },
+    suppress_event = "maximize",
+})
+
 hl.window_rule({
     match = {
         class = "^(Rofi)$",
