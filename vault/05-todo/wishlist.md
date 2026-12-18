@@ -78,3 +78,21 @@ Hittat vid en genomgång av hela repot. Jakob valde vilka punkter som skulle gö
       README saknar spicetify/wallust/systemd.
 - [ ] Stör ej-brickan i eww synkas aldrig mot swayncs faktiska läge.
 - [x] (klart 2026-10-09) `gpu.sh` kör `intel_gpu_top` i 4 s av varje 8 s-intervall.
+
+## Genomgång 2026-12-18 (Opus) — förslag, inte åtgärdat än
+
+- [ ] Rofi-regeln i `hypr/rules.lua` (`class Rofi`, opacitet 0.82) är död:
+      rofi 2.1.2 är en layer-yta, inte ett fönster. Byt till en layer-regel
+      på namnrymden `rofi`, eller ta bort den.
+- [ ] Stör ej-brickan i systemmenyn (`dnd_active`) läses aldrig från swaync.
+      Inställningspanelen (`s_dnd`) läser rätt läge. Låt båda använda samma variabel.
+- [ ] hypridle försätter datorn i vila efter 20 min även på laddare. Förslag: vila
+      bara på batteri (kolla `/sys/class/power_supply/ADP1/online`).
+- [ ] waybar, swaync, eww och hypridle startas en gång i `autostart.lua` och
+      startas inte om om de kraschar.
+- [ ] Touchscreen: inga "Wrong input report length" under kärna 7.3.6 (0 träffar
+      2026-12-18). Felet kan vara fixat uppströms. Testa pekskärmen innan
+      kärnprojektet ovan påbörjas.
+- [ ] Vaulten säger fortfarande kärna `6.19.8-arch1-3-surface`, men datorn kör `7.3.6-arch1-1-surface`.
+- [ ] 71 paketuppdateringar väntar och det finns 4 föräldralösa paket (granite7,
+      hyprwayland-scanner, lua54, rust). Kolla att lua54 inte behövs av lua-configen innan något tas bort.
