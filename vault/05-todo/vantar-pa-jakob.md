@@ -7,8 +7,8 @@ punkten är klar, eller flytta den till [[../02-beslut/changelog]] med datum.
 
 ## Aktivt öppna
 
-- **Rofi-blur gäller först efter `hyprctl reload` eller nästa inloggning**
-  (2026-12-19). Öppna rofi efteråt och kolla att det ser bra ut med blur bakom.
+- **Titta på rofi med blur** (2026-12-19). `hyprctl reload` är kört (inga
+  configfel), så regeln gäller nu. Öppna rofi och kolla att det ser bra ut med blur bakom.
 - **Testa Stör ej i systemmenyn** (2026-12-19): slå på Stör ej i swaync eller
   i inställningspanelen och öppna systemmenyn. Brickan ska visa samma läge.
 
