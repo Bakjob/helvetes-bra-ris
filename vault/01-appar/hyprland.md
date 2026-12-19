@@ -38,7 +38,7 @@ körs som systemd --user-tjänster med `Restart=on-failure`, så att de startas
 om om de kraschar. Före 2026-12-19 startades de en gång med `exec_cmd` och var
 borta om de dog.
 - Paketens egna enheter används (`/usr/lib/systemd/user/`; wob via `wob.socket`).
-  eww och ac-sound-watch har egna i `systemd/user/`, symlinkade en och en till
+  eww, quickshell, ac-sound-watch och cliphist har egna i `systemd/user/`, symlinkade en och en till
   `~/.config/systemd/user/`.
 - Ingen enhet är **enabled**. `scripts/session-ctl.sh start` startar dem från
   `autostart.lua`, efter att Hyprland är uppe, och importerar Wayland-miljön först.

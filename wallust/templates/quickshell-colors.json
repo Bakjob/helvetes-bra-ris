@@ -1,0 +1,13 @@
+{
+  "_info": "Genererad av wallust (eller kopierad fran wallust/anchor/ for ankarbilden). Redigera inte quickshell/colors.json for hand - kallan ar wallust/templates/quickshell-colors.json. Se vault/04-tema/dynamiskt-tema.md.",
+  "bg":      "{{background}}",
+  "surface": "{{ background | lighten(0.12) }}",
+  "fg":      "{{foreground}}",
+  "fgDim":   "{{ foreground | darken(0.35) }}",
+  "accent":  "{{ color3 | saturate(-0.5) | darken(0.05) }}",
+  "accent2": "{{ color4 | saturate(-0.5) | darken(0.05) }}",
+  "green":   "{{ color2 | saturate(-0.5) | blend('8a9a5b') }}",
+  "red":     "{{ color1 | saturate(-0.5) }}",
+  "border":  "{{color8}}",
+  "hover":   "{{ background | lighten(0.2) }}"
+}

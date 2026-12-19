@@ -13,7 +13,8 @@ egna färger, **utom** en vald ankarbild som alltid behåller den handgjorda
   [[../02-beslut/changelog]] — het ursprungligen `vårskog-1.jpg`, jag gissade
   fel årstid).
 - **Vilka appar som får dynamiska färger just nu:** waybar, kitty, rofi,
-  swaync, Hyprlands kantfärger, eww-menyerna (sedan 2026-10-09). **Inte**
+  swaync, Hyprlands kantfärger, eww-menyerna (sedan 2026-10-09), Quickshell-panelerna
+  (sedan 2026-12-19, `quickshell/colors.json`). **Inte**
   (ännu): wlogout, hyprlock, btop, fastfetch, starship, cava, wob. Hyprlock
   hålls medvetet statiskt, Jakob vill inte riskera att låsskärmen går sönder.
 - **Intervall:** klockstyrt, varje heltimme (`OnCalendar=hourly`) — ändrat
@@ -84,6 +85,8 @@ Varje körning:
      notishistoriken varje timme, och processerna hamnade i
      `wallpaper-cycle.service`s cgroup.
    - `eww`: läser om `colors.scss` själv när filen ändras.
+   - `quickshell`: bevakar `colors.json` (`FileView` med `watchChanges`) och
+     tonar över till de nya färgerna, se [[../01-appar/quickshell]].
    - `rofi`: **ingenting**, läser sina filer vid varje ny körning.
    - `kitty`: **ingenting automatiskt** — öppna fönster behåller sina färger
      tills de stängs (eller `ctrl+shift+f5` manuellt), nya fönster får de

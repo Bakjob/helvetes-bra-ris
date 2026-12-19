@@ -1,0 +1,13 @@
+{
+  "_info": "Genererad av wallust (eller kopierad fran wallust/anchor/ for ankarbilden). Redigera inte quickshell/colors.json for hand - kallan ar wallust/templates/quickshell-colors.json. Se vault/04-tema/dynamiskt-tema.md.",
+  "bg":      "#17211a",
+  "surface": "#333724",
+  "fg":      "#ece3c6",
+  "fgDim":   "#93a08c",
+  "accent":  "#d4a24a",
+  "accent2": "#8a9a5b",
+  "green":   "#adbc80",
+  "red":     "#c1543f",
+  "border":  "#404437",
+  "hover":   "#495034"
+}

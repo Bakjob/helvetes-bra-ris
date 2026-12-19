@@ -1,0 +1,137 @@
+# Quickshell
+
+Paneler i QML som ersätter eww-panelerna en i taget. Projektet, faserna och
+skälen finns i [[../05-todo/quickshell-projekt]]. Version 0.3.2 (`extra`).
+`quickshell/` är symlinkad till `~/.config/quickshell`, så `qs` utan argument
+kör den.
+
+## Struktur
+
+```
+quickshell/
+  shell.qml          en rad per panel + MenuIpc
+  colors.json        från wallust (gitignorerad)
+  components/        Theme, Colors, Menus (singletons) och designkomponenterna
+    qmldir           en rad per komponent
+  panels/            en fil per panel (Demo.qml i dag)
+    qmldir           en rad per panel
+```
+
+**Ny panel:** skapa `panels/Namn.qml` med `MenuPanel` som rot, lägg till
+`Namn 1.0 Namn.qml` i `panels/qmldir` och `Namn {}` i `shell.qml`. Öppnas med
+`qs ipc call menus toggle <name>`. Explicita `qmldir`-filer behövs. Utan dem
+genererar Quickshell egna, men då hittar qmllint inte våra singletons.
+
+## Starta, stoppa, styra
+
+- Tjänst: `systemd/user/quickshell.service` (`quickshell -n`, `Restart=on-failure`),
+  symlinkad till `~/.config/systemd/user/`. Den startas av
+  `hypr/scripts/session-ctl.sh` som de andra tjänsterna (`start|stop|restart quickshell`) och
+  hoppas över om Quickshell inte är installerat. Se [[hyprland]].
+- IPC (`components/MenuIpc.qml`):
+  - `qs ipc call menus toggle <namn>`, `open <namn>`, `close`
+  - `qs ipc call menus current` ger namnet på den öppna panelen (tomt om ingen)
+  - `qs ipc call menus list` listar registrerade paneler
+  En okänd panel ger en varning i loggen och inget annat.
+- IPC går per Wayland-display: `qs ipc` hittar bara instanser på samma
+  `WAYLAND_DISPLAY`. Från waybar och skript i sessionen är det automatiskt rätt.
+- Loggar: `journalctl --user -u quickshell` eller `qs log`.
+
+## Färger
+
+`components/Colors.qml` (singleton) läser `quickshell/colors.json` med
+`FileView` + `watchChanges` och tonar över till nya färger på 700 ms när temat
+byts. Filen skrivs av wallust från `wallust/templates/quickshell-colors.json`, eller
+kopieras från `wallust/anchor/quickshell-colors.json` för ankarbilden av
+`wallpaper-cycle.sh`, se [[../04-tema/dynamiskt-tema]]. Om filen saknas eller
+är trasig gäller Svensk skog-värdena som står i `Colors.qml`, och ogiltiga
+värden (inte `#rrggbb`) hoppas över ett och ett.
+
+Roller: `bg`, `surface` (Yta), `fg`, `fgDim`, `accent` (guld), `accent2`
+(mossgrön), `green`, `red`, `border` (bara kanter), `hover`. Samma mappning som
+eww plus `surface` och `accent2`, se [[../04-tema/svensk-skog-palett]].
+
+## Design: komponenterna (fas 0)
+
+Jakob ville ha "mer pizzazz" än eww men samma tema. Alla paneler byggs av de
+här komponenterna, så de får samma känsla. Mått och tider ändras på ett ställe:
+`Theme.qml`.
+
+| Komponent | Vad | Viktigaste API |
+|---|---|---|
+| `Theme` (singleton) | tider, easing, radier, mellanrum, typsnitt | `fast` 140, `normal` 240, `slow` 420, `themeFade` 700; `radiusPanel/Card/Tile/Small`; `xs sm md lg xl`; `panelWidth` 340; `barGap` 44; `font`, `iconFont`; `textSmall/Normal/Title/Big` |
+| `Colors` (singleton) | dynamiska färger, se ovan | `Colors.accent` osv. |
+| `Menus` (singleton) | vilken panel som är öppen (en i taget) | `current`, `names`, `open(n)`, `close()`, `toggle(n)` |
+| `MenuIpc` | `IpcHandler` med target `menus` | läggs en gång i `shell.qml` |
+| `MenuPanel` | panelramen (rot i varje panel) | `name` (krävs), `rightOffset` (avstånd från högerkanten), `contentWidth`; barnen läggs i en kolumn, `width: parent.width` |
+| `Card` | rundat kort, barnen i en kolumn | `padding`, `interactive`, `hovered`, `clicked()` |
+| `Tile` | bricka/toggle | `glyph`, `title`, `subtitle`, `checked`, `toggled()` |
+| `Slider` | reglage 0–1 med procent | `value`, `glyph`, `showValue`, `step`, `moved(v)`, `iconClicked()` |
+| `ProgressBar` | stapel 0–1 | `value`, `barColor`, `shimmer`, `warnBelow`, `warnAbove`, `thickness` |
+| `Header` | panelrubrik med ikonbubbla | `glyph`, `title`, `subtitle`; barn läggs till höger |
+| `IconRow` | listrad | `glyph`, `text`, `value`, `active`, `interactive`, `clicked()` |
+| `Icon` | Nerd Font-glyf | `glyph`, `size`, `color` |
+
+**Principer:**
+- `Tile` och `Slider` ändrar inte sitt eget värde. De skickar `toggled()` /
+  `moved(v)`, och panelen sätter värdet från källan (UPower, PipeWire …), så
+  att de alltid visar sanningen. Undantag: medan man drar följer reglaget musen.
+- Panelramen: glider ner 14 px, skalas från 0,94 och tonas in med lite
+  fjädring (`OutBack`). Ut går snabbare och rakt (`InCubic`). Mjuk skugga
+  (`RectangularShadow`), en svag ljusning uppifrån och en guldglans längs
+  överkanten. Kort: ljusare vid hover och trycks ihop lite. Bricka: guldfylld när
+  den är på, ikonen studsar vid byte. Reglage: spåret blir tjockare och knoppen
+  växer vid hover, med en gloria när man drar. Stapel: glider till nytt värde,
+  med ett ljussvep om `shimmer` (t.ex. när batteriet laddar). Listrad: en
+  guldmarkering växer fram från vänster.
+
+## Stäng när man klickar utanför
+
+`MenuPanel` har en `HyprlandFocusGrab` på panelfönstret. Ett klick utanför
+släpper greppet, och panelen stänger sig (`Menus.closedOutside`). Esc stänger
+också. Det behövs ingen helskärmsyta som fångar klick, vilket är bra, eftersom
+blur på en sådan yta täcker hela skärmen (samma problem som swaync-notiserna,
+se `hypr/rules.lua`).
+
+**Waybar-fällan:** klickar man på waybar-ikonen för en öppen panel stänger
+greppet panelen först, och direkt efter kommer waybars `toggle`, som skulle
+öppna den igen. `Menus.toggle` ignorerar därför en toggle av samma panel inom
+350 ms efter en sådan stängning. Det är inte testat live än.
+
+## Hyprland
+
+`hypr/rules.lua` har en layer-regel för namnrymden `quickshell-menu`:
+`blur = true`, `ignore_alpha = 0.5` (fönstret är större än panelen för att
+få plats med skuggan, och utan gränsen blurras hela rektangeln, även
+skuggkanten) och `no_anim = true` (panelerna har egna animationer). Fälten är
+kontrollerade med `--verify-config`, och ett påhittat fält ger fel, så de är
+riktiga.
+
+## Hur det är testat (fas 0)
+
+- `scripts/check.sh` kör Qt6:s qmllint (`/usr/lib/qt6/bin/qmllint`) på all QML.
+  **Obs:** `/usr/bin/qmllint` är Qt5:s och säger "ok" till allt. Qmllint ger
+  kvarvarande varningar om `PanelWindow`, `margins` och `Quickshell.Hyprland`.
+  De beror på att qmllint inte förstår Quickshells typer, inte på fel i configen.
+  qmllint fångar bara syntaxfel. Ett riktigt fel (Behavior på en `readonly`-egenskap)
+  syntes först när Quickshell körde configen.
+- Configen provkördes headless: en kopia i scratch, `QT_QPA_PLATFORM=offscreen`,
+  utan `WAYLAND_DISPLAY`/`HYPRLAND_INSTANCE_SIGNATURE`, så att den inte kunde
+  nå skärmen. `PanelWindow` kräver Wayland, så kopian hade `FloatingWindow`
+  i stället. Allt laddade utan fel. IPC (`list`, `toggle`, `open`, `close`,
+  `current`, okänd panel) fungerade, och colors.json byttes live (ogiltigt värde
+  hoppades över). Demo-panelen renderades till PNG och såg rätt ut.
+- **Inte testat:** den riktiga `PanelWindow` på skärmen (läge, blur, skugga,
+  mask), `HyprlandFocusGrab` och waybar-fällan, hover/drag med riktig mus.
+
+## Kända saker
+
+- Quickshell varnar vid start: paketet är byggt mot Qt 6.12.0 men systemet har
+  6.12.1, "likely to cause crashes". Det är en paketeringsfråga i Arch (en
+  ombyggnad kommer normalt snart). `Restart=on-failure` startar om tjänsten om
+  den kraschar. Håll ett öga på `journalctl --user -u quickshell`.
+
+## Demo-panelen
+
+`panels/Demo.qml` visar alla komponenter med påhittade värden:
+`qs ipc call menus toggle demo`. Den tas bort i fas 5.

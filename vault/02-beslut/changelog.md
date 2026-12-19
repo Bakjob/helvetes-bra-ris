@@ -2,6 +2,26 @@
 
 Nyast överst.
 
+## 2026-12-19 — Quickshell fas 0: grund och designkomponenter
+
+- Jakob installerade quickshell 0.3.2. `quickshell/` finns nu i repot,
+  symlinkad till `~/.config/quickshell`, med panelramen (`MenuPanel`), kort,
+  bricka, reglage, stapel, rubrik, listrad och `Theme`/`Colors`/`Menus`
+  som singletons, en IPC-ingång för alla paneler (`qs ipc call menus toggle <namn>`)
+  och en demo-panel. Se [[../01-appar/quickshell]].
+- Färgerna kommer från wallust: en ny mall som skriver `quickshell/colors.json`
+  och ett nytt ankare, och `wallpaper-cycle.sh` kopierar ankaret. Quickshell
+  bevakar filen och tonar över live.
+- "Stäng när man klickar utanför" görs med `HyprlandFocusGrab` i stället för en
+  helskärmsyta, så att blur inte täcker hela skärmen. Ett tidsfönster på 350 ms
+  hindrar att ett klick på waybar-ikonen stänger och direkt öppnar panelen igen.
+- Ny `quickshell.service`, i `ALL` i `session-ctl.sh`, och en layer-regel med
+  blur (`ignore_alpha = 0.5`, för skuggkanten) och `no_anim` i `hypr/rules.lua`.
+- `scripts/check.sh` kör nu Qt6:s qmllint på QML-filerna. `/usr/bin/qmllint` är
+  Qt5:s och godkänner allt. Ett riktigt fel syntes först när configen provkördes
+  headless, så en provkörning behövs utöver qmllint.
+- Quickshell är inte startat i sessionen än. Det väntar på Jakobs ok.
+
 ## 2026-12-19 — Urklippshistoriken igång; Quickshell ska ersätta eww
 
 - Jakob installerade cliphist. `cliphist.service` startades med `session-ctl.sh

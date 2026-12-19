@@ -55,3 +55,14 @@ hl.layer_rule({
     blur = true,
 })
 
+
+-- Quickshell-panelerna (quickshell/components/MenuPanel.qml). Ytan är
+-- större än panelen för att få plats med skuggan, så blur bara där
+-- pixlarna är minst halvt täckta (panelen, inte skuggkanten). no_anim:
+-- panelerna har egna in- och utanimationer.
+hl.layer_rule({
+    match = { namespace = "^(quickshell-menu)$" },
+    blur = true,
+    ignore_alpha = 0.5,
+    no_anim = true,
+})

@@ -67,7 +67,8 @@ def many(s):   # wlogout: flera objekt efter varandra
         _, i = d.raw_decode(s, i)
         while i < len(s) and s[i] in ' \t\r\n,': i += 1
 files = {'waybar/config.jsonc': 'c', 'fastfetch/config.jsonc': 'c',
-         'swaync/config.json': 'j', 'wlogout/layout.json': 'm'}
+         'swaync/config.json': 'j', 'wlogout/layout.json': 'm',
+         'wallust/anchor/quickshell-colors.json': 'j'}
 bad = 0
 for f, kind in files.items():
     try:
@@ -82,6 +83,18 @@ for f, kind in files.items():
         print(f'  FEL   {f}: {e}'); bad = 1
 sys.exit(bad)
 PY
+
+echo "Quickshell"
+# Qt6:s qmllint (/usr/bin/qmllint är Qt5:s och förstår inte Qt6-QML).
+# Fångar syntaxfel, inte allt som bara syns när Quickshell kör configen.
+QMLLINT=/usr/lib/qt6/bin/qmllint
+if [ -x "$QMLLINT" ] && [ -d quickshell ]; then
+    if out=$("$QMLLINT" -I /usr/lib/qt6/qml quickshell/shell.qml quickshell/components/*.qml quickshell/panels/*.qml 2>&1); then
+        ok "quickshell/*.qml (qmllint)"
+    else
+        bad "quickshell/*.qml (qmllint)"; printf '%s\n' "$out" | grep -v '^$' | head -20 | sed 's/^/        /'
+    fi
+fi
 
 echo "systemd-enheter"
 if out=$(systemd-analyze --user verify systemd/user/*.service systemd/user/*.timer 2>&1) && [ -z "$out" ]; then

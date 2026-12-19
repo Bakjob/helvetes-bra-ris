@@ -54,7 +54,7 @@ Kopplingar som måste flyttas: fyra `on-click` i `waybar/config.jsonc`,
 eww och Quickshell körs parallellt tills en panel är ersatt. Varje fas byter
 bara de waybar-klick som hör till den.
 
-0. **Grund och designkomponenter.** Komponenterna enligt Design ovan. `sudo pacman -S quickshell` (`extra`, 0.3.2). Lägg till `quickshell/`
+0. ✅ **Klar 2026-12-19, se [[../01-appar/quickshell]]. Grund och designkomponenter.** Komponenterna enligt Design ovan. `sudo pacman -S quickshell` (`extra`, 0.3.2). Lägg till `quickshell/`
    i dotfiles, symlinkad till `~/.config/quickshell`. Gör en wallust-template som
    skriver `quickshell/colors.json`, och läs den med `FileView` med
    `watchChanges`, så att det dynamiska temat följer med. Lägg till
@@ -76,8 +76,10 @@ bara de waybar-klick som hör till den.
 
 ## Exempel: batterimenyn i Quickshell
 
-Det här är en skiss, inte testad (Quickshell är inte installerat än). Den visar
-idén: inga poll-skript, värdena uppdateras när UPower säger till.
+Det här är en skiss från innan fas 0, inte testad. Den visar idén: inga
+poll-skript, värdena uppdateras när UPower säger till. Den riktiga panelen
+byggs på `MenuPanel`, `Header`, `ProgressBar` m.fl. från fas 0 (API i
+[[../01-appar/quickshell]]) och öppnas med `qs ipc call menus toggle battery`.
 
 ```qml
 // quickshell/BatteryMenu.qml

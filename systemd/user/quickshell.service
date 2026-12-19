@@ -1,0 +1,15 @@
+[Unit]
+Description=Quickshell-paneler (dotfiles-rice)
+# Startas av hypr/scripts/session-ctl.sh vid inloggning (inte enabled),
+# stoppas när sessionen tar slut. Se vault/01-appar/quickshell.md.
+PartOf=graphical-session.target
+After=graphical-session.target
+Requisite=graphical-session.target
+ConditionEnvironment=WAYLAND_DISPLAY
+
+[Service]
+# -n: avsluta direkt om en instans av configen redan kör (t.ex. en som
+# startats för hand), i stället för att köra två.
+ExecStart=/usr/bin/quickshell -n
+Restart=on-failure
+RestartSec=2

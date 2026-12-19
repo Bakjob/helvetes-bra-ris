@@ -42,7 +42,8 @@ förstå vad han kör innan han kör det, inte bara klistra in blint.
 | `hypr/` | `~/.config/hypr` | Hyprland (lua-config, se vault) |
 | `kitty/` | `~/.config/kitty` | terminal |
 | `waybar/` | `~/.config/waybar` | statusbar |
-| `eww/` | `~/.config/eww` | widgets |
+| `eww/` | `~/.config/eww` | widgets (ersätts av Quickshell, se [[vault/05-todo/quickshell-projekt]]) |
+| `quickshell/` | `~/.config/quickshell` | paneler i QML, se [[vault/01-appar/quickshell]] |
 | `rofi/` | `~/.config/rofi` | app-launcher |
 | `swaync/` | `~/.config/swaync` | notiser |
 | `wlogout/` | `~/.config/wlogout` | power-meny |
@@ -54,7 +55,7 @@ förstå vad han kör innan han kör det, inte bara klistra in blint.
 | `bashrc` | `~/.bashrc` | shell |
 | `spicetify/Themes/SvenskSkog/` | `~/.config/spicetify/Themes/SvenskSkog` | Spotify-tema (via spicetify-cli) |
 | `wallust/` | `~/.config/wallust` | Dynamiskt tema per bakgrund, se [[vault/04-tema/dynamiskt-tema]] |
-| `systemd/user/*.{service,timer}` | enskilda filer symlinkade till `~/.config/systemd/user/` (inte hela mappen — den har annat innehåll, t.ex. `ssh-agent.socket`) | `wallpaper-cycle`, `eww`, `ac-sound-watch` (resten av sessionens tjänster är paketens egna, se [[vault/01-appar/hyprland]]) |
+| `systemd/user/*.{service,timer}` | enskilda filer symlinkade till `~/.config/systemd/user/` (inte hela mappen — den har annat innehåll, t.ex. `ssh-agent.socket`) | `wallpaper-cycle`, `eww`, `quickshell`, `ac-sound-watch`, `cliphist` (resten av sessionens tjänster är paketens egna, se [[vault/01-appar/hyprland]]) |
 
 ## Hyprland laddar om sig själv
 

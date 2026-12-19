@@ -7,10 +7,15 @@ punkten är klar, eller flytta den till [[../02-beslut/changelog]] med datum.
 
 ## Aktivt öppna
 
-- **Installera Quickshell** (2026-12-19), så att fas 0 i [[quickshell-projekt]]
-  kan börja: `sudo pacman -S quickshell` (officiella `extra`, 0.3.2). Det
-  installerar bara programmet och dess Qt-bibliotek. Inget startas och den
-  körande sessionen påverkas inte. Säg till när det är klart.
+- **Quickshell: ok att starta och titta på demo-panelen** (2026-12-19), se
+  [[../01-appar/quickshell]]. Fas 0 är klar men inte startad. Två steg:
+  1. `~/.config/hypr/scripts/session-ctl.sh start quickshell` startar tjänsten.
+     Inget syns, för alla paneler är stängda från början, och eww och waybar
+     påverkas inte. Startar den inte av någon anledning är den annars igång
+     efter nästa inloggning, eftersom den nu ingår i sessionsstarten.
+  2. `qs ipc call menus toggle demo` öppnar demo-panelen uppe till höger.
+     Kolla läget under waybar, blur, skugga, animationerna och hover, och att
+     den stänger vid klick utanför och med Esc.
 
 - **Quickshell-projektet: en fråga kvar** (2026-12-19), se [[quickshell-projekt]]:
   ska waybar också bytas mot Quickshell senare?

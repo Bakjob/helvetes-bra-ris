@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # Startar, startar om och laddar om sessionens bakgrundsprogram (waybar,
-# swaync, eww, hypridle, hyprpaper, hyprsunset, wob, ac-sound-watch).
+# swaync, eww, quickshell, hypridle, hyprpaper, hyprsunset, wob,
+# ac-sound-watch, cliphist).
 #
 # Sedan 2026-12-19 körs de som systemd --user-tjänster, så att systemd
 # startar om dem om de kraschar (Restart=on-failure). Paketens egna enheter
-# används där de finns; eww och ac-sound-watch har egna i
+# används där de finns; eww, quickshell, ac-sound-watch och cliphist har egna i
 # dotfiles/systemd/user/. Ingen är "enabled" - de startas härifrån när
 # Hyprland har startat, så att Wayland-miljön garanterat finns.
 #
@@ -20,7 +21,7 @@
 #   session-ctl.sh reload <namn>       waybar (SIGUSR2) eller swaync (CSS)
 set -u
 
-ALL="hyprpaper hypridle hyprsunset swaync waybar eww wob ac-sound-watch cliphist"
+ALL="hyprpaper hypridle hyprsunset swaync waybar eww quickshell wob ac-sound-watch cliphist"
 
 unit() {
     case "$1" in
@@ -32,6 +33,7 @@ unit() {
 direct_cmd() {
     case "$1" in
         eww) echo "eww daemon" ;;
+        quickshell) echo "quickshell -n" ;;
         wob) echo "$HOME/.config/hypr/scripts/wob-init.sh" ;;
         ac-sound-watch) echo "$HOME/.config/hypr/scripts/ac-sound-watch.sh" ;;
         cliphist) echo "wl-paste --watch cliphist store" ;;
@@ -43,6 +45,7 @@ direct_cmd() {
 installed() {
     case "$1" in
         cliphist) command -v cliphist >/dev/null ;;
+        quickshell) command -v quickshell >/dev/null ;;
         *) return 0 ;;
     esac
 }

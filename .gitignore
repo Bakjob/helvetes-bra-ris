@@ -10,7 +10,7 @@
 *~
 .DS_Store
 
-# Dynamiskt wallust-tema (se vault/04-tema/dynamiskt-tema.md): dessa sex
+# Dynamiskt wallust-tema (se vault/04-tema/dynamiskt-tema.md): dessa sju
 # filer skrivs om av wallpaper-cycle.sh vid varje bakgrundsbyte (antingen av
 # wallust eller kopierat från wallust/anchor/) - wallust/anchor/* och
 # wallust/templates/* är den faktiska källan till sanning i git, inte dessa.
@@ -20,6 +20,7 @@
 /hypr/colors.lua
 /rofi/colors.rasi
 /eww/colors.scss
+/quickshell/colors.json
 
 # Symlink som pekar på vilken bakgrundsbild som visas just nu (skapas/ändras
 # av wallpaper-cycle.sh)

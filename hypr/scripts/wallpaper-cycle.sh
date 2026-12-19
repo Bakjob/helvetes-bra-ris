@@ -44,6 +44,7 @@ if [ "$image" = "$ANCHOR_IMAGE" ]; then
     cp "$DOTFILES/wallust/anchor/hypr-colors.lua" "$DOTFILES/hypr/colors.lua"
     cp "$DOTFILES/wallust/anchor/rofi-colors.rasi" "$DOTFILES/rofi/colors.rasi"
     cp "$DOTFILES/wallust/anchor/eww-colors.scss" "$DOTFILES/eww/colors.scss"
+    cp "$DOTFILES/wallust/anchor/quickshell-colors.json" "$DOTFILES/quickshell/colors.json"
 else
     echo "Genererar tema med wallust..."
     wallust run "$image_path" --skip-sequences --quiet
@@ -80,7 +81,8 @@ fi
 # waybar och swaync laddas bara om, de startas inte om. En omstart av swaync
 # stängde av Stör ej och tömde notishistoriken varje timme. waybar får
 # SIGUSR2 (läser om config + CSS, och därmed colors.css), swaync bara CSS.
-# Kör något av dem inte alls startas det. eww läser om colors.scss själv.
+# Kör något av dem inte alls startas det. eww läser om colors.scss själv,
+# och Quickshell bevakar quickshell/colors.json (FileView, watchChanges).
 "$SESSION_CTL" reload waybar || true
 "$SESSION_CTL" reload swaync || true
 
