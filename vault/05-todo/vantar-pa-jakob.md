@@ -7,12 +7,14 @@ punkten är klar, eller flytta den till [[../02-beslut/changelog]] med datum.
 
 ## Aktivt öppna
 
+- **Quickshell-projektet: två frågor** (2026-12-19), se [[quickshell-projekt]]:
+  samma utseende som i dag eller nytt? Ska waybar också bytas senare?
+
 - **Testa fusklappen: Super+H** (2026-12-19). Den är redan aktiv. Kolla att
   bredden och texten ser bra ut. Claude har bara sett listan som text, inte i rofi.
 
-- **Installera cliphist** (2026-12-19): `sudo pacman -S cliphist`. Säg till efteråt,
-  så startar Claude historiken och kopplar Super+V utan reload. Annars gäller det från nästa inloggning.
-
+- **Testa urklippshistoriken: kopiera några saker och tryck Super+V** (2026-12-19).
+  Tjänsten kör och sparar. Claude har inte sett rofi-listan.
 - **Minecraft-LAN: öppna brandväggen och bekräfta att det fungerar** (2026-12-19),
   se [[../03-felsokning/minecraft-lan-brandvagg]].
 

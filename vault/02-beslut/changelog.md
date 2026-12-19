@@ -2,6 +2,14 @@
 
 Nyast överst.
 
+## 2026-12-19 — Urklippshistoriken igång; Quickshell ska ersätta eww
+
+- Jakob installerade cliphist. `cliphist.service` startades med `session-ctl.sh
+  start cliphist` och sparar redan. Super+V var redan aktiv tack vare den automatiska omladdningen.
+- **Beslut:** alla eww-paneler ska bytas mot Quickshell, som ska bli standard.
+  Händelsestyrt i stället för nio poll-skript, och QML passar Jakobs Vue-vana.
+  Plan i faser och ett exempel i [[../05-todo/quickshell-projekt]].
+
 ## 2026-12-19 — Fusklapp på Super+H; Hyprland laddar om sig själv
 
 Jakob har svårt att komma ihåg kortkommandon och kommandon. Nu visar Super+H en
