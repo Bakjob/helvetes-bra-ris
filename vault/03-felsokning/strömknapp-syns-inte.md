@@ -55,7 +55,7 @@ Jakob har sagt att han vill titta på det "senare", inte påbörjat.
 
 ## Löst 2026-09-16
 
-Jakob installerade `linux-surface` själv (kärna `6.19.8-arch1-3-surface`).
+Jakob installerade `linux-surface` själv (kärna `6.19.8-arch1-3-surface` då; 7.3.6-arch1-1-surface per 2026-12-19).
 Efter det:
 
 ```

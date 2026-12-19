@@ -68,6 +68,6 @@ punkten är klar, eller flytta den till [[../02-beslut/changelog]] med datum.
 - ~~Dynamiskt wallust-tema inte aktiverat~~ — löst 2026-09-15, aktiverat live
   (`wallpaper-cycle.timer` kör nu, klockstyrt varje heltimme).
 - ~~`linux-surface` inte installerad~~ — löst 2026-09-16, Jakob installerade
-  själv. Kör `6.19.8-arch1-3-surface`, `surface_aggregator`+HID-moduler
+  själv. Körde då `6.19.8-arch1-3-surface` (nu 7.3.6), `surface_aggregator`+HID-moduler
   laddade, `acpi_osi="Windows 2022"` + `pci=hpiosize=0` i cmdline bekräftat.
   Se [[linux-surface-installation]] och [[../02-beslut/changelog]].

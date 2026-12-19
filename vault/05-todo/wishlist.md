@@ -69,30 +69,30 @@ Hittat vid en genomgång av hela repot. Jakob valde vilka punkter som skulle gö
 - [x] (klart 2026-10-09) Rubriken i eww-volymmenyn visar första ljudenhetens namn, inte standardenheten.
 - [x] (klart 2026-10-09) Wifi-lösenordet skickas via en skal-sträng. Ett `'` i lösenordet förstör
       kommandot, och lösenordet syns i processlistan.
-- [ ] Rofi-regeln (`class Rofi`, opacitet) gäller troligen inte. Rofi 2.0 körs
+- [x] (klart 2026-12-19, se nedan) Rofi-regeln (`class Rofi`, opacitet) gäller troligen inte. Rofi 2.0 körs
       som layer på Wayland.
 - [x] (eww klart 2026-10-09) eww, hyprlock och wlogout följer inte det dynamiska temat (hårdkodade färger). Hyprlock lämnas medvetet statisk, wlogout är kvar.
 - [x] (klart 2026-10-09) Inaktuella kommentarer och dokument: "var 20:e minut" (timern kör varje
       heltimme), satty-kommentaren i keybinds, hyprlang2lua-TODO-rubriker,
       swaybg i `00-oversikt/system.md`, trasig länk `suspend-s2idle-uppstartsfel`,
       README saknar spicetify/wallust/systemd.
-- [ ] Stör ej-brickan i eww synkas aldrig mot swayncs faktiska läge.
+- [x] (klart 2026-12-19) Stör ej-brickan i eww synkas aldrig mot swayncs faktiska läge.
 - [x] (klart 2026-10-09) `gpu.sh` kör `intel_gpu_top` i 4 s av varje 8 s-intervall.
 
 ## Genomgång 2026-12-18 (Opus) — förslag, inte åtgärdat än
 
-- [ ] Rofi-regeln i `hypr/rules.lua` (`class Rofi`, opacitet 0.82) är död:
+- [x] (klart 2026-12-19) Rofi-regeln i `hypr/rules.lua` (`class Rofi`, opacitet 0.82) är död:
       rofi 2.1.2 är en layer-yta, inte ett fönster. Byt till en layer-regel
       på namnrymden `rofi`, eller ta bort den.
-- [ ] Stör ej-brickan i systemmenyn (`dnd_active`) läses aldrig från swaync.
+- [x] (klart 2026-12-19) Stör ej-brickan i systemmenyn (`dnd_active`) läses aldrig från swaync.
       Inställningspanelen (`s_dnd`) läser rätt läge. Låt båda använda samma variabel.
-- [ ] hypridle försätter datorn i vila efter 20 min även på laddare. Förslag: vila
-      bara på batteri (kolla `/sys/class/power_supply/ADP1/online`).
+- [x] ~~hypridle: vila bara på batteri~~. Avböjt 2026-12-19: Jakob vill att
+      datorn går i vila efter 20 min även på laddare.
 - [ ] waybar, swaync, eww och hypridle startas en gång i `autostart.lua` och
       startas inte om om de kraschar.
 - [ ] Touchscreen: inga "Wrong input report length" under kärna 7.3.6 (0 träffar
       2026-12-18). Felet kan vara fixat uppströms. Testa pekskärmen innan
       kärnprojektet ovan påbörjas.
-- [ ] Vaulten säger fortfarande kärna `6.19.8-arch1-3-surface`, men datorn kör `7.3.6-arch1-1-surface`.
+- [x] (klart 2026-12-19) Vaulten sade kärna `6.19.8-arch1-3-surface`, men datorn kör `7.3.6-arch1-1-surface`.
 - [ ] 71 paketuppdateringar väntar och det finns 4 föräldralösa paket (granite7,
       hyprwayland-scanner, lua54, rust). Kolla att lua54 inte behövs av lua-configen innan något tas bort.

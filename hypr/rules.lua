@@ -7,11 +7,12 @@ hl.window_rule({
     suppress_event = "maximize",
 })
 
-hl.window_rule({
-    match = {
-        class = "^(Rofi)$",
-    },
-    opacity = 0.82,
+-- Rofi 2.x är en layer-yta, inte ett fönster, så en window_rule på
+-- class Rofi träffade aldrig. Genomskinligheten kommer från rofi-temat
+-- (alfa i rofi/colors.rasi); här läggs bara blur bakom, som för waybar/eww.
+hl.layer_rule({
+    match = { namespace = "^(rofi)$" },
+    blur = true,
 })
 
 hl.window_rule({

@@ -2,6 +2,16 @@
 
 Nyast överst.
 
+## 2026-12-19 — Rofi-blur, Stör ej-synk; vila på laddare behålls
+
+Från genomgången 2026-12-18 (se [[../05-todo/wishlist]]):
+- Den döda rofi-regeln (window_rule på `class Rofi`) är ersatt av en
+  layer_rule med blur, se [[../01-appar/rofi]].
+- Stör ej-brickan i systemmenyn läser nu swayncs faktiska läge, se [[../01-appar/eww]].
+- **Beslut:** hypridle ska fortsätta försätta datorn i vila efter 20 min även
+  på laddare. Jakob vill ha det så.
+- Kärnversionen i vaulten uppdaterad till 7.3.6.
+
 ## 2026-12-07 — Nya fönster tilas igen i stället för att maximeras
 
 Super+Enter öppnade kitty ovanpå Claude-fönstret. Orsak: kitty bad om att bli

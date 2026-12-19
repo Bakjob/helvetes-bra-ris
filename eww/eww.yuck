@@ -32,7 +32,6 @@
 (defpoll system_stats :interval "5s"
   :initial "{\"mem\":\"0\",\"temp\":\"0\",\"net\":\"?\"}"
   "~/.config/eww/scripts/system-stats.sh")
-(defvar dnd_active false)
 
 ;; Inställningspanelen (settings-menu). Samma optimistiska mönster som
 ;; selected_* ovan: klicket sätter s_*-variabeln direkt (brickan byter läge
@@ -245,11 +244,15 @@
         (box :orientation "vertical" :space-evenly false :halign "center"
           (label :class "tile-icon" :text "")
           (label :class "tile-label" :text "Wi-Fi")))
-      (button :class "tile ${dnd_active ? "active" : ""}"
-              :onclick "swaync-client -d > /dev/null; eww update dnd_active=${dnd_active ? "false" : "true"}"
+      ;; Samma s_dnd som inställningspanelen - synkas mot swaync av
+      ;; settings-status.sh (settings_tick, se dold label nedan).
+      (button :class "tile ${s_dnd ? "active" : ""}"
+              :onclick "eww update s_dnd=${s_dnd ? "false" : "true"}; ~/.config/eww/scripts/settings-toggle.sh dnd &"
         (box :orientation "vertical" :space-evenly false :halign "center"
           (label :class "tile-icon" :text "")
           (label :class "tile-label" :text "Stör ej"))))
+    ;; Dold: håller settings_tick-pollen igång medan menyn är öppen
+    (label :visible false :text settings_tick)
     (box :class "menu-sep")
     (button :class "menu-item"
             :onclick "eww close system-menu; pavucontrol &"

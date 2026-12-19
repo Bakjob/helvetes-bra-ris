@@ -74,6 +74,14 @@ and Unity"). Alla genvägar kör den därför med `XDG_CURRENT_DESKTOP=GNOME`.
 Panelerna för wifi, Bluetooth, ljud, energi, skrivare och användare fungerar.
 Skärm-, tangentbords- och muspanelerna påverkar inte Hyprland.
 
+## Stör ej i systemmenyn (2026-12-19)
+
+Stör ej-brickan i systemmenyn använde förut en egen variabel (`dnd_active`)
+som aldrig lästes från swaync, så den kunde visa fel läge. Nu använder den samma
+`s_dnd` som inställningspanelen. Den synkas av `settings-status.sh`, och en dold
+label med `settings_tick` i systemmenyn ser till att pollen körs medan menyn är
+öppen (eww pollar bara variabler som används av ett öppet fönster).
+
 ## Inställningspanelen `settings-menu` (2026-10-09)
 
 Öppnas från "Inställningar" i systemmenyn. Läget kommer från
