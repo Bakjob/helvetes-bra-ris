@@ -52,6 +52,15 @@ borta om de dog.
   som körs utanför systemd.
 - Loggar: `journalctl --user -u waybar` osv.
 
+## Urklippshistorik (2026-12-19)
+
+Super+V öppnar `scripts/clipboard.sh`, som visar historiken från `cliphist` i
+rofi (`-dmenu`). Det valda läggs tillbaka i urklippet med `wl-copy`.
+`clipboard.sh clear` tömmer historiken. Historiken sparas av
+`systemd/user/cliphist.service` (`wl-paste --watch cliphist store`, text och
+bilder), som startas av `session-ctl.sh` och hoppas över om cliphist inte är
+installerat. Allt som kopieras sparas, även lösenord från en lösenordshanterare.
+
 ## Kontroll före commit (2026-12-19)
 
 `scripts/check.sh` kontrollerar `Hyprland --verify-config`, `bash -n` på alla

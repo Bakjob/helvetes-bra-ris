@@ -1,0 +1,15 @@
+[Unit]
+Description=Urklippshistorik: sparar allt som kopieras i cliphist (dotfiles-rice)
+# Startas av hypr/scripts/session-ctl.sh vid inloggning (inte enabled).
+# Hoppas över om cliphist inte är installerat.
+PartOf=graphical-session.target
+After=graphical-session.target
+Requisite=graphical-session.target
+ConditionEnvironment=WAYLAND_DISPLAY
+ConditionPathExists=/usr/bin/cliphist
+
+[Service]
+# Både text och bilder (wl-paste väljer typ själv)
+ExecStart=/usr/bin/wl-paste --watch /usr/bin/cliphist store
+Restart=on-failure
+RestartSec=2

@@ -20,7 +20,7 @@
 #   session-ctl.sh reload <namn>       waybar (SIGUSR2) eller swaync (CSS)
 set -u
 
-ALL="hyprpaper hypridle hyprsunset swaync waybar eww wob ac-sound-watch"
+ALL="hyprpaper hypridle hyprsunset swaync waybar eww wob ac-sound-watch cliphist"
 
 unit() {
     case "$1" in
@@ -34,13 +34,23 @@ direct_cmd() {
         eww) echo "eww daemon" ;;
         wob) echo "$HOME/.config/hypr/scripts/wob-init.sh" ;;
         ac-sound-watch) echo "$HOME/.config/hypr/scripts/ac-sound-watch.sh" ;;
+        cliphist) echo "wl-paste --watch cliphist store" ;;
         *) echo "$1" ;;
+    esac
+}
+
+# Valfria program som kanske inte är installerade hoppas över tyst.
+installed() {
+    case "$1" in
+        cliphist) command -v cliphist >/dev/null ;;
+        *) return 0 ;;
     esac
 }
 
 proc_pattern() {
     case "$1" in
         ac-sound-watch) echo "-f ac-sound-watch.sh" ;;
+        cliphist) echo "-f watch.*cliphist.store" ;;   # inga mellanslag: mönstret delas på ord
         *) echo "-x $1" ;;
     esac
 }
@@ -57,6 +67,7 @@ spawn_direct() {
 
 start_one() {
     local n="$1"
+    installed "$n" || return 0
     unit_active "$n" && return 0
     if systemctl --user start "$(unit "$n")" 2>/dev/null; then
         sleep 0.5

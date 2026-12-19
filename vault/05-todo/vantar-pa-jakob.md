@@ -7,6 +7,9 @@ punkten är klar, eller flytta den till [[../02-beslut/changelog]] med datum.
 
 ## Aktivt öppna
 
+- **Installera cliphist** (2026-12-19): `sudo pacman -S cliphist`. Säg till efteråt,
+  så startar Claude historiken och kopplar Super+V utan reload. Annars gäller det från nästa inloggning.
+
 - **Minecraft-LAN: öppna brandväggen och bekräfta att det fungerar** (2026-12-19),
   se [[../03-felsokning/minecraft-lan-brandvagg]].
 

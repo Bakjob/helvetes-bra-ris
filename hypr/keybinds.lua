@@ -2,6 +2,8 @@ local mod = "SUPER"
 
 hl.bind(mod .. " + RETURN", hl.dsp.exec_cmd("kitty"))
 hl.bind(mod .. " + SPACE", hl.dsp.exec_cmd("rofi -show drun"))
+-- Urklippshistorik (cliphist + rofi), se vault/01-appar/hyprland.md
+hl.bind(mod .. " + V", hl.dsp.exec_cmd("~/.config/hypr/scripts/clipboard.sh"))
 hl.bind(mod .. " + B", hl.dsp.exec_cmd("firefox"))
 hl.bind(mod .. " + N", hl.dsp.exec_cmd("swaync-client -t -sw"))
 hl.bind(mod .. " + C", hl.dsp.window.close())

@@ -137,7 +137,7 @@ Saker som saknas eller kan bli bättre:
 Nytt och roligt (alla i `extra` om inget annat står):
 - [ ] **Prism Launcher + Fabric + Sodium** för Minecraft: mycket högre FPS på
       Intel-grafik, enkel modhantering. `gamemode` kan ge lite till.
-- [ ] Urklippshistorik: `cliphist` + rofi-meny (Super+V), vanligt i Hyprland-riggar.
+- [x] (förberett 2026-12-19, väntar på installation) Urklippshistorik: `cliphist` + rofi-meny (Super+V), vanligt i Hyprland-riggar.
 - [ ] `hyprpicker`, färgväljare för hela skärmen (passar temaarbetet).
 - [ ] `yazi` (filhanterare i terminalen), `lazygit`, `atuin` (sökbar skalhistorik).
 - [ ] LocalSend (AUR/flatpak) eller KDE Connect för att skicka filer till och från mobilen.

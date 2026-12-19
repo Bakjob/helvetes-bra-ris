@@ -2,6 +2,12 @@
 
 Nyast överst.
 
+## 2026-12-19 — Urklippshistorik på Super+V
+
+Jakob ville ha urklippshistorik från analysen. Gjort med cliphist + rofi och en
+systemd-tjänst via `session-ctl.sh`, se [[../01-appar/hyprland]]. Väntar på
+`sudo pacman -S cliphist`.
+
 ## 2026-12-19 — Pekplattan fungerar medan tangenter hålls in
 
 I Minecraft låste sig kameran när Jakob höll in WASD och tittade runt med
