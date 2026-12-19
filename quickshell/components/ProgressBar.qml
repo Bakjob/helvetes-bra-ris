@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 
 // En framstegsstapel (batteri, CPU, minne, disk):
 //   ProgressBar { value: 0.62; barColor: Colors.green; shimmer: laddar }
@@ -15,6 +16,10 @@ Item {
     property real warnAbove: 2
     property int thickness: 8
 
+    // Ljussvepet får bara gå när panelens fönster syns. En oändlig animation
+    // i en stängd panel håller annars Qt:s animationsklocka igång hela tiden
+    // (uppmätt ca 0,5 % CPU i vila, 2026-12-19).
+    readonly property bool windowShown: QsWindow.window ? QsWindow.window.visible : false
     readonly property bool warn: value < warnBelow || value > warnAbove
     readonly property color effectiveColor: warn ? Colors.red : barColor
 
@@ -53,7 +58,7 @@ Item {
                     GradientStop { position: 1.0; color: "transparent" }
                 }
                 NumberAnimation on x {
-                    running: bar.shimmer && bar.visible
+                    running: bar.shimmer && bar.visible && bar.windowShown
                     loops: Animation.Infinite
                     from: -streak.width
                     to: fill.width

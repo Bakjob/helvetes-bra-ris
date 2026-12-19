@@ -29,6 +29,9 @@ Nyast överst.
   Qt5:s och godkänner allt. Ett riktigt fel syntes först när configen provkördes
   headless, så en provkörning behövs utöver qmllint.
 - Quickshell är inte startat i sessionen än. Det väntar på Jakobs ok.
+- Resursmätning headless: 77–86 MB RSS och 0 % CPU i vila. Mätningen hittade
+  att ljussvepet i `ProgressBar` animerade i stängda paneler (≈0,5 % CPU
+  hela tiden), rättat. Livemätningen väntar på att Quickshell får köras.
 
 ## 2026-12-19 — Urklippshistoriken igång; Quickshell ska ersätta eww
 

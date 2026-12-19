@@ -15,7 +15,8 @@ punkten är klar, eller flytta den till [[../02-beslut/changelog]] med datum.
      efter nästa inloggning, eftersom den nu ingår i sessionsstarten.
   2. `qs ipc call menus toggle demo` öppnar demo-panelen uppe till höger.
      Kolla läget under waybar, blur, skugga, animationerna och hover, och att
-     den stänger vid klick utanför och med Esc.
+     den stänger vid klick utanför och med Esc. Därefter mäter Claude minne och
+     CPU live (se [[../01-appar/quickshell]]), som underlag för valet mellan waybar och en Quickshell-bar.
 
 - **Testa fusklappen: Super+H** (2026-12-19). Den är redan aktiv. Kolla att
   bredden och texten ser bra ut. Claude har bara sett listan som text, inte i rofi.

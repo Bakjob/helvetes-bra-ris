@@ -124,6 +124,34 @@ riktiga.
 - **Inte testat:** den riktiga `PanelWindow` på skärmen (läge, blur, skugga,
   mask), `HyprlandFocusGrab` och waybar-fällan, hover/drag med riktig mus.
 
+## Resursanvändning (för valet waybar eller Quickshell-bar)
+
+Jakob värderar batteri högt. Som jämförelse har waybar 47 MB och ≈0,1 % CPU, se [[waybar]].
+
+**Headless-mätning 2026-12-19** (inte live, se nedan). Den gjordes på en kopia av fas 0-configen
+med `QT_QPA_PLATFORM=offscreen` och `FloatingWindow` i stället för `PanelWindow`.
+RSS från `ps`, CPU-tid från `/proc/<pid>/stat` (utime+stime, 100 ticks/s):
+
+| Läge | RSS | CPU |
+|---|---|---|
+| Vila, demo-panelen stängd (30 s) | 77 MB | 0 ticks, alltså 0 % |
+| Demo öppen 10 s, med ljussvep | 86 MB | 0,25 s, ≈2,5 % av en kärna |
+| Öppna och stäng 5 gånger på 10 s | 86 MB | 0,63 s, ≈6 % av en kärna |
+| Vila efteråt (30 s) | 86 MB | 0 % |
+
+- I vila använder Quickshell ingen CPU alls. Den ritar bara när något animeras.
+  Minnet ökar med cirka 8 MB första gången en panel öppnas och ligger sedan kvar.
+- **Bugg hittad och rättad under mätningen:** ljussvepet i `ProgressBar`
+  (`shimmer`) animerade även när panelen var stängd. Det gav ≈0,5 % CPU hela
+  tiden (29 ticks/min). Nu går det bara när panelens fönster syns
+  (`QsWindow.window.visible`). Regel för alla paneler: **oändliga animationer
+  ska vara bundna till att fönstret syns.**
+- **Förbehåll:** offscreen ritar med mjukvara (CPU), så CPU-siffrorna under
+  animationer är troligen högre än live, där GPU:n ritar. Minnet blir troligen
+  högre live, eftersom Wayland- och GPU-bibliotek (Mesa) laddas, men hur mycket
+  är inte mätt. En livemätning med `ps -o rss,times -p $(pgrep -x quickshell)` görs när
+  Quickshell får köras i sessionen (väntar på Jakobs ok).
+
 ## Kända saker
 
 - Quickshell varnar vid start: paketet är byggt mot Qt 6.12.0 men systemet har
