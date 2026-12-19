@@ -7,6 +7,11 @@ punkten är klar, eller flytta den till [[../02-beslut/changelog]] med datum.
 
 ## Aktivt öppna
 
+- **Rofi-blur gäller först efter `hyprctl reload` eller nästa inloggning**
+  (2026-12-19). Öppna rofi efteråt och kolla att det ser bra ut med blur bakom.
+- **Testa Stör ej i systemmenyn** (2026-12-19): slå på Stör ej i swaync eller
+  i inställningspanelen och öppna systemmenyn. Brickan ska visa samma läge.
+
 - **Titta på eww-menyerna** (2026-10-09). Färgerna kommer nu från det dynamiska
   temat, wifi-listan och volymmenyn (val av ljudenhet) är omgjorda, och det
   finns nya genvägar längst ner. Claude har inte sett resultatet (inga skärmdumpar av menyerna).
