@@ -7,6 +7,11 @@ punkten är klar, eller flytta den till [[../02-beslut/changelog]] med datum.
 
 ## Aktivt öppna
 
+- **Installera Quickshell** (2026-12-19), så att fas 0 i [[quickshell-projekt]]
+  kan börja: `sudo pacman -S quickshell` (officiella `extra`, 0.3.2). Det
+  installerar bara programmet och dess Qt-bibliotek. Inget startas och den
+  körande sessionen påverkas inte. Säg till när det är klart.
+
 - **Quickshell-projektet: en fråga kvar** (2026-12-19), se [[quickshell-projekt]]:
   ska waybar också bytas mot Quickshell senare?
 
