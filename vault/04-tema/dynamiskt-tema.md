@@ -70,12 +70,14 @@ Varje körning:
    colors-filerna. **Annars:** kör `wallust run <bild>`, som skriver samma
    sex filer via sina templates.
 5. Byter faktisk bakgrund och plockar upp de nya färgerna:
-   - `hyprpaper`: dödas och startas om (se nedan, varför). Startas via
-     `hyprctl dispatch 'hl.dsp.exec_cmd("hyprpaper")'` så att den hamnar i
-     Hyprland-sessionen och inte i tjänstens cgroup.
+   - `hyprpaper`: startas om (se nedan, varför) med `session-ctl.sh restart
+     hyprpaper`, via systemd sedan 2026-12-19, se [[../01-appar/hyprland]].
    - `hyprctl reload`: plockar upp `hypr/colors.lua` (`require("colors")` i
-     `hyprland.lua`). Reloaden nollställer regn-shadern, så
-     `toggle-rain.sh restore` slår på den igen om den var på.
+     `hyprland.lua`). Reloaden nollställer skärmeffekterna, så
+     `effects.sh apply` slår på dem igen. **Sedan 2026-12-19** körs
+     `Hyprland --verify-config` först. Är configen ogiltig, t.ex. en halvskriven
+     `colors.lua`, kopieras ankarfilen tillbaka. Är den fortfarande ogiltig hoppas
+     reloaden över och en kritisk notis visas.
    - `waybar`: **laddas om, startas inte om** (`SIGUSR2`, läser om config och
      CSS). `swaync`: `swaync-client --reload-css`. Fram till 2026-10-09
      dödades och startades båda om. Det stängde av Stör ej och tömde

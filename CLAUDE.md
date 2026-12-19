@@ -54,7 +54,13 @@ förstå vad han kör innan han kör det, inte bara klistra in blint.
 | `bashrc` | `~/.bashrc` | shell |
 | `spicetify/Themes/SvenskSkog/` | `~/.config/spicetify/Themes/SvenskSkog` | Spotify-tema (via spicetify-cli) |
 | `wallust/` | `~/.config/wallust` | Dynamiskt tema per bakgrund, se [[vault/04-tema/dynamiskt-tema]] |
-| `systemd/user/*.{service,timer}` | enskilda filer symlinkade till `~/.config/systemd/user/` (inte hela mappen — den har annat innehåll, t.ex. `ssh-agent.socket`) | `wallpaper-cycle` |
+| `systemd/user/*.{service,timer}` | enskilda filer symlinkade till `~/.config/systemd/user/` (inte hela mappen — den har annat innehåll, t.ex. `ssh-agent.socket`) | `wallpaper-cycle`, `eww`, `ac-sound-watch` (resten av sessionens tjänster är paketens egna, se [[vault/01-appar/hyprland]]) |
+
+## Kontroll före commit
+
+`scripts/check.sh` körs av pre-commit-hooken (`.githooks/`) och kontrollerar
+Hyprland-configen, skripten, JSON-filerna och systemd-enheterna. Kör den gärna
+själv efter en ändring, innan något laddas om live.
 
 ## vault/
 

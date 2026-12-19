@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Kör scripts/check.sh före varje commit. Hoppa över i nödfall med
+# git commit --no-verify. Aktiverad med: git config core.hooksPath .githooks
+exec "$(git rev-parse --show-toplevel)/scripts/check.sh"

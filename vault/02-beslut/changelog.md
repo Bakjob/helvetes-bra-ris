@@ -2,6 +2,22 @@
 
 Nyast överst.
 
+## 2026-12-19 — Robusthet: config-kontroll, systemd-tjänster, pre-commit, paccache
+
+Jakob valde punkt 1–4 från robusthetsgenomgången (se [[../05-todo/wishlist]]):
+1. `wallpaper-cycle.sh` kör `Hyprland --verify-config` före den timvisa
+   reloaden och lägger tillbaka ankarfärgerna om configen är trasig. `hyprland.lua`
+   laddar `colors.lua` med `pcall`. Se [[../04-tema/dynamiskt-tema]].
+2. Sessionens bakgrundsprogram körs som systemd --user-tjänster med automatisk
+   omstart, och direktstart finns kvar som reserv. Allt går via `hypr/scripts/session-ctl.sh`,
+   se [[../01-appar/hyprland]]. Gäller fullt ut från nästa inloggning. Fram till dess
+   körs programmen som förut, utom hyprpaper, som går över till systemd vid nästa
+   bakgrundsbyte (den startas ändå om varje timme).
+3. `scripts/check.sh` och en pre-commit-hook.
+4. `paccache.timer` påslagen (Jakob körde `sudo systemctl enable --now paccache.timer`).
+
+Punkt 5 (ögonblicksbilder med Timeshift) förklarad men inte beslutad.
+
 ## 2026-12-19 — Rofi-blur, Stör ej-synk; vila på laddare behålls
 
 Från genomgången 2026-12-18 (se [[../05-todo/wishlist]]):

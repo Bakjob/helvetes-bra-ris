@@ -67,7 +67,16 @@ hl.animation({
 -- Kantfärger i egen fil (dynamiskt tema per bakgrund, se
 -- vault/04-tema/dynamiskt-tema.md) - hyprctl reload räcker för att plocka
 -- upp ändringar här, ingen omstart av hela Hyprland behövs.
-local colors = require("colors")
+-- pcall: om wallust skulle skriva en trasig colors.lua faller vi tillbaka på
+-- ankarfärgerna (wallust/anchor/hypr-colors.lua) i stället för att resten av
+-- configen - keybinds m.m. - går förlorad.
+local ok, colors = pcall(require, "colors")
+if not ok or type(colors) ~= "table" then
+    colors = {
+        active_border = "rgba(404437ff)",
+        inactive_border = "rgba(93a08c33)",
+    }
+end
 
 hl.config({
     general = {

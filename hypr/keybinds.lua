@@ -24,7 +24,7 @@ hl.bind(mod .. " + SHIFT + 3", hl.dsp.window.move({ workspace = 3 }))
 hl.bind(mod .. " + SHIFT + 4", hl.dsp.window.move({ workspace = 4 }))
 hl.bind(mod .. " + SHIFT + 5", hl.dsp.window.move({ workspace = 5 }))
 
-hl.bind(mod .. " + SHIFT + R", hl.dsp.exec_cmd("sh -c 'pkill waybar; sleep 0.2; waybar & hyprctl reload'"))
+hl.bind(mod .. " + SHIFT + R", hl.dsp.exec_cmd("sh -c '~/.config/hypr/scripts/session-ctl.sh restart waybar; hyprctl reload'"))
 hl.bind(mod .. " + SHIFT + E", hl.dsp.exec_cmd("wlogout -b 5 -l ~/.config/wlogout/layout.json -C ~/.config/wlogout/style.css"))
 
 -- Skärmdump av valt område → urklipp + fil + notis med "Redigera" (satty).

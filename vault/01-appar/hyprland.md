@@ -22,12 +22,41 @@ formatet) — se [[../03-felsokning/hyprland-lua-migration]] för status och kä
   ignorerar maximize-önskemål från appar, annars öppnas kitty maximerad och täcker
   grannen i stället för att tilas bredvid. Fanns i standardconfigen, föll bort i
   Lua-flytten.
-- `autostart.lua` — vad som startar vid `hyprland.start`: `hyprpaper`
-  (wallpaper, ersatte `swaybg` 2026-09-14), `hyprctl setcursor Adwaita 24`,
-  `hypridle`, `hyprsunset` (blåljusfilter, ny 2026-09-18),
-  `ac-sound-watch.sh`, `wob-init.sh`, `eww daemon`, `waybar`, `swaync`,
+- `autostart.lua` — vad som startar vid `hyprland.start`:
+  `hyprctl setcursor Adwaita 24`, `scripts/session-ctl.sh start` (se nedan),
   polkit-agent, samt `ssh-add` av `id_ed25519` mot
   `$XDG_RUNTIME_DIR/ssh-agent.socket`.
+- `hyprland.lua` laddar `colors.lua` med `pcall`. Är den genererade filen
+  trasig används ankarfärgerna, så att resten av configen (keybinds m.m.) inte går förlorad.
+
+## Sessionens bakgrundsprogram under systemd (2026-12-19)
+
+hyprpaper, hypridle, hyprsunset, swaync, waybar, eww, wob och ac-sound-watch
+körs som systemd --user-tjänster med `Restart=on-failure`, så att de startas
+om om de kraschar. Före 2026-12-19 startades de en gång med `exec_cmd` och var
+borta om de dog.
+- Paketens egna enheter används (`/usr/lib/systemd/user/`; wob via `wob.socket`).
+  eww och ac-sound-watch har egna i `systemd/user/`, symlinkade en och en till
+  `~/.config/systemd/user/`.
+- Ingen enhet är **enabled**. `scripts/session-ctl.sh start` startar dem från
+  `autostart.lua`, efter att Hyprland är uppe, och importerar Wayland-miljön först.
+  `graphical-session.target` och `hyprland-session.target` är aktiva i sessionen
+  (start-hyprland), så `PartOf=` stoppar tjänsterna vid utloggning.
+- **Reserv:** kommer en tjänst inte upp startar `session-ctl.sh` programmet
+  direkt via Hyprland som förut och skickar en kritisk notis med namnet.
+- Allt som startar eller stoppar programmen går via `session-ctl.sh`
+  (`start|stop|restart|reload <namn>`): `wallpaper-cycle.sh`, Håll vaken i
+  inställningspanelen och Super+Shift+R. Kommandona fungerar också mot program
+  som körs utanför systemd.
+- Loggar: `journalctl --user -u waybar` osv.
+
+## Kontroll före commit (2026-12-19)
+
+`scripts/check.sh` kontrollerar `Hyprland --verify-config`, `bash -n` på alla
+skript, JSON i waybar/fastfetch/swaync/wlogout och `systemd-analyze --user verify`
+på enheterna. Den startar inget. Körs automatiskt av `.githooks/pre-commit`
+(`git config core.hooksPath .githooks`, lokalt i `.git/config`, så det måste
+göras om vid en ny klon). Testad 2026-12-19 mot avsiktliga fel i lua, skript och JSON.
 - `hyprlock.conf` / `hypridle.conf` — skärmlås/idle (fortfarande i klassiskt
   hyprlang-format, inte lua — separata program, inte del av migreringen).
   `hypridle.conf`-tider (uppdaterade 2026-09-16): dimma 5 min, lås 10 min,

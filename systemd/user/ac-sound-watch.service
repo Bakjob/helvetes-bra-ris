@@ -1,0 +1,11 @@
+[Unit]
+Description=Ljud när laddkabeln kopplas in/ur (dotfiles-rice)
+# Startas av hypr/scripts/session-ctl.sh vid inloggning (inte enabled).
+PartOf=graphical-session.target
+After=graphical-session.target
+Requisite=graphical-session.target
+
+[Service]
+ExecStart=%h/.config/hypr/scripts/ac-sound-watch.sh
+Restart=on-failure
+RestartSec=2

@@ -49,35 +49,40 @@ else
     wallust run "$image_path" --skip-sequences --quiet
 fi
 
+SESSION_CTL="$DOTFILES/hypr/scripts/session-ctl.sh"
+
 # hyprpaper cachar sin bildväg vid start och har inget skriptbart IPC (bara
 # ett binärt Hyprwire-protokoll, ingen text-hyprctl) - enda tillförlitliga
-# sättet att byta bild är att döda och starta om den. Den startas via
-# Hyprland (hyprctl dispatch exec_cmd), inte direkt härifrån: annars hamnar
-# den i den här systemd-tjänstens cgroup istället för i sessionen.
-pkill -x hyprpaper 2>/dev/null || true
-sleep 0.3
-hyprctl dispatch 'hl.dsp.exec_cmd("hyprpaper")' >/dev/null 2>&1 || true
+# sättet att byta bild är att starta om den. session-ctl.sh gör det via
+# systemd, eller via Hyprland om den körs utanför systemd - aldrig direkt
+# härifrån, annars hamnar den i den här tjänstens cgroup.
+"$SESSION_CTL" restart hyprpaper || true
 
 # Kantfärgerna (hypr/colors.lua) kräver en reload. Den nollställer
 # runtime-inställningar, så valda skärmeffekter laddas igen efteråt.
-hyprctl reload >/dev/null 2>&1 || true
+# Kontrollera configen först (--verify-config startar ingen compositor).
+# Är den trasig - t.ex. en halvskriven colors.lua från wallust - läggs
+# ankarfärgerna tillbaka; är den fortfarande trasig hoppar vi över reloaden
+# hellre än att ladda in en config utan keybinds.
+HYPR_CFG="$DOTFILES/hypr/hyprland.lua"
+if ! Hyprland --config "$HYPR_CFG" --verify-config >/dev/null 2>&1; then
+    echo "Hyprland-configen är ogiltig efter temabytet - återställer hypr/colors.lua från ankaret" >&2
+    cp "$DOTFILES/wallust/anchor/hypr-colors.lua" "$DOTFILES/hypr/colors.lua"
+fi
+if Hyprland --config "$HYPR_CFG" --verify-config >/dev/null 2>&1; then
+    hyprctl reload >/dev/null 2>&1 || true
+else
+    echo "Hyprland-configen är fortfarande ogiltig - hoppar över hyprctl reload" >&2
+    notify-send -u critical "Bakgrundsbyte" "Hyprland-configen är ogiltig, reload överhoppad. Kör: Hyprland --verify-config" 2>/dev/null || true
+fi
 "$DOTFILES/hypr/scripts/effects.sh" apply || true
 
 # waybar och swaync laddas bara om, de startas inte om. En omstart av swaync
-# stängde av Stör ej och tömde notishistoriken varje timme. SIGUSR2 = waybar
-# läser om config + CSS (och därmed colors.css). Kör waybar inte alls startas
-# den via Hyprland. eww läser om colors.scss själv när filen ändras.
-if pgrep -x waybar >/dev/null; then
-    pkill -SIGUSR2 -x waybar || true
-else
-    hyprctl dispatch 'hl.dsp.exec_cmd("waybar")' >/dev/null 2>&1 || true
-fi
-
-if pgrep -x swaync >/dev/null; then
-    swaync-client --reload-css >/dev/null 2>&1 || true
-else
-    hyprctl dispatch 'hl.dsp.exec_cmd("swaync")' >/dev/null 2>&1 || true
-fi
+# stängde av Stör ej och tömde notishistoriken varje timme. waybar får
+# SIGUSR2 (läser om config + CSS, och därmed colors.css), swaync bara CSS.
+# Kör något av dem inte alls startas det. eww läser om colors.scss själv.
+"$SESSION_CTL" reload waybar || true
+"$SESSION_CTL" reload swaync || true
 
 # Befintliga kitty-fönster behåller sina färger tills de stängs (eller
 # ctrl+shift+f5 manuellt) - nya fönster som öppnas efter det här får de

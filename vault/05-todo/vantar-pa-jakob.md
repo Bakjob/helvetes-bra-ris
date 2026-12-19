@@ -7,6 +7,13 @@ punkten är klar, eller flytta den till [[../02-beslut/changelog]] med datum.
 
 ## Aktivt öppna
 
+- **Kolla sessionen efter nästa inloggning** (2026-12-19). Då startas waybar,
+  swaync, eww m.fl. för första gången som systemd-tjänster. Allt ska se ut som
+  vanligt. En kritisk notis "Sessionstart" betyder att någon tjänst inte kom upp
+  och startades direkt i stället (`journalctl --user -b` visar varför).
+- **Beslut: ögonblicksbilder med Timeshift?** (2026-12-19). Förklarat i chatten,
+  se robusthetspunkt 5 i [[wishlist]].
+
 - **Titta på rofi med blur** (2026-12-19). `hyprctl reload` är kört (inga
   configfel), så regeln gäller nu. Öppna rofi och kolla att det ser bra ut med blur bakom.
 - **Testa Stör ej i systemmenyn** (2026-12-19): slå på Stör ej i swaync eller

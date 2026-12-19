@@ -20,10 +20,11 @@ case "$1" in
         ;;
     keep-awake)
         # "Håll vaken" = hypridle stoppad (ingen dimning/låsning/vila)
+        # Via session-ctl.sh: hypridle är en systemd-tjänst sedan 2026-12-19.
         if pgrep -x hypridle >/dev/null; then
-            pkill -x hypridle
+            ~/.config/hypr/scripts/session-ctl.sh stop hypridle
         else
-            hyprctl dispatch 'hl.dsp.exec_cmd("hypridle")' >/dev/null
+            ~/.config/hypr/scripts/session-ctl.sh start hypridle
         fi
         ;;
     mic)

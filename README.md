@@ -23,7 +23,7 @@ det som ligger här är alltså exakt det som faktiskt används, inte en kopia.
 | `bashrc` | `~/.bashrc` | shell |
 | `spicetify/Themes/SvenskSkog/` | `~/.config/spicetify/Themes/SvenskSkog` | Spotify-tema (via spicetify-cli) |
 | `wallust/` | `~/.config/wallust` | dynamiskt tema per bakgrundsbild |
-| `systemd/user/*.{service,timer}` | enskilda filer i `~/.config/systemd/user/` | `wallpaper-cycle` (bakgrundsbyte varje heltimme) |
+| `systemd/user/*.{service,timer}` | enskilda filer i `~/.config/systemd/user/` | `wallpaper-cycle` (bakgrundsbyte varje heltimme), `eww`, `ac-sound-watch` |
 
 ## vault/
 
