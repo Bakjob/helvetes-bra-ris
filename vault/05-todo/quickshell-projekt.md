@@ -1,7 +1,25 @@
 # Projekt: byt eww mot Quickshell
 
 Beslutat 2026-12-19: Jakob vill byta ut alla eww-paneler mot Quickshell och köra
-Quickshell som standard. Inte påbörjat.
+Quickshell som standard.
+
+## Design (Jakob 2026-12-19)
+
+Temat (Svensk skog, dynamiska wallust-färger) är bra och ska behållas. Panelerna
+känns däremot "primitiva" och ska få **mer pizzazz**: mjuka in- och
+utanimationer (glid och skala), hover-effekter, animerade reglage och staplar,
+mjuka skuggor och blur bakom, ikoner och rundade kort i lager. Det ska kännas
+polerat, ungefär som kontrollcentret på en mobil, men utan att bli plottrigt.
+Fas 0 bygger gemensamma komponenter (kort, bricka, reglage, stapel, rubrik,
+animationstider) så att alla paneler får samma känsla.
+
+## Hur arbetet körs
+
+Varje fas körs i en egen Claude-session (Jakobs önskan). Huvudsessionen startar
+dem **en i taget**, eftersom faserna delar filer (`quickshell/shell.qml`,
+`waybar/config.jsonc`, `session-ctl.sh`) och bygger på varandra. Alla jobbar
+direkt i `~/dotfiles` (inget worktree), eftersom repot är den levande configen.
+Varje fas avslutas med commit och push och en rad i changelogen, och bockas av nedan.
 
 ## Varför
 
@@ -36,7 +54,7 @@ Kopplingar som måste flyttas: fyra `on-click` i `waybar/config.jsonc`,
 eww och Quickshell körs parallellt tills en panel är ersatt. Varje fas byter
 bara de waybar-klick som hör till den.
 
-0. **Grund.** `sudo pacman -S quickshell` (`extra`, 0.3.2). Lägg till `quickshell/`
+0. **Grund och designkomponenter.** Komponenterna enligt Design ovan. `sudo pacman -S quickshell` (`extra`, 0.3.2). Lägg till `quickshell/`
    i dotfiles, symlinkad till `~/.config/quickshell`. Gör en wallust-template som
    skriver `quickshell/colors.json`, och läs den med `FileView` med
    `watchChanges`, så att det dynamiska temat följer med. Lägg till
@@ -53,7 +71,7 @@ bara de waybar-klick som hör till den.
 
 ## Öppna frågor till Jakob
 
-- Ska panelerna se ut som i dag (samma Svensk skog-stil), eller göras om?
+- ~~Samma utseende eller nytt?~~ Besvarat 2026-12-19: samma tema, mer pizzazz (se Design).
 - Ska waybar också bytas mot en Quickshell-bar senare, eller ligga kvar?
 
 ## Exempel: batterimenyn i Quickshell

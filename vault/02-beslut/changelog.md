@@ -9,6 +9,8 @@ Nyast överst.
 - **Beslut:** alla eww-paneler ska bytas mot Quickshell, som ska bli standard.
   Händelsestyrt i stället för nio poll-skript, och QML passar Jakobs Vue-vana.
   Plan i faser och ett exempel i [[../05-todo/quickshell-projekt]].
+- Panelerna ska behålla temat men få "mer pizzazz" (animationer, hover, skuggor).
+  Varje fas körs i en egen session, en i taget.
 
 ## 2026-12-19 — Fusklapp på Super+H; Hyprland laddar om sig själv
 

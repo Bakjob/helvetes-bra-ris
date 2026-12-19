@@ -7,8 +7,8 @@ punkten är klar, eller flytta den till [[../02-beslut/changelog]] med datum.
 
 ## Aktivt öppna
 
-- **Quickshell-projektet: två frågor** (2026-12-19), se [[quickshell-projekt]]:
-  samma utseende som i dag eller nytt? Ska waybar också bytas senare?
+- **Quickshell-projektet: en fråga kvar** (2026-12-19), se [[quickshell-projekt]]:
+  ska waybar också bytas mot Quickshell senare?
 
 - **Testa fusklappen: Super+H** (2026-12-19). Den är redan aktiv. Kolla att
   bredden och texten ser bra ut. Claude har bara sett listan som text, inte i rofi.
