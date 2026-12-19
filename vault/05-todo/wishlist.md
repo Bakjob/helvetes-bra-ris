@@ -89,10 +89,37 @@ Hittat vid en genomgång av hela repot. Jakob valde vilka punkter som skulle gö
 - [x] ~~hypridle: vila bara på batteri~~. Avböjt 2026-12-19: Jakob vill att
       datorn går i vila efter 20 min även på laddare.
 - [ ] waybar, swaync, eww och hypridle startas en gång i `autostart.lua` och
-      startas inte om om de kraschar.
+      startas inte om om de kraschar. Se robusthetsgenomgången nedan.
 - [ ] Touchscreen: inga "Wrong input report length" under kärna 7.3.6 (0 träffar
       2026-12-18). Felet kan vara fixat uppströms. Testa pekskärmen innan
       kärnprojektet ovan påbörjas.
 - [x] (klart 2026-12-19) Vaulten sade kärna `6.19.8-arch1-3-surface`, men datorn kör `7.3.6-arch1-1-surface`.
 - [ ] 71 paketuppdateringar väntar och det finns 4 föräldralösa paket (granite7,
       hyprwayland-scanner, lua54, rust). Kolla att lua54 inte behövs av lua-configen innan något tas bort.
+
+## Robusthet, genomgång 2026-12-19 — förslag, inte åtgärdat än
+
+Redan bra: GRUB har vanliga `linux` (7.3.8) som reservkärna bredvid
+`linux-surface`. zram, systemd-oomd och fstrim är på. Dotfiles ligger i git med remote.
+
+- [ ] **Kontrollera Hyprland-configen före varje timvis reload.** `wallpaper-cycle.sh`
+      kör `hyprctl reload` varje timme på en `hypr/colors.lua` som wallust genererar.
+      Blir filen trasig kan reloaden ge en config utan keybinds. Testat 2026-12-19:
+      `Hyprland --config … --verify-config` ger rc=1 på en trasig `colors.lua`.
+      Förslag: kontrollera först, och vid fel kopiera tillbaka ankarfilen innan
+      reload. Gör dessutom `require("colors")` i `hyprland.lua` till ett `pcall`
+      med ankarfärgerna som reserv.
+- [ ] **Kraschtålighet via systemd.** Sessionen har redan `hyprland-session.target`
+      och `graphical-session.target` aktiva, med Wayland-miljön importerad.
+      waybar, swaync, hypridle, hyprpaper och hyprsunset har färdiga user-enheter
+      med `Restart=on-failure`. eww, wob och ac-sound-watch behöver egna enheter.
+      `wallpaper-cycle.sh` byter då `pkill`/`exec_cmd` mot
+      `systemctl --user reload/restart`. Kräver en omstart av sessionen för att testas ordentligt.
+- [ ] **Kontrollskript före commit** (`scripts/check.sh` eller git pre-commit-hook):
+      `Hyprland --verify-config`, `bash -n`/shellcheck på skripten och en
+      JSON-koll av waybar-configen. Fångar fel innan de körs live.
+- [ ] `paccache.timer` är avstängd och pacman-cachen är 9,2 GB.
+      `sudo systemctl enable --now paccache.timer` behåller de tre senaste
+      versionerna av varje paket, så nedgradering fortfarande går.
+- [ ] Inga ögonblicksbilder av systemet: ext4, ingen timeshift eller snapper.
+      Ett alternativ är timeshift i rsync-läge, men det kräver diskutrymme och att Jakob vill ha det.
