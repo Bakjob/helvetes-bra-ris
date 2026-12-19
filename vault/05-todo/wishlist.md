@@ -94,8 +94,8 @@ Hittat vid en genomgång av hela repot. Jakob valde vilka punkter som skulle gö
       2026-12-18). Felet kan vara fixat uppströms. Testa pekskärmen innan
       kärnprojektet ovan påbörjas.
 - [x] (klart 2026-12-19) Vaulten sade kärna `6.19.8-arch1-3-surface`, men datorn kör `7.3.6-arch1-1-surface`.
-- [ ] 71 paketuppdateringar väntar och det finns 4 föräldralösa paket (granite7,
-      hyprwayland-scanner, lua54, rust). Kolla att lua54 inte behövs av lua-configen innan något tas bort.
+- [x] (uppgraderat 2026-12-19; föräldralösa kvar, se [[vantar-pa-jakob]]) 71 paketuppdateringar väntade och det finns 4 föräldralösa paket (granite7,
+      hyprwayland-scanner, lua54, rust). Kollat 2026-12-19: lua54 behövs inte (Hyprland använder `lua` 5.5).
 
 ## Robusthet, genomgång 2026-12-19 — förslag, inte åtgärdat än
 

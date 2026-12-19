@@ -2,7 +2,7 @@
 
 - **Distro:** EndeavourOS (Arch-baserad)
 - **Session:** Wayland, startas via GDM (`gdm-wayland-session` → `start-hyprland`)
-- **Kärna:** `linux-surface` (7.3.6-arch1-1-surface per 2026-12-19)
+- **Kärna:** `linux-surface` (7.3.9-arch1-2-surface installerad 2026-12-19; vanliga `linux` 7.3.9 som reserv i GRUB)
 - **WM:** [[../01-appar/hyprland|Hyprland]] 0.57.2
 - **Terminal:** [[../01-appar/kitty|kitty]]
 - **Shell:** bash ([[../01-appar/bash|.bashrc]]) med [[../01-appar/starship|starship]]-prompt

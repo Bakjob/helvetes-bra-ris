@@ -2,6 +2,16 @@
 
 Nyast överst.
 
+## 2026-12-19 — Systemuppgradering (76 paket), kärna 7.3.9
+
+Jakob körde `yay`. 76 paket uppgraderades utan fel, bland andra `linux-surface`
+7.3.6 → 7.3.9-arch1-2, `linux` 7.3.8 → 7.3.9, Hyprland 0.57.2-4 → -5 och
+claude-desktop. Initramfs byggdes om för båda kärnorna, inga uppdateringar
+kvar (`checkupdates`, `yay -Qua`), `checkrebuild` tom. Den körande kärnan
+(7.3.6) saknar nu sina moduler på disk, så omstart krävs.
+`/etc/pacman.d/endeavouros-mirrorlist.pacnew` (från 15 dec) skiljer sig bara i spegelordningen.
+`lua54` behövs inte: Hyprland länkar mot `liblua.so.5.5` från paketet `lua`.
+
 ## 2026-12-19 — Robusthet: config-kontroll, systemd-tjänster, pre-commit, paccache
 
 Jakob valde punkt 1–4 från robusthetsgenomgången (se [[../05-todo/wishlist]]):

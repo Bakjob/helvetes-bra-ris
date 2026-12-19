@@ -7,6 +7,13 @@ punkten är klar, eller flytta den till [[../02-beslut/changelog]] med datum.
 
 ## Aktivt öppna
 
+- **Starta om datorn** (2026-12-19). Kärnan uppgraderades till 7.3.9, och den
+  körande 7.3.6 saknar sina moduler på disk. Omstarten är också första
+  inloggningen där sessionens program startas som systemd-tjänster, se punkten nedan.
+- **Ta bort föräldralösa paket (frivilligt)** (2026-12-19):
+  `sudo pacman -Rns granite7 hyprwayland-scanner lua54 rust`. Inget använder dem,
+  `lua54` inräknat.
+
 - **Kolla sessionen efter nästa inloggning** (2026-12-19). Då startas waybar,
   swaync, eww m.fl. för första gången som systemd-tjänster. Allt ska se ut som
   vanligt. En kritisk notis "Sessionstart" betyder att någon tjänst inte kom upp
