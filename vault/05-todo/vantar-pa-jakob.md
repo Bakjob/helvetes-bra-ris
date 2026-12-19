@@ -7,6 +7,9 @@ punkten är klar, eller flytta den till [[../02-beslut/changelog]] med datum.
 
 ## Aktivt öppna
 
+- **Minecraft-LAN: öppna brandväggen och bekräfta att det fungerar** (2026-12-19),
+  se [[../03-felsokning/minecraft-lan-brandvagg]].
+
 - **Starta om datorn** (2026-12-19). Kärnan uppgraderades till 7.3.9, och den
   körande 7.3.6 saknar sina moduler på disk. Omstarten är också första
   inloggningen där sessionens program startas som systemd-tjänster, se punkten nedan.
