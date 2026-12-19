@@ -144,3 +144,9 @@ Nytt och roligt (alla i `extra` om inget annat står):
 - [ ] Hyprland-pluginet `hyprexpo` (översikt över alla arbetsytor) via `hyprpm`.
 - [ ] **Beslutat 2026-12-19, eget projekt:** [[quickshell-projekt]]. Quickshell: det nya stora inom Hyprland-ricing (QML-baserad bar och widgets,
       ersätter eww/ags i många riggar). Ett stort projekt, inget att göra i förbifarten.
+
+- [ ] **Samma självdödar-mönster i `ac-sound-watch.sh` och `wob-init.sh`** (hittat
+      2026-12-19): `pgrep -f "$self"` med den upplösta sökvägen följt av
+      `kill -9` träffar alla processer vars kommandorad innehåller sökvägen, t.ex.
+      en editor med filen öppen. `proc_pattern` för ac-sound-watch i
+      `session-ctl.sh` är också oförankrad. Förankra som i `cava-waybar.sh`.

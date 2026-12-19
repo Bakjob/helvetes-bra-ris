@@ -2,6 +2,14 @@
 
 Nyast överst.
 
+## 2026-12-19 — cava bara när musik spelas; waybar behålls
+
+- Jakob värderar batteri högt. Mätningen (se [[../01-appar/waybar]]) visade
+  waybar ≈0,1 % CPU men cava ≈1 % hela tiden. cava körs nu bara medan en
+  mediaspelare spelar, se [[../01-appar/cava]].
+- **Beslut:** waybar behålls, eftersom den är så billig. Quickshell-projektet
+  byter bara eww-panelerna.
+
 ## 2026-12-19 — Quickshell fas 0: grund och designkomponenter
 
 - Jakob installerade quickshell 0.3.2. `quickshell/` finns nu i repot,

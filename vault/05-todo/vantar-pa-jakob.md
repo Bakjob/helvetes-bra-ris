@@ -17,9 +17,6 @@ punkten är klar, eller flytta den till [[../02-beslut/changelog]] med datum.
      Kolla läget under waybar, blur, skugga, animationerna och hover, och att
      den stänger vid klick utanför och med Esc.
 
-- **Quickshell-projektet: en fråga kvar** (2026-12-19), se [[quickshell-projekt]]:
-  ska waybar också bytas mot Quickshell senare?
-
 - **Testa fusklappen: Super+H** (2026-12-19). Den är redan aktiv. Kolla att
   bredden och texten ser bra ut. Claude har bara sett listan som text, inte i rofi.
 

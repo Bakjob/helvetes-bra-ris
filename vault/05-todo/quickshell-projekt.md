@@ -72,7 +72,7 @@ bara de waybar-klick som hör till den.
 ## Öppna frågor till Jakob
 
 - ~~Samma utseende eller nytt?~~ Besvarat 2026-12-19: samma tema, mer pizzazz (se Design).
-- Ska waybar också bytas mot en Quickshell-bar senare, eller ligga kvar?
+- ~~Ska waybar också bytas?~~ Besvarat 2026-12-19: **nej, waybar behålls** (≈0,1 % CPU, se [[../01-appar/waybar]]). Quickshell ersätter bara eww-panelerna.
 
 ## Exempel: batterimenyn i Quickshell
 
