@@ -2,6 +2,14 @@
 
 Nyast överst.
 
+## 2026-12-19 — Pekplattan fungerar medan tangenter hålls in
+
+I Minecraft låste sig kameran när Jakob höll in WASD och tittade runt med
+pekplattan. Orsaken var `disable_while_typing`, som tolkar en intryckt tangent som
+skrivande och stänger av pekplattan. Jakob valde att stänga av den helt (i stället
+för ett kortkommando som slår av och på). Den är avstängd i `hypr/input.lua` och
+live via `hyprctl eval`, utan reload. libinputs handflatedetektering finns kvar.
+
 ## 2026-12-19 — Systemuppgradering (76 paket), kärna 7.3.9
 
 Jakob körde `yay`. 76 paket uppgraderades utan fel, bland andra `linux-surface`

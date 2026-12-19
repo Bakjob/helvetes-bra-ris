@@ -14,7 +14,9 @@ formatet) — se [[../03-felsokning/hyprland-lua-migration]] för status och kä
   `wallust` vid varje bakgrundsbyte eller kopieras från `wallust/anchor/` för
   ankarbilden — inte gitspårad längre, se [[../04-tema/dynamiskt-tema]].
 - `monitors.lua` — monitor-setup. **Tom just nu**, se felsökningsnoten.
-- `input.lua` — tangentbord/mus-inställningar.
+- `input.lua` — tangentbord/mus-inställningar. `disable_while_typing = false`
+  sedan 2026-12-19: med den på ignorerades pekplattan så länge en tangent hölls
+  in, så det gick inte att titta runt med pekplattan medan WASD hölls in i Minecraft.
 - `keybinds.lua` — alla keybindings, inkl. `XF86PowerOff` → `power-button.sh`
   (2026-09-15/18, se [[../02-beslut/changelog]]) och skärmdump →
   `screenshot.sh` (2026-09-18).
