@@ -121,5 +121,5 @@ Redan bra: GRUB har vanliga `linux` (7.3.8) som reservkärna bredvid
 - [x] (klart 2026-12-19, Jakob körde kommandot) `paccache.timer` var avstängd och pacman-cachen är 9,2 GB.
       `sudo systemctl enable --now paccache.timer` behåller de tre senaste
       versionerna av varje paket, så nedgradering fortfarande går.
-- [ ] Inga ögonblicksbilder av systemet: ext4, ingen timeshift eller snapper.
+- [ ] (beslutat 2026-12-19: ja, timeshift + timeshift-autosnap, väntar på installation) Inga ögonblicksbilder av systemet: ext4, ingen timeshift eller snapper.
       Ett alternativ är timeshift i rsync-läge, men det kräver diskutrymme och att Jakob vill ha det.

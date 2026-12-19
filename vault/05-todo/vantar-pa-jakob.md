@@ -11,8 +11,14 @@ punkten är klar, eller flytta den till [[../02-beslut/changelog]] med datum.
   swaync, eww m.fl. för första gången som systemd-tjänster. Allt ska se ut som
   vanligt. En kritisk notis "Sessionstart" betyder att någon tjänst inte kom upp
   och startades direkt i stället (`journalctl --user -b` visar varför).
-- **Beslut: ögonblicksbilder med Timeshift?** (2026-12-19). Förklarat i chatten,
-  se robusthetspunkt 5 i [[wishlist]].
+- **Installera Timeshift** (2026-12-19, Jakob sa ja). Tre steg, i ordning:
+  1. `sudo pacman -S timeshift` (officiella `extra`, drar in `cronie`).
+  2. `yay -S timeshift-autosnap` (AUR). PKGBUILD är granskad av Claude: den
+     installerar bara en pacman-hook, `/etc/timeshift-autosnap.conf` och skriptet.
+  3. `sudo timeshift --create --rsync --snapshot-device /dev/nvme0n1p2 --comments "Första ögonblicksbilden"`.
+     Den första kopian är cirka 25 GB (`/home` ingår inte) och hamnar i `/timeshift` på samma partition.
+  Säg till när det är klart, så kollar Claude configen (t.ex. `updateGrub`, som
+  bara behövs med btrfs) och dokumenterar i vaulten.
 
 - **Titta på rofi med blur** (2026-12-19). `hyprctl reload` är kört (inga
   configfel), så regeln gäller nu. Öppna rofi och kolla att det ser bra ut med blur bakom.

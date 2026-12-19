@@ -16,7 +16,10 @@ Jakob valde punkt 1–4 från robusthetsgenomgången (se [[../05-todo/wishlist]]
 3. `scripts/check.sh` och en pre-commit-hook.
 4. `paccache.timer` påslagen (Jakob körde `sudo systemctl enable --now paccache.timer`).
 
-Punkt 5 (ögonblicksbilder med Timeshift) förklarad men inte beslutad.
+Punkt 5: **beslutat att införa Timeshift** (rsync-läge, ext4) med
+`timeshift-autosnap`, så att en kopia tas före varje pacman-uppdatering. Inga
+schemalagda kopior till att börja med. Installationen kräver sudo, se
+[[../05-todo/vantar-pa-jakob]].
 
 ## 2026-12-19 — Rofi-blur, Stör ej-synk; vila på laddare behålls
 
