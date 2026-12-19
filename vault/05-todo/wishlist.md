@@ -123,3 +123,24 @@ Redan bra: GRUB har vanliga `linux` (7.3.8) som reservkärna bredvid
       versionerna av varje paket, så nedgradering fortfarande går.
 - [ ] (beslutat 2026-12-19: ja, timeshift + timeshift-autosnap, väntar på installation) Inga ögonblicksbilder av systemet: ext4, ingen timeshift eller snapper.
       Ett alternativ är timeshift i rsync-läge, men det kräver diskutrymme och att Jakob vill ha det.
+
+## Analys "nytt och coolt" 2026-12-19 — förslag, inget beslutat
+
+Saker som saknas eller kan bli bättre:
+- [ ] **Ingen backup av `/home`** (62 GB). Bara dotfiles ligger i git. Förslag:
+      restic eller borg mot extern disk eller moln. (Timeshift tar inte heller `/home`.)
+- [ ] **Ingen diskkryptering** (ext4 utan LUKS på en bärbar dator). Kräver i
+      praktiken ominstallation, så det är något att komma ihåg till nästa gång.
+- [ ] Secure Boot avstängt (setup mode). Kan ordnas med `sbctl`, låg prioritet.
+- [ ] Pekskärmen fungerar fortfarande bara ibland (Jakob 2026-12-19), se kärnprojektet ovan.
+
+Nytt och roligt (alla i `extra` om inget annat står):
+- [ ] **Prism Launcher + Fabric + Sodium** för Minecraft: mycket högre FPS på
+      Intel-grafik, enkel modhantering. `gamemode` kan ge lite till.
+- [ ] Urklippshistorik: `cliphist` + rofi-meny (Super+V), vanligt i Hyprland-riggar.
+- [ ] `hyprpicker`, färgväljare för hela skärmen (passar temaarbetet).
+- [ ] `yazi` (filhanterare i terminalen), `lazygit`, `atuin` (sökbar skalhistorik).
+- [ ] LocalSend (AUR/flatpak) eller KDE Connect för att skicka filer till och från mobilen.
+- [ ] Hyprland-pluginet `hyprexpo` (översikt över alla arbetsytor) via `hyprpm`.
+- [ ] Quickshell: det nya stora inom Hyprland-ricing (QML-baserad bar och widgets,
+      ersätter eww/ags i många riggar). Ett stort projekt, inget att göra i förbifarten.
