@@ -2,6 +2,15 @@
 
 Nyast överst.
 
+## 2026-12-19 — Fusklapp på Super+H; Hyprland laddar om sig själv
+
+Jakob har svårt att komma ihåg kortkommandon och kommandon. Nu visar Super+H en
+sökbar fusklapp i rofi, byggd från bindernas `description` och en
+kommandolista, se [[../01-appar/hyprland]]. **Upptäckt på vägen:** Hyprland laddar
+om configen automatiskt när en fil sparas (`misc:disable_autoreload = false`).
+Tidigare ändringar i `hypr/` (t.ex. rofi-blur och pekplattan) gällde alltså redan
+när filen sparades, och `hyprctl reload` behövdes inte. Står nu i CLAUDE.md.
+
 ## 2026-12-19 — Urklippshistorik på Super+V
 
 Jakob ville ha urklippshistorik från analysen. Gjort med cliphist + rofi och en

@@ -56,6 +56,14 @@ förstå vad han kör innan han kör det, inte bara klistra in blint.
 | `wallust/` | `~/.config/wallust` | Dynamiskt tema per bakgrund, se [[vault/04-tema/dynamiskt-tema]] |
 | `systemd/user/*.{service,timer}` | enskilda filer symlinkade till `~/.config/systemd/user/` (inte hela mappen — den har annat innehåll, t.ex. `ssh-agent.socket`) | `wallpaper-cycle`, `eww`, `ac-sound-watch` (resten av sessionens tjänster är paketens egna, se [[vault/01-appar/hyprland]]) |
 
+## Hyprland laddar om sig själv
+
+`misc:disable_autoreload` är av, så **varje sparad fil under `hypr/` gäller
+direkt** i den körande sessionen, utan `hyprctl reload`. Kör `scripts/check.sh`
+(eller `Hyprland --config <kopia> --verify-config`) på osäkra ändringar innan
+filen sparas. Nya binds ska ha `{ description = "…" }`, eftersom den visas i
+fusklappen (Super+H).
+
 ## Kontroll före commit
 
 `scripts/check.sh` körs av pre-commit-hooken (`.githooks/`) och kontrollerar

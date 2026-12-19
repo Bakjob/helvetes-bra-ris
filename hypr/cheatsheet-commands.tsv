@@ -1,0 +1,13 @@
+# Kommandon som visas i fusklappen (Super+H). En rad per kommando:
+# kommando<TAB>beskrivning. Enter i fusklappen kopierar kommandot.
+yay	Uppdatera hela systemet (en gång i veckan räcker, starta om efter ny kärna)
+~/dotfiles/scripts/check.sh	Kontrollera riggens config innan något laddas om
+hyprctl reload	Ladda om Hyprland-configen (stänger av skärmeffekter)
+~/.config/hypr/scripts/clipboard.sh clear	Töm urklippshistoriken
+sudo firewall-cmd --zone=public --add-service=minecraft	Öppna brandväggen för Minecraft-LAN (gäller till omstart)
+ip -4 -br addr	Visa datorns IP-adress (t.ex. för Minecraft-LAN)
+journalctl --user -b -p err	Visa fel från den här inloggningen
+systemctl --user status waybar	Status för waybar (eller swaync, eww, hypridle …)
+~/.config/hypr/scripts/session-ctl.sh restart waybar	Starta om waybar (eller swaync, eww …)
+btop	Systemmonitor: CPU, minne, processer
+pacman -Qdtq	Lista paket som inget längre använder

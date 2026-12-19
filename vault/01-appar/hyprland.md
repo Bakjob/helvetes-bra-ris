@@ -52,6 +52,26 @@ borta om de dog.
   som körs utanför systemd.
 - Loggar: `journalctl --user -u waybar` osv.
 
+## Automatisk omladdning (upptäckt 2026-12-19)
+
+`misc:disable_autoreload` är `false`, så Hyprland läser om configen av sig själv
+när en fil under `hypr/` sparas. Varje ändring där gäller alltså **direkt**, utan
+`hyprctl reload`, och nollställer runtime-inställningar på samma sätt. Det
+upptäcktes när nya `description` på binds syntes live utan reload. Därför: kör
+`scripts/check.sh` innan en hypr-fil sparas, eller redigera en kopia först om
+ändringen är osäker.
+
+## Fusklapp (Super+H, 2026-12-19)
+
+`scripts/cheatsheet.sh` visar alla kortkommandon och några användbara kommandon
+i rofi, och listan är sökbar. Kortkommandona läses live med `hyprctl binds -j`, med
+texten från `description` på varje `hl.bind` i `keybinds.lua`. Arbetsytorna 1–5
+slås ihop till en rad. Kommandona kommer från `hypr/cheatsheet-commands.tsv`
+(kommando, tabb, beskrivning), och Enter på ett kommando kopierar det.
+`scripts/check.sh` felmarkerar binds utan `description`. Testat 2026-12-19:
+`{ description = "…" }` som tredje argument till `hl.bind` fungerar (syns i
+`hyprctl binds -j`), och `hl.unbind` tar bort en bind.
+
 ## Urklippshistorik (2026-12-19)
 
 Super+V öppnar `scripts/clipboard.sh`, som visar historiken från `cliphist` i

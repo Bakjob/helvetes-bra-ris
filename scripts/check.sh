@@ -19,12 +19,23 @@ else
     printf '%s\n' "$out" | sed -n '/Config parsing result/,$p' | sed 's/^/        /'
 fi
 
+echo "Kortkommandon"
+# Fusklappen (Super+H) visar description - en bind utan blir obegriplig där.
+missing=$(grep -n '^hl\.bind(' hypr/keybinds.lua | grep -v 'description = ')
+if [ -z "$missing" ]; then
+    ok "alla binds i hypr/keybinds.lua har description"
+else
+    bad "binds utan description (syns dåligt i fusklappen):"
+    printf '%s\n' "$missing" | sed 's/^/        /'
+fi
+
 echo "Skalskript"
+sh_fail=0
 while IFS= read -r f; do
-    if bash -n "$f" 2>/tmp/check-$$.err; then :; else bad "$f"; sed 's/^/        /' /tmp/check-$$.err; fi
+    if bash -n "$f" 2>/tmp/check-$$.err; then :; else bad "$f"; sh_fail=1; sed 's/^/        /' /tmp/check-$$.err; fi
 done < <(find . -path ./.git -prune -o -path ./vault -prune -o -name '*.sh' -print | sort)
 rm -f /tmp/check-$$.err
-[ $fail -eq 0 ] && ok "bash -n på alla *.sh"
+[ $sh_fail -eq 0 ] && ok "bash -n på alla *.sh"
 if command -v shellcheck >/dev/null; then
     find . -path ./.git -prune -o -path ./vault -prune -o -name '*.sh' -print0 \
         | xargs -0 shellcheck -S error >/dev/null 2>&1 && ok "shellcheck (fel)" || bad "shellcheck hittade fel (kör shellcheck -S error själv)"

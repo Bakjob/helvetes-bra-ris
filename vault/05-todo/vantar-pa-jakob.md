@@ -7,6 +7,9 @@ punkten är klar, eller flytta den till [[../02-beslut/changelog]] med datum.
 
 ## Aktivt öppna
 
+- **Testa fusklappen: Super+H** (2026-12-19). Den är redan aktiv. Kolla att
+  bredden och texten ser bra ut. Claude har bara sett listan som text, inte i rofi.
+
 - **Installera cliphist** (2026-12-19): `sudo pacman -S cliphist`. Säg till efteråt,
   så startar Claude historiken och kopplar Super+V utan reload. Annars gäller det från nästa inloggning.
 
