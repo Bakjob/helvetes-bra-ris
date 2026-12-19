@@ -37,3 +37,20 @@ tooltipen visar SSID, signal och VPN-namn. Klick öppnar eww-`wifi-menu`. Den
 ligger före `pulseaudio`, vilket matchar `.align-wifi` (margin-right 256px) i
 `eww.scss`. Förut gick wifi-listan bara att nå via "Nätverk"-raden i
 systemmenyn, och Jakob hittade den inte.
+
+## Resursmätning (2026-12-19), inför frågan om Quickshell-bar
+
+Mätt med `ps` på den körande riggen:
+- `waybar` själv: 47 MB RSS, 82 s CPU-tid på ~21 timmar (≈0,1 % CPU i snitt).
+  Baren i sig kostar nästan inget.
+- `cava` (visualiseringen): 27 s CPU på 43 min, **≈1 % CPU hela tiden**. Det är
+  den största kostnaden i baren, trots vila vid tystnad.
+- Skriptmoduler som pollar: `gpu.sh` var 15 s, `systemstats-tooltip.sh` var 6 s,
+  `network.sh` (strömmande) och en modul med intervall 6 s.
+- Som jämförelse: `eww`-daemonen har bara 1 s CPU på 26 timmar. Det som kostar
+  i eww är poll-skripten den startar, inte daemonen.
+
+Slutsats: en Quickshell-bar sparar inte batteri jämfört med waybar självt, och
+Qt tar troligen mer minne. Vinsten vore att ersätta poll-skripten med inbyggda
+tjänster. cava behövs ändå för visualiseringen. Mät Quickshell på riktigt när
+fas 0 kör, innan det avgörs, se [[../05-todo/quickshell-projekt]].
