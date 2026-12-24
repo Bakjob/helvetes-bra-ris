@@ -1,2 +1,3 @@
 # En panel per fil. Ny panel = ny rad här och en rad i ../shell.qml.
+BatteryMenu 1.0 BatteryMenu.qml
 Demo 1.0 Demo.qml

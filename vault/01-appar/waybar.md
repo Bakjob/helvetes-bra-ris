@@ -12,7 +12,9 @@ Statusbar. Config: `waybar/config.jsonc` + `waybar/style.css`.
 - **`custom/cava`** — ljudvisualisering, kör `scripts/cava-waybar.sh` som i sin tur
   startar `cava -p ~/.config/cava/waybar.conf` (se [[cava]]).
 - **`custom/power-profile`** — klick kör `scripts/power-profile-cycle.sh`.
-- Batteri/wifi/volym-moduler öppnar eww-widgets (`eww open wifi-menu/volume-menu/battery-menu --toggle`).
+- Batteriet öppnar Quickshell-panelen (`qs ipc call menus toggle battery`, sedan
+  2026-12-24, se [[quickshell]]). Wifi och volym öppnar fortfarande eww-widgets
+  (`eww open wifi-menu/volume-menu --toggle`) tills deras faser är klara.
 - Flera moduler öppnar `btop` i ett flytande kitty-fönster (`--class btop-float`) för
   snabb systemvy.
 

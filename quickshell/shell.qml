@@ -12,5 +12,6 @@ ShellRoot {
     MenuIpc {}
 
     // En rad per panel:
+    BatteryMenu {}
     Demo {}       // fas 0, tas bort i fas 5
 }

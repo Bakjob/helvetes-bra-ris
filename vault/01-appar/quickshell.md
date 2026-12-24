@@ -13,7 +13,7 @@ quickshell/
   colors.json        från wallust (gitignorerad)
   components/        Theme, Colors, Menus (singletons) och designkomponenterna
     qmldir           en rad per komponent
-  panels/            en fil per panel (Demo.qml i dag)
+  panels/            en fil per panel (BatteryMenu.qml, Demo.qml)
     qmldir           en rad per panel
 ```
 
@@ -70,11 +70,12 @@ här komponenterna, så de får samma känsla. Mått och tider ändras på ett s
 | `ProgressBar` | stapel 0–1 | `value`, `barColor`, `shimmer`, `warnBelow`, `warnAbove`, `thickness` |
 | `Header` | panelrubrik med ikonbubbla | `glyph`, `title`, `subtitle`; barn läggs till höger |
 | `IconRow` | listrad | `glyph`, `text`, `value`, `active`, `interactive`, `clicked()` |
+| `Segments` | val av flera lägen, guldbrickan glider till det valda | `options` (`[{key, glyph, title, subtitle}]`), `current` (en `key`), `selected(key)` |
 | `Icon` | Nerd Font-glyf | `glyph`, `size`, `color` |
 
 **Principer:**
-- `Tile` och `Slider` ändrar inte sitt eget värde. De skickar `toggled()` /
-  `moved(v)`, och panelen sätter värdet från källan (UPower, PipeWire …), så
+- `Tile`, `Slider` och `Segments` ändrar inte sitt eget värde. De skickar
+  `toggled()` / `moved(v)` / `selected(key)`, och panelen sätter värdet från källan (UPower, PipeWire …), så
   att de alltid visar sanningen. Undantag: medan man drar följer reglaget musen.
 - Panelramen: glider ner 14 px, skalas från 0,94 och tonas in med lite
   fjädring (`OutBack`). Ut går snabbare och rakt (`InCubic`). Mjuk skugga
@@ -158,6 +159,40 @@ RSS från `ps`, CPU-tid från `/proc/<pid>/stat` (utime+stime, 100 ticks/s):
   6.12.1, "likely to cause crashes". Det är en paketeringsfråga i Arch (en
   ombyggnad kommer normalt snart). `Restart=on-failure` startar om tjänsten om
   den kraschar. Håll ett öga på `journalctl --user -u quickshell`.
+
+## Batterimenyn (fas 1, 2026-12-24)
+
+`panels/BatteryMenu.qml`, `qs ipc call menus toggle battery`, öppnas från
+batteriet i waybar. Visar procent och läge, tid kvar eller till full, energi i
+Wh, effekt i watt, batterihälsa, energiprofil (Spara/Balans/Prestanda) och en
+rad till GNOME:s energiinställningar.
+
+- **Allt är händelsestyrt** från `Quickshell.Services.UPower` (`UPower` och
+  `PowerProfiles`). Inga skript, ingen timer.
+- **Batteriet hämtas ur `UPower.devices`** (`isLaptopBattery`), inte
+  `displayDevice`: den senare saknar batterihälsa.
+- **Enheter i API:t:** `percentage` är 0–1 men `healthPercentage` 0–100. Tider är
+  i sekunder, `energy`/`energyCapacity` i Wh. Tiderna är 0 tills UPower har
+  räknat ut dem, då står det "Beräknar tid …".
+- **Tiden per profil är en gissning** (`≈`), med samma tal som i eww: Spara
+  drar 0,8 och Prestanda 1,3 gånger Balans. Den visas bara vid urladdning.
+- Laddningscykler finns i UPower men inte i Quickshells API, så de visas inte.
+- `gnome-control-center` startas genom `systemd-run --user`, så att fönstret
+  inte ligger i `quickshell.service` och dör när tjänsten startas om.
+
+**Testat live:** öppna och stänga via IPC, skärmdump vid urladdning, och att
+panelen följer med när profilen byts utifrån (`powerprofilesctl`).
+**Testat headless:** att skriva profilen från QML når power-profiles-daemon, och
+utseendet vid laddning, fulladdat och 9 % med påhittade värden.
+**Inte testat:** laddning på riktigt (datorn gick på batteri), ljussvepet live i
+den här panelen, klick med riktig mus (profilbrickorna, inställningsraden,
+waybar-ikonen och 350 ms-skyddet).
+
+| Läge | RSS | CPU |
+|---|---|---|
+| Stängd (20 s) | 150 MB | 0 % |
+| Öppen, urladdning (10 s) | 164 MB | 0 % |
+| Stängd igen (20 s) | 147 MB | 0 % |
 
 ## Demo-panelen
 

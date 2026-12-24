@@ -2,6 +2,16 @@
 
 Nyast överst.
 
+## 2026-12-24 — Quickshell fas 1: batterimenyn
+
+- `quickshell/panels/BatteryMenu.qml` ersätter eww:s batterimeny: samma innehåll
+  plus tid till full, energi i Wh och batterihälsa. Allt kommer händelsestyrt
+  från UPower, inga poll-skript. 0 % CPU både stängd och öppen vid urladdning.
+- Ny komponent `Segments` (val av läge med en guldbricka som glider), tänkt att
+  återanvändas i inställningarna i fas 4.
+- Batteriets klick i waybar går till Quickshell. eww-menyn ligger kvar till fas 5.
+- Laddningsläget är bara sett med påhittade värden, se [[../01-appar/quickshell]].
+
 ## 2026-12-24 — Quickshell körs live, fas 1 startad
 
 Jakob sa att vi kan fortsätta. Quickshell startades, demo-panelen kontrollerades

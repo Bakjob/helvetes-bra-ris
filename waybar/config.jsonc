@@ -121,6 +121,6 @@
             "warning": 25,
             "critical": 10
         },
-        "on-click": "eww open battery-menu --toggle"
+        "on-click": "qs ipc call menus toggle battery"
     }
 }

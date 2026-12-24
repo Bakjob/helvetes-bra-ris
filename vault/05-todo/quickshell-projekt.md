@@ -60,7 +60,7 @@ bara de waybar-klick som hör till den.
    `watchChanges`, så att det dynamiska temat följer med. Lägg till
    `quickshell.service` i `session-ctl.sh`. En gemensam `IpcHandler`
    (`qs ipc call menus toggle <namn>`) öppnar och stänger panelerna.
-1. **Batterimenyn.** Den är enklast (UPower) och fungerar som bevis på att grunden håller.
+1. ✅ **Klar 2026-12-24, se [[../01-appar/quickshell]]. Batterimenyn.** Den är enklast (UPower) och fungerar som bevis på att grunden håller.
 2. **Volymmenyn.** PipeWire-tjänsten ger volym och val av ljudenhet direkt.
 3. **Wifi + anslutning.** Börja med de befintliga `nmcli`-skripten via `Process`.
    Kolla om Quickshells nätverksmodul räcker innan skripten byts.
@@ -76,6 +76,7 @@ bara de waybar-klick som hör till den.
 
 ## Exempel: batterimenyn i Quickshell
 
+**Ersatt:** den riktiga panelen är `quickshell/panels/BatteryMenu.qml` (fas 1).
 Det här är en skiss från innan fas 0, inte testad. Den visar idén: inga
 poll-skript, värdena uppdateras när UPower säger till. Den riktiga panelen
 byggs på `MenuPanel`, `Header`, `ProgressBar` m.fl. från fas 0 (API i
