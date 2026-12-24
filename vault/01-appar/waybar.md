@@ -28,8 +28,19 @@ Statusbar. Config: `waybar/config.jsonc` + `waybar/style.css`.
 
 ## GPU-modulen
 
-`custom/gpu` uppdateras var 15:e sekund och tar fyra prov över ~2 s
-(`intel_gpu_top -n 4`). Fram till 2026-10-09 var det åtta prov (~4 s) var
+**Sedan 2026-12-24** visar `custom/gpu` hur stor del av de senaste 15 sekunderna
+grafikkretsen varit vaken, räknat på `/sys/class/drm/card*/gt/gt0/rc6_residency_ms`
+(kärnans vilotid, läsbar för alla). Den visade "N/A" eftersom `intel_gpu_top`
+saknade `CAP_PERFMON`. Det nya skriptet kräver ingen behörighet och tar ~6 ms i
+stället för ~2 s. "Vaken" är något högre än "belastning", så siffran är inte
+direkt jämförbar med den gamla. Förra läsningen sparas i
+`$XDG_RUNTIME_DIR/waybar-gpu-rc6`.
+
+Klicket öppnar fortfarande `intel_gpu_top`, som behöver
+`sudo setcap cap_perfmon+ep /usr/bin/intel_gpu_top`. Den behörigheten sitter på
+filen och försvinner när paketet uppdateras.
+
+Tidigare togs fyra prov över ~2 s (`intel_gpu_top -n 4`). Fram till 2026-10-09 var det åtta prov (~4 s) var
 8:e sekund, alltså mätning halva tiden.
 
 ## Wifi-knappen `custom/network` (2026-10-09)

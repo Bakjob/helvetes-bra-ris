@@ -7,6 +7,11 @@ punkten är klar, eller flytta den till [[../02-beslut/changelog]] med datum.
 
 ## Aktivt öppna
 
+- **Frivilligt: detaljvyn när du klickar på GPU:n** (2026-12-24).
+  `sudo setcap cap_perfmon+ep /usr/bin/intel_gpu_top` ger programmet rätt att läsa
+  GPU-mätaren. Procenten i baren fungerar utan det. Behövs igen efter att
+  `intel-gpu-tools` uppdaterats.
+
 - **Säg vad du tycker om Quickshell-stilen** (2026-12-24). Quickshell körs nu.
   `qs ipc call menus toggle demo` öppnar och stänger demo-panelen. Testa hover,
   klick utanför och Esc. Alla kommande paneler får samma stil.

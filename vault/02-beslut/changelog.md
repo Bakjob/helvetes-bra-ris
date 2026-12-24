@@ -2,6 +2,15 @@
 
 Nyast överst.
 
+## 2026-12-24 — GPU-status i waybar fungerar igen; fyra Quickshell-paneler parallellt
+
+- `gpu.sh` visade "N/A" (`intel_gpu_top` saknade `CAP_PERFMON`). Räknar nu på
+  kärnans vilotid i stället, se [[../01-appar/waybar]]. GPU:n ska även in i den
+  nya systemmenyn.
+- Jakob ville få Quickshell-bytet snabbare. Volym, wifi, system/inställningar
+  och effektgalleriet byggs samtidigt i fyra sessioner som bara skriver i egna
+  panelfiler. Huvudsessionen kopplar in dem i `shell.qml` och waybar.
+
 ## 2026-12-24 — Quickshell fas 1: batterimenyn
 
 - `quickshell/panels/BatteryMenu.qml` ersätter eww:s batterimeny: samma innehåll
