@@ -18,7 +18,10 @@ det man styr). Arbetsytorna är prickar, den aktiva ett guldpiller.
   skriver skriptet läget en gång.
 - `systemstats-tooltip.sh` läser kärnans filer direkt: ~4 ms i stället för ~80 ms.
   Nätverksraden är borttagen där, den finns i wifi-ikonens tooltip.
-- De gamla skripten drog ungefär 4 % av en kärna.
+- De gamla skripten drog ungefär 4 % av en kärna. Live efter omladdningen
+  (2026-12-24 16:12, ingen musik): skripten ~0,4 % och waybar självt ~0,4 %.
+  Program som startas med klick i baren räknas in i waybars barnprocesser, så ta
+  bort dem ur en mätning (VS Code gav en topp på 19 ticks).
 - cava ritar 30 bilder/s i stället för 15: 1,8 % av en kärna i stället för 1,4 %,
   bara medan musik spelas.
 - **Prova en ändring utan att röra baren:** starta en andra waybar med en kopia av
