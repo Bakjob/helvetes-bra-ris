@@ -18,5 +18,5 @@ if [ "${1:-}" = "clear" ]; then
 fi
 
 # -display-columns 2: visa bara texten, inte cliphists interna id-nummer
-choice=$(cliphist list | rofi -dmenu -p "Urklipp" -display-columns 2) || exit 0
+choice=$(cliphist list | rofi -config ~/.config/rofi/list.rasi -dmenu -p "󰅌 " -display-columns 2) || exit 0
 [ -n "$choice" ] && printf '%s' "$choice" | cliphist decode | wl-copy

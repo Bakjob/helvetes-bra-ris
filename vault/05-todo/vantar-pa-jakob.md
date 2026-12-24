@@ -7,6 +7,10 @@ punkten är klar, eller flytta den till [[../02-beslut/changelog]] med datum.
 
 ## Aktivt öppna
 
+- **Prova låsskärmen och strömmenyn** (2026-12-24): Super+Shift+E, välj Lås och
+  lås upp igen. Claude har sett utseendet i en testinstans, men inte låst upp med lösenord.
+- **Kolla att skärmen släcks efter 15 min** (2026-12-24), efter omstarten.
+
 - **Frivilligt: detaljvyn när du klickar på GPU:n** (2026-12-24).
   `sudo setcap cap_perfmon+ep /usr/bin/intel_gpu_top` ger programmet rätt att läsa
   GPU-mätaren. Procenten i baren fungerar utan det. Behövs igen efter att
@@ -14,12 +18,6 @@ punkten är klar, eller flytta den till [[../02-beslut/changelog]] med datum.
 
 - **Testa de nya panelerna med mus** (2026-12-24): klicka på batteri, volym,
   wifi och systemmenyn i baren. Prova gärna att ansluta till ett nytt wifi-nät.
-
-- **Avinstallera eww-paketet (frivilligt)** (2026-12-24): `sudo pacman -Rns eww`.
-  Tar bort själva programmet. Inget använder det längre, och inget annat följer med.
-
-- **Testa fusklappen: Super+H** (2026-12-19). Den är redan aktiv. Kolla att
-  bredden och texten ser bra ut. Claude har bara sett listan som text, inte i rofi.
 
 - **Testa urklippshistoriken: kopiera några saker och tryck Super+V** (2026-12-19).
   Tjänsten kör och sparar. Claude har inte sett rofi-listan.
@@ -46,8 +44,6 @@ punkten är klar, eller flytta den till [[../02-beslut/changelog]] med datum.
   Säg till när det är klart, så kollar Claude configen (t.ex. `updateGrub`, som
   bara behövs med btrfs) och dokumenterar i vaulten.
 
-- **Titta på rofi med blur** (2026-12-19). `hyprctl reload` är kört (inga
-  configfel), så regeln gäller nu. Öppna rofi och kolla att det ser bra ut med blur bakom.
 - **Testa Stör ej i systemmenyn** (2026-12-19): slå på Stör ej i swaync eller
   i inställningspanelen och öppna systemmenyn. Brickan ska visa samma läge.
 
@@ -57,12 +53,6 @@ punkten är klar, eller flytta den till [[../02-beslut/changelog]] med datum.
 - **Testa effektgalleriet** (2026-10-09): Inställningar → Effekter. Kolla att
   galleriet får plats på skärmen, att markdimman ligger *nere* (annars är
   y-axeln omvänd) och om det blir skarvar med stilla regn.
-- **Titta på wlogout** (Super+Shift+E): text under ikonerna och guldkant vid
-  hover. Inte sett av Claude.
-- **Kolla efter nästa heltimme** att waybar och swaync fortfarande ser rätt ut,
-  och att Stör ej ligger kvar om den var på. Det är första körningen där de
-  laddas om i stället för att startas om.
-
 ## Löst (kvar som referens en kort tid)
 
 - ~~Peka om git-remoten~~ — löst 2026-10-09. Repot flyttades till

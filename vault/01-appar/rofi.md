@@ -17,3 +17,9 @@ Rofi startar normalt en app först vid dubbelklick, och ett enkelt klick
 markerar bara. Jakob upplevde att ikonerna inte gick att klicka på. Sedan
 2026-10-09 startar ett enkelt klick appen (`me-accept-entry: "MousePrimary"`,
 `me-select-entry: ""`), och `hover-select: true` markerar ikonen musen är över.
+
+## Ny stil 2026-12-24
+
+`config.rasi` har samma glas, sökfält och mossgröna markering som panelerna.
+`list.rasi` är samma stil i en kolumn och används av urklipp (Super+V) och
+fusklappen (Super+H).

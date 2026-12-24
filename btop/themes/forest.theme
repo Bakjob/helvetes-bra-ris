@@ -1,13 +1,13 @@
-# btop theme — "forest", mörkgrön/guld-palett från forrest-background1
+# btop theme — "forest", mörkgrön/bark-palett från forrest-background1
 # (se vault/04-tema/design.md — ersätter det tidigare planerade Gruvbox-community-temat
 # sedan färgschemat byttes från Gruvbox till en egen skogspalett)
 
 theme[main_bg]="#17211a"
 theme[main_fg]="#ece3c6"
 theme[title]="#ece3c6"
-theme[hi_fg]="#d4a24a"
+theme[hi_fg]="#5f9e4d"
 theme[selected_bg]="#333724"
-theme[selected_fg]="#d4a24a"
+theme[selected_fg]="#ece3c6"
 theme[inactive_fg]="#4a5c4d"
 theme[graph_text]="#93a08c"
 theme[meter_bg]="#3a4a3d"
@@ -20,11 +20,11 @@ theme[proc_box]="#3a4a3d"
 theme[div_line]="#3a4a3d"
 
 theme[temp_start]="#8a9a5b"
-theme[temp_mid]="#d4a24a"
+theme[temp_mid]="#a8835c"
 theme[temp_end]="#c1543f"
 
 theme[cpu_start]="#8a9a5b"
-theme[cpu_mid]="#d4a24a"
+theme[cpu_mid]="#a8835c"
 theme[cpu_end]="#c1543f"
 
 theme[free_start]="#5f8fa0"
@@ -36,7 +36,7 @@ theme[cached_mid]="#8a9a5b"
 theme[cached_end]="#adbc80"
 
 theme[available_start]="#a97ca0"
-theme[available_mid]="#d4a24a"
+theme[available_mid]="#a8835c"
 theme[available_end]="#c1543f"
 
 theme[used_start]="#adbc80"
@@ -47,10 +47,10 @@ theme[download_start]="#5f8fa0"
 theme[download_mid]="#8a9a5b"
 theme[download_end]="#adbc80"
 
-theme[upload_start]="#d4a24a"
-theme[upload_mid]="#b8863a"
+theme[upload_start]="#a8835c"
+theme[upload_mid]="#a8835c"
 theme[upload_end]="#c1543f"
 
 theme[process_start]="#adbc80"
-theme[process_mid]="#d4a24a"
+theme[process_mid]="#a8835c"
 theme[process_end]="#c1543f"

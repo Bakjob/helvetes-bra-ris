@@ -119,3 +119,8 @@ göras om vid en ny klon). Testad 2026-12-19 mot avsiktliga fel i lua, skript oc
   [[../04-tema/dynamiskt-tema]]).
 - Gamla `hypr.conf-backup-20260913/` är borttagen (städat 2026-09-14),
   finns bara kvar i git-historiken.
+
+## Låsskärmen 2026-12-24
+
+Glaskort med klocka, datum, lösenord och batteri. Färgerna är fasta med flit, så
+att en trasig genererad fil aldrig kan stoppa låset. Måtten är fysiska pixlar.

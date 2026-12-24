@@ -22,4 +22,4 @@ if [ -f "$MARKER" ]; then
     exit 0
 fi
 
-exec wlogout -b 5 -l ~/.config/wlogout/layout.json -C ~/.config/wlogout/style.css
+exec ~/.config/hypr/scripts/power-menu.sh

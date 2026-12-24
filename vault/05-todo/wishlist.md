@@ -153,11 +153,6 @@ Nytt och roligt (alla i `extra` om inget annat står):
 
 ## Genomgång 2026-12-24 (status, utseende, optimering)
 
-- [ ] **Fel:** skärmen släcks inte efter 15 min. `hypridle.conf` använder
-      `hyprctl dispatch dpms off`, som inte fungerar sedan Lua-bytet. Rätt är
-      `hyprctl dispatch 'hl.dsp.dpms({ action = "off" })'` (testat med "on"). Tre ställen.
-- [ ] **Fel:** "Logga ut" i wlogout (`hyprctl dispatch exit`), samma orsak. Ska vara `hl.dsp.exit()`.
-- [ ] Strömmenyn (wlogout) och låsskärmen har kvar den gamla stilen och guldet.
-- [ ] Terminalprompten (starship) och btop har kvar bärnstensguldet.
-- [ ] Appmenyn (rofi) har nya färger men inte kortstilen med glans och kant.
-- [ ] Batteripanelen drar ~5,5 % av en kärna medan den är öppen, fast inget laddar.
+- [x] Skärmsläckning och "Logga ut", strömmeny, låsskärm, rofi, prompt, btop och
+      batteripanelens förbrukning. Se changelogen.
+- [ ] Bärnsten finns kvar i fastfetch, cava (fristående) och Spotify-temat.

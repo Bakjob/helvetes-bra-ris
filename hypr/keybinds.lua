@@ -32,7 +32,7 @@ hl.bind(mod .. " + SHIFT + 4", hl.dsp.window.move({ workspace = 4 }), { descript
 hl.bind(mod .. " + SHIFT + 5", hl.dsp.window.move({ workspace = 5 }), { description = "Flytta fönstret till arbetsyta 5" })
 
 hl.bind(mod .. " + SHIFT + R", hl.dsp.exec_cmd("sh -c '~/.config/hypr/scripts/session-ctl.sh restart waybar; hyprctl reload'"), { description = "Starta om waybar och ladda om Hyprland" })
-hl.bind(mod .. " + SHIFT + E", hl.dsp.exec_cmd("wlogout -b 5 -l ~/.config/wlogout/layout.json -C ~/.config/wlogout/style.css"), { description = "Strömmeny (logga ut, vila, stäng av)" })
+hl.bind(mod .. " + SHIFT + E", hl.dsp.exec_cmd("~/.config/hypr/scripts/power-menu.sh"), { description = "Strömmeny (logga ut, vila, stäng av)" })
 
 -- Skärmdump av valt område → urklipp + fil + notis med "Redigera" (satty).
 hl.bind(mod .. " + SHIFT + S", hl.dsp.exec_cmd("~/.config/hypr/scripts/screenshot.sh region"), { description = "Skärmdump av ett område" })

@@ -2,6 +2,16 @@
 
 Nyast överst.
 
+## 2026-12-24 — Strömmeny, låsskärm, rofi, prompt och btop i naturfärgerna; två trasiga kommandon
+
+- `hyprctl dispatch dpms off` och `hyprctl dispatch exit` slutade fungera med
+  Lua-configen, så skärmen släcktes aldrig och "Logga ut" gjorde inget. Se
+  [[../03-felsokning/hyprctl-dispatch-lua]].
+- Strömmenyn, låsskärmen, rofi, prompten och btop har fått panelernas stil och
+  mossgrönt/bark i stället för bärnsten.
+- Ljussvepet i batteripanelen pausar mellan svepen: cirka 2 % av en kärna i
+  stället för 5–7 % medan panelen är öppen och datorn laddar.
+
 ## 2026-12-24 — eww borttaget; ny volym-/ljusstapel; lövgröna ikoner
 
 - Jakob bad om att ta bort eww direkt i stället för efter en provvecka. Tjänsten,

@@ -57,13 +57,17 @@ Item {
                     GradientStop { position: 0.5; color: Qt.alpha(Colors.fg, 0.45) }
                     GradientStop { position: 1.0; color: "transparent" }
                 }
-                NumberAnimation on x {
+                // Paus mellan svepen: varje bildruta med rörelse ritar om panelen.
+                SequentialAnimation on x {
                     running: bar.shimmer && bar.visible && bar.windowShown
                     loops: Animation.Infinite
-                    from: -streak.width
-                    to: fill.width
-                    duration: 1600
-                    easing.type: Easing.InOutQuad
+                    NumberAnimation {
+                        from: -streak.width
+                        to: fill.width
+                        duration: 1400
+                        easing.type: Easing.InOutQuad
+                    }
+                    PauseAnimation { duration: 3600 }
                 }
             }
         }

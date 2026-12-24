@@ -1,24 +1,24 @@
 format = """
-[](fg:#d4a24a)[ $directory](bg:#d4a24a fg:#17211a)[](fg:#d4a24a bg:#8a9a5b)[$git_branch$git_status ](bg:#8a9a5b fg:#17211a)[](fg:#8a9a5b)
+[](fg:#6f8757)[ $directory](bg:#6f8757 fg:#17211a)[](fg:#6f8757 bg:#a8835c)[$git_branch$git_status ](bg:#a8835c fg:#17211a)[](fg:#a8835c)
 $character"""
 
 [character]
-success_symbol = "[❯](bold #d4a24a)"
+success_symbol = "[❯](bold #5f9e4d)"
 error_symbol = "[❯](bold #c1543f)"
 
 [directory]
-style = "bg:#d4a24a fg:#17211a"
+style = "bg:#6f8757 fg:#17211a"
 truncation_length = 3
 truncate_to_repo = true
 format = "[$path ]($style)"
 
 [git_branch]
 symbol = " "
-style = "bg:#8a9a5b fg:#17211a"
+style = "bg:#a8835c fg:#17211a"
 format = "[$symbol$branch]($style)"
 
 [git_status]
-style = "bg:#8a9a5b fg:#17211a"
+style = "bg:#a8835c fg:#17211a"
 format = "[$all_status$ahead_behind ]($style)"
 
 [cmd_duration]

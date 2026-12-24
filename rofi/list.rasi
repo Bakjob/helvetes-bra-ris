@@ -1,0 +1,42 @@
+/* Liststil för urklippshistoriken (Super+V) och fusklappen (Super+H):
+   appmenyns utseende, men en rad per post i stället för ett rutnät. */
+@import "config.rasi"
+
+window {
+    width: 60%;
+}
+
+listview {
+    columns: 1;
+    lines: 14;
+    spacing: 4px;
+}
+
+element {
+    orientation: horizontal;
+    padding: 9px 14px;
+    border-radius: 12px;
+}
+
+element-icon {
+    enabled: false;
+}
+
+element-text {
+    horizontal-align: 0;
+    font: "IBM Plex Mono 11";
+}
+
+message {
+    border: 0px;
+    margin: 0px 8px;
+}
+
+textbox {
+    text-color: @fg-muted;
+    font: "IBM Plex Mono 10";
+}
+
+mainbox {
+    children: [ inputbar, message, listview ];
+}

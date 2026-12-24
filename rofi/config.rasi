@@ -7,6 +7,8 @@ configuration {
 
     icon-theme: "Qogir-Dark";
 
+    display-drun: "󰍉";
+
     drun-display-format: "{name}";
 
     font: "IBM Plex Mono 14";
@@ -39,11 +41,14 @@ window {
     anchor: center;
 
     width: 82%;
-    height: 82%;
-
     background-color: @bg;
 
-    border: 0px;
+    /* Samma glas som panelerna: tunn kant och svag ljusning uppifrån */
+    background-image: linear-gradient(to bottom, #ffffff12, #ffffff00, #ffffff00);
+
+    border: 1px;
+
+    border-color: @border-strong;
 
     border-radius: 22px;
 }
@@ -61,22 +66,45 @@ mainbox {
 
 inputbar {
     children: [
+        prompt,
         entry
     ];
 
-    background-color: transparent;
+    background-color: @bg-alt;
 
-    padding: 10px 14px;
+    border: 1px;
+
+    border-color: @border-strong;
+
+    border-radius: 16px;
+
+    padding: 12px 18px;
+
+    margin: 0px 8px;
+
+    spacing: 14px;
+}
+
+prompt {
+    text-color: @leaf;
+
+    font: "JetBrainsMono Nerd Font 20";
+
+    vertical-align: 0.5;
 }
 
 entry {
+    vertical-align: 0.5;
+
+    cursor-color: @leaf;
+
     text-color: @fg;
 
     placeholder: "Sök...";
 
     placeholder-color: @fg-muted;
 
-    font: "IBM Plex Mono 22";
+    font: "IBM Plex Mono 18";
 }
 
 /* Grid-läge: flera kolumner, ikon ovanför text. Live-filtrering medan man
@@ -89,6 +117,8 @@ listview {
     spacing: 14px;
 
     scrollbar: false;
+
+    border: 0px;
 
     padding: 8px;
 
@@ -123,19 +153,23 @@ element-text {
     font: "IBM Plex Mono 11";
 }
 
-element normal.normal {
-    background-color: @bg-solid;
+element normal.normal, element alternate.normal {
+    background-color: transparent;
     text-color: @fg;
 }
 
-element alternate.normal {
-    background-color: @bg-solid;
-    text-color: @fg;
-}
-
+/* Den valda appen: mossgrönt kort, som aktiva brickor i panelerna */
 element selected.normal {
-    background-color: @selected-bg-solid;
-    text-color: @gold;
-    border: 1px solid;
-    border-color: @selected-border;
+    background-color: @gold-soft;
+    text-color: @fg;
+    border: 1px;
+    border-color: @gold;
+}
+
+element-icon, element-text {
+    background-color: transparent;
+}
+
+element-text selected {
+    text-color: @fg;
 }

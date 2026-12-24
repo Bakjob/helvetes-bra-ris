@@ -66,9 +66,8 @@ except FileNotFoundError:
     pass
 ' "$CMDS")
 
-choice=$(printf '%s\n' "$list" | rofi -dmenu -i -p "Hjälp" \
-    -mesg "Sök bland kortkommandon (⌨) och kommandon ($). Enter på ett kommando kopierar det." \
-    -theme-str 'window { width: 60%; } listview { lines: 16; } element-text { font: "monospace 10"; }') || exit 0
+choice=$(printf '%s\n' "$list" | rofi -config ~/.config/rofi/list.rasi -dmenu -i -p "󰌌 " \
+    -mesg "Sök bland kortkommandon (⌨) och kommandon ($). Enter på ett kommando kopierar det.") || exit 0
 
 # Kommando valt: kopiera det som står efter pilen
 case "$choice" in
