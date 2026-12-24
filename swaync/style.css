@@ -1,167 +1,398 @@
-/* Färgerna själva ligger i colors.css (genereras om av wallust vid
-   bakgrundsbyte, eller kopieras från wallust/anchor/ för ankarbilden) -
-   se vault/04-tema/dynamiskt-tema.md. */
+/* Notiser och notiscenter i samma stil som Quickshell-panelerna
+   (quickshell/components/Theme.qml, Card.qml, MenuPanel.qml): mörk
+   halvgenomskinlig ram, rundade kort i lager, tunn guldglans upptill och
+   guld för det aktiva. Ändras måtten där: ändra här också.
+
+   Färgerna ligger i colors.css (genereras om av wallust vid bakgrundsbyte,
+   eller kopieras från wallust/anchor/ för ankarbilden) - se
+   vault/04-tema/dynamiskt-tema.md. @orange är temats guld/accent.
+   Blur: backdrop-filter nedan + layer-reglerna i hypr/rules.lua. */
 @import url("colors.css");
+
+:root {
+    --notification-icon-size: 40px;
+    --notification-group-icon-size: 22px;
+}
 
 * {
     font-family: "IBM Plex Mono", "JetBrainsMono Nerd Font", sans-serif;
     font-size: 13px;
-    transition: background 180ms ease-out, opacity 180ms ease-out;
 }
 
-/* Enkelt och kompakt, ingen hover-expand (avfärdad — kändes för klumpig/
-   opålitlig som ren CSS-approximation, och GTK-CSS har ingen riktig
-   line-clamp-egenskap att ersätta den med). Brödtexten visas som den är;
-   det smalare notis-/kontrollcenter-fönstret (340px) håller det kompakt. */
+/* ===== Notiskort (popup och i notiscentret) ===== */
 
-/* ===== Popup notifications ===== */
-
-.notification-row {
+.notification-row,
+.notification-row:focus {
     outline: none;
-    margin: 6px 10px;
-    padding: 0;
+    background: transparent;
 }
 
 .notification-row .notification-background {
     background: transparent;
+    padding: 6px 10px 10px 10px;
 }
 
-.notification {
-    /* Egen, mer solid bakgrund (inte @bg) - notis-fönstret har ingen blur
-       längre (se rules.lua), så samma låga alpha som förut kändes för
-       genomskinligt/svårläst utan blur som mjukade upp det. */
-    background: @notif-bg;
-    border: 1px solid @border;
-    border-radius: 16px;
-    padding: 4px;
-    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+.notification-row .notification-background .notification {
+    background-color: alpha(@bg-solid, 0.82);
+    /* Guldglans längs överkanten + svag ljusning uppifrån */
+    background-image:
+        linear-gradient(to right, transparent 20%, alpha(@orange, 0.55) 50%, transparent 80%),
+        linear-gradient(to bottom, alpha(@fg, 0.07), transparent 45%);
+    background-size: 100% 1px, 100% 100%;
+    background-repeat: no-repeat;
+    border: 1px solid alpha(@border, 0.9);
+    border-radius: 20px;
+    padding: 0;
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.35);
+    transition: background-color 140ms ease-out, border-color 140ms ease-out;
 }
 
-.notification:hover {
-    background: @bg-alt;
-    border-color: @cyan;
+.notification-row:hover .notification-background .notification {
+    border-color: alpha(@orange, 0.45);
 }
 
-.notification.critical {
-    border-color: @red;
-    border-left: 3px solid @red;
+.notification-row .notification-background .notification.low {
+    background-image: linear-gradient(to bottom, alpha(@fg, 0.04), transparent 45%);
+    background-size: 100% 100%;
 }
 
-.notification.normal {
-    border-left: 3px solid @cyan;
+/* Kritisk: röd kant och röd ton uppifrån, så att den sticker ut direkt */
+.notification-row .notification-background .notification.critical {
+    border-color: alpha(@red, 0.9);
+    background-image:
+        linear-gradient(to right, transparent 10%, @red 50%, transparent 90%),
+        linear-gradient(to bottom, alpha(@red, 0.24), transparent 75%);
 }
 
-.notification.low {
-    border-left: 3px solid @fg-muted;
+.notification-row .notification-background .notification .notification-default-action {
+    background: transparent;
+    border: none;
+    border-radius: 20px;
+    margin: 0;
+    padding: 0;
+    transition: background-color 140ms ease-out;
+}
+
+.notification-row .notification-background .notification .notification-default-action:hover {
+    background-color: alpha(@bg-hover, 0.35);
+}
+
+.notification-row .notification-background .notification .notification-default-action:not(:only-child) {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
 }
 
 .notification-content {
-    padding: 10px 12px;
+    background: transparent;
+    padding: 14px 16px;
 }
 
-.notification-content .summary {
+.notification-content .image {
+    border-radius: 12px;
+    margin: 0 14px 0 0;
+}
+
+.notification-content .app-icon {
+    margin: 0 10px 0 0;
+}
+
+.notification-content .text-box .summary {
+    background: transparent;
     color: @fg;
-    font-weight: 600;
     font-size: 14px;
+    font-weight: 700;
+    text-shadow: none;
 }
 
-.notification-content .time {
-    color: @fg-muted;
+.notification-content .text-box .time {
+    background: transparent;
+    color: @orange;
     font-size: 11px;
+    font-weight: 500;
+    text-shadow: none;
+    margin-right: 26px;
 }
 
-.notification-content .body {
-    color: @fg-muted;
+.notification-content .text-box .body {
+    background: transparent;
+    color: alpha(@fg, 0.72);
     font-size: 13px;
+    font-weight: 400;
+    text-shadow: none;
+    margin-top: 3px;
 }
 
-.notification .image {
-    border-radius: 10px;
+.notification-content .body-image {
+    border-radius: 12px;
+    margin-top: 10px;
+}
+
+.notification-content progressbar {
+    margin-top: 10px;
+}
+
+.notification-content progressbar trough {
+    background: alpha(@fg, 0.10);
+    border: none;
+    border-radius: 999px;
+    min-height: 6px;
+}
+
+.notification-content progressbar progress {
+    background: @orange;
+    border: none;
+    border-radius: 999px;
+    min-height: 6px;
+}
+
+/* Knappar: egna brickor under texten, guld vid hover */
+.notification-alt-actions {
+    background: transparent;
+    padding: 0 12px 12px 12px;
+}
+
+.notification-action {
+    margin: 0 4px;
+}
+
+.notification-action > button {
+    background: alpha(@bg-alt, 0.75);
+    color: @fg;
+    border: 1px solid alpha(@fg, 0.06);
+    border-radius: 12px;
+    padding: 7px 10px;
+    font-weight: 600;
+    box-shadow: none;
+    transition: background-color 140ms ease-out, color 140ms ease-out;
+}
+
+.notification-action > button:hover {
+    background: @orange;
+    color: @bg-solid;
+}
+
+.notification-content .inline-reply {
+    margin-top: 10px;
+}
+
+.notification-content .inline-reply .inline-reply-entry {
+    background: alpha(@fg, 0.06);
+    color: @fg;
+    caret-color: @orange;
+    border: 1px solid alpha(@fg, 0.10);
+    border-radius: 12px;
+}
+
+.notification-content .inline-reply .inline-reply-button {
+    background: @orange;
+    color: @bg-solid;
+    border: none;
+    border-radius: 12px;
+    margin-left: 6px;
+}
+
+.notification-content .inline-reply .inline-reply-button:disabled {
+    background: alpha(@bg-alt, 0.75);
+    color: @fg-muted;
 }
 
 .close-button {
-    background: rgba(255, 255, 255, 0.06);
+    background: alpha(@fg, 0.08);
     color: @fg-muted;
+    border: none;
     border-radius: 999px;
     min-width: 22px;
     min-height: 22px;
     padding: 0;
-    margin: 8px;
+    margin: 14px 18px 0 0;
+    box-shadow: none;
+    text-shadow: none;
+    transition: background-color 140ms ease-out, color 140ms ease-out;
 }
 
 .close-button:hover {
     background: @red;
-    color: #ffffff;
-}
-
-.notification-action,
-.notification-default-action {
-    background: rgba(255, 255, 255, 0.04);
     color: @fg;
-    border-radius: 10px;
-    border: 1px solid @border;
-    margin: 4px;
-    padding: 6px;
 }
 
-.notification-action:hover,
-.notification-default-action:hover {
-    background: @cyan;
-    color: @bg-solid;
-}
+/* ===== Notiscentret ===== */
 
-/* ===== Control center ===== */
-
-.control-center {
-    background: @bg;
-    border: 1px solid @border;
-    border-radius: 18px;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
-}
-
-.control-center-list {
+.blank-window {
     background: transparent;
 }
 
-.blank-window {
-    background: rgba(0, 0, 0, 0.25);
+/* GTK 4.24 talar själv om för Hyprland var det ska vara blur, och då räcker
+   inte layer-regeln i hypr/rules.lua. Därför begärs blur här. På själva
+   notiskortet har den ingen effekt, den måste ligga på hela lagret. Regelns
+   ignore_alpha håller mellanrummen mellan korten skarpa. */
+.floating-notifications {
+    background: transparent;
+    backdrop-filter: blur(20px);
 }
 
-.widget-title {
+.control-center {
+    background-color: alpha(@bg-solid, 0.80);
+    background-image:
+        linear-gradient(to right, transparent 20%, alpha(@orange, 0.55) 50%, transparent 80%),
+        linear-gradient(to bottom, alpha(@fg, 0.06), transparent 35%);
+    background-size: 100% 1px, 100% 100%;
+    background-repeat: no-repeat;
     color: @fg;
+    border: 1px solid alpha(@border, 0.9);
+    border-radius: 22px;
+    padding: 6px;
+    box-shadow: none;
+    backdrop-filter: blur(20px);
+}
+
+.control-center .control-center-list {
+    background: transparent;
+}
+
+/* Inne i centret är notiserna kort på panelen: ljusare yta, ingen egen
+   glans eller skugga. */
+.control-center .notification-row .notification-background {
+    padding: 4px 6px;
+}
+
+.control-center .notification-row .notification-background .notification {
+    background-color: alpha(@bg-alt, 0.50);
+    background-image: none;
+    border: 1px solid alpha(@fg, 0.05);
+    border-radius: 16px;
+    box-shadow: none;
+}
+
+.control-center .notification-row:hover .notification-background .notification {
+    background-color: alpha(@bg-hover, 0.55);
+    border-color: alpha(@fg, 0.10);
+}
+
+.control-center .notification-row .notification-background .notification.critical {
+    background-color: alpha(@red, 0.18);
+    border-color: alpha(@red, 0.55);
+}
+
+.control-center .notification-row .notification-background .notification .notification-default-action {
+    border-radius: 16px;
+}
+
+.control-center .notification-row .close-button {
+    margin: 10px 12px 0 0;
+}
+
+.control-center .control-center-list-placeholder {
+    color: @fg-muted;
+    opacity: 0.7;
+}
+
+/* Grupper (flera notiser från samma program) */
+.notification-group {
+    background: transparent;
+    transition: opacity 240ms ease-out;
+}
+
+.notification-group .notification-group-headers {
+    margin: 6px 12px 2px 12px;
+}
+
+.notification-group .notification-group-headers .notification-group-icon {
+    color: @orange;
+}
+
+.notification-group .notification-group-headers .notification-group-header {
+    color: @fg;
+    font-size: 13px;
     font-weight: 700;
+}
+
+.notification-group .notification-group-buttons {
+    margin: 0 8px;
+}
+
+.notification-group .notification-group-buttons button {
+    background: alpha(@fg, 0.08);
+    color: @fg-muted;
+    border: none;
+    border-radius: 999px;
+    margin: 0 2px;
+    box-shadow: none;
+}
+
+.notification-group .notification-group-buttons button:hover {
+    background: @orange;
+    color: @bg-solid;
+}
+
+/* Hopfälld grupp: korten under skymtar som en trave, utan genomlysning */
+.notification-group.collapsed .notification-row .notification-background .notification {
+    background-color: @bg-solid;
+    background-image: linear-gradient(alpha(@bg-alt, 0.55), alpha(@bg-alt, 0.55));
+    background-size: 100% 100%;
+}
+
+.notification-group.collapsed.not-expanded {
+    opacity: 0.4;
+}
+
+/* ===== Rubrik och Stör ej ===== */
+
+.widget-title {
+    margin: 0;
+    padding: 12px 12px 8px 14px;
+}
+
+.widget-title > label {
+    color: @fg;
     font-size: 16px;
-    padding: 14px 16px 6px 16px;
+    font-weight: 700;
 }
 
 .widget-title > button {
-    background: rgba(255, 255, 255, 0.05);
-    color: @fg-muted;
-    border-radius: 10px;
-    border: 1px solid @border;
+    background: alpha(@bg-alt, 0.75);
+    color: @fg;
+    border: 1px solid alpha(@fg, 0.06);
+    border-radius: 12px;
     padding: 6px 12px;
+    font-weight: 600;
+    box-shadow: none;
+    transition: background-color 140ms ease-out, color 140ms ease-out;
 }
 
 .widget-title > button:hover {
-    background: @cyan;
+    background: @orange;
     color: @bg-solid;
 }
 
 .widget-dnd {
+    background: alpha(@bg-alt, 0.50);
+    border: 1px solid alpha(@fg, 0.05);
+    border-radius: 16px;
+    margin: 2px 6px 8px 6px;
+    padding: 10px 14px;
+}
+
+.widget-dnd label {
     color: @fg;
-    padding: 6px 16px 12px 16px;
+    font-size: 13px;
+    font-weight: 600;
 }
 
-.widget-dnd > switch {
+.widget-dnd switch {
+    background: alpha(@fg, 0.12);
+    border: none;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.08);
+    box-shadow: none;
+    transition: background-color 240ms ease-out;
 }
 
-.widget-dnd > switch:checked {
-    background: @purple;
+.widget-dnd switch:checked {
+    background: @orange;
 }
 
-.widget-dnd > switch slider {
-    border-radius: 999px;
+.widget-dnd switch slider {
     background: @fg;
+    border: none;
+    border-radius: 999px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
 }

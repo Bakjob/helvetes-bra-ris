@@ -24,20 +24,20 @@ hl.window_rule({
     center = true,
 })
 
--- Ingen blur på notis-fönstret: swaync gör den ytan hög/full skärmhöjd för
--- att kunna stapla notiser, och Hyprlands blur täcker hela den layer-ytan —
--- inte bara det synliga kortet. `ignorezero` (som bara skulle blurra där
--- alpha > 0) stöds inte av den här lua-bindningen ("unknown field"), så
--- enklaste fixen är att inte blurra ytan alls här. Kontrollcentret nedan
--- är en fast, liten yta och har inte samma problem — behåller blur där.
+-- swaync: båda ytorna är mycket större än korten (notisytan är full
+-- skärmhöjd, notiscentret hela skärmen), så blur bara där pixlarna är minst
+-- halvt täckta, precis som för quickshell-menu nedan. Före 2026-12-24 var
+-- blur avstängd för notiserna eftersom hela ytan blev suddig.
 hl.layer_rule({
     match = { namespace = "^(swaync-notification-window)$" },
-    blur = false,
+    blur = true,
+    ignore_alpha = 0.5,
 })
 
 hl.layer_rule({
     match = { namespace = "^(swaync-control-center)$" },
     blur = true,
+    ignore_alpha = 0.5,
 })
 
 hl.layer_rule({
