@@ -2,6 +2,12 @@
 
 Nyast överst.
 
+## 2026-12-24 — Quickshell körs live, fas 1 startad
+
+Jakob sa att vi kan fortsätta. Quickshell startades, demo-panelen kontrollerades
+med skärmdump och mättes live: 0 % CPU i vila, 121–154 MB minne, se
+[[../01-appar/quickshell]]. Fas 1 (batterimenyn) startad i egen session.
+
 ## 2026-12-19 — cava bara när musik spelas; waybar behålls
 
 - Jakob värderar batteri högt. Mätningen (se [[../01-appar/waybar]]) visade

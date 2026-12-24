@@ -163,3 +163,23 @@ RSS från `ps`, CPU-tid från `/proc/<pid>/stat` (utime+stime, 100 ticks/s):
 
 `panels/Demo.qml` visar alla komponenter med påhittade värden:
 `qs ipc call menus toggle demo`. Den tas bort i fas 5.
+
+## Livemätning (2026-12-24)
+
+Startad live första gången med `session-ctl.sh start quickshell`, demo-panelen
+öppnad och skärmdumpad. Den ligger rätt under waybar, med skugga och rätt färger.
+
+| Läge | RSS | CPU |
+|---|---|---|
+| Vila efter start (20 s) | 121 MB | 0 % |
+| Demo öppen, med ljussvep | 154 MB | ≈6 % av en kärna |
+| Stängd igen (10 s) | 138 MB | 0 % |
+
+Vilan kostar alltså ingen CPU, men minnet är högre än headless (77–86 MB) och
+ungefär tre gånger waybars 47 MB. CPU vid öppen panel är högre live än
+headless, inte lägre som antogs: ljussvepet ritar om ytan varje bildruta.
+
+**Qt-varning vid start:** paketet är byggt mot Qt 6.12.0 men systemet har 6.12.1,
+och Quickshell varnar för krascher tills paketet är ombyggt. Inget nytt
+`quickshell` fanns i `extra` 2026-12-24. Ingen krasch sedd. Tjänsten har
+`Restart=on-failure`. Kraschar den: kolla efter ett nytt paket först.
