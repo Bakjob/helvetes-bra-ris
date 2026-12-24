@@ -10,7 +10,8 @@
 @define-color fg-muted    {{ foreground | darken(0.35) }};
 @define-color cyan        {{ color6 | saturate(-0.5) | darken(0.15) }};
 @define-color purple      {{ color5 | saturate(-0.65) | darken(0.1) }};
-@define-color orange      {{ color3 | saturate(-0.5) | darken(0.05) }};
+@define-color orange      #6f8757;
 @define-color red         {{ color1 | saturate(-0.5) }};
 @define-color green       {{ color2 | saturate(-0.5) | blend("8a9a5b") }};
 @define-color border      rgba({{ color8 | rgb }}, 0.6);
+@define-color bark        #a8835c;

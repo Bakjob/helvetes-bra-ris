@@ -4,8 +4,8 @@
 @define-color bg        {{background}};
 @define-color fg        {{foreground}};
 @define-color fg-dim    {{ foreground | darken(0.35) }};
-@define-color accent    {{ color3 | saturate(-0.5) | darken(0.05) }};
-@define-color accent2   {{ color4 | saturate(-0.5) | darken(0.05) }};
+@define-color accent    #6f8757;
+@define-color accent2   #a8835c;
 @define-color red       {{ color1 | saturate(-0.5) }};
 @define-color green     {{ color2 | saturate(-0.5) | blend("8a9a5b") }};
 @define-color border-c  {{color8}};

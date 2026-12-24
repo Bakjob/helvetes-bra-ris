@@ -258,3 +258,7 @@ Fönstret finns bara medan stapeln syns och släpper igenom klick. Funktionen ka
 heta `show`, det krockar med `qs ipc show`.
 
 Demo-panelen (fas 0) och eww togs bort samma dag.
+
+**Byte mellan paneler:** vid ett av 30 snabba byten stängdes den nya panelen. Troligen
+släpptes fokusgreppet när den gamla stängdes, eller så var det ett klick. `MenuPanel`
+tar nu om greppet om det släpps inom 250 ms efter öppning (30 av 30 lyckades efteråt).

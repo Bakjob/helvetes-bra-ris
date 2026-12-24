@@ -7,6 +7,9 @@ för gissade gröna toner — sedan finjusterad för kontrast/läsbarhet.
 
 ## Färgtabell
 
+> Sedan 2026-12-24 är accenten i paneler, bar, notiser och rofi mossgrön `#6f8757`
+> i stället för guld, se [[dynamiskt-tema]].
+
 | Roll | Hex | Används till | Källa |
 |---|---|---|---|
 | Bakgrund | `#17211a` | Fönster-/panel-botten överallt | mörkaste skuggtonen i fotot |

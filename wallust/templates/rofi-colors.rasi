@@ -12,11 +12,11 @@
     fg-muted:        #{{ foreground | darken(0.35) | strip }};
 
     /* Main accents */
-    gold:            #{{ color3 | saturate(-0.5) | darken(0.05) | strip }};
-    gold-soft:       #{{ color3 | saturate(-0.5) | darken(0.25) | strip }};
+    gold:            #6f8757;
+    gold-soft:       #566a43;
 
-    leaf:            #{{ color4 | saturate(-0.5) | darken(0.05) | strip }};
-    leaf-soft:       #{{ color4 | saturate(-0.5) | darken(0.25) | strip }};
+    leaf:            #4f8c3f;
+    leaf-soft:       #3c6b30;
 
     purple:          #{{ color5 | saturate(-0.65) | darken(0.1) | strip }};
 
@@ -29,7 +29,7 @@
     border-strong:   #{{ color8 | strip }}aa;
 
     /* Selection */
-    selected-bg:       #{{ color3 | saturate(-0.5) | darken(0.05) | strip }}23;
+    selected-bg:       #6f875723;
     selected-bg-solid: #{{ background | darken(0.1) | strip }}ff;
     selected-bg-2:     #{{ color5 | saturate(-0.65) | darken(0.1) | strip }}19;
     selected-border:   #{{ color8 | strip }}aa;

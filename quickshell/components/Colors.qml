@@ -17,8 +17,8 @@ Singleton {
     property color surface: "#333724"  // yta: kort, brickor
     property color fg: "#ece3c6"       // text
     property color fgDim: "#93a08c"    // dämpad text
-    property color accent: "#d4a24a"   // guld: aktivt läge, fyllda brickor
-    property color accent2: "#8a9a5b"  // mossgrön: sekundärt
+    property color accent: "#6f8757"   // mossgrön, fast: aktivt läge, fyllda brickor
+    property color accent2: "#a8835c"  // barkbrun, fast: glansen upptill
     property color green: "#adbc80"    // ok / laddar
     property color red: "#c1543f"      // varning / kritiskt
     property color border: "#404437"   // bara kanter

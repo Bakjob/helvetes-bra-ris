@@ -10,8 +10,8 @@
     fg-muted:        #93a08c;
 
     /* Main accents */
-    gold:            #d4a24a;
-    gold-soft:       #b8863a;
+    gold:            #6f8757;
+    gold-soft:       #566a43;
 
     leaf:            #8a9a5b;
     leaf-soft:       #5c8a4c;
@@ -27,7 +27,7 @@
     border-strong:   #404437aa;
 
     /* Selection */
-    selected-bg:       #d4a24a23;
+    selected-bg:       #6f875723;
     selected-bg-solid: #33341dff;
     selected-bg-2:     #a97ca019;
     selected-border:   #404437aa;

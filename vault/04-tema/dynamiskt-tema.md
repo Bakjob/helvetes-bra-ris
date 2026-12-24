@@ -171,9 +171,20 @@ med riktiga körningar mot `höst-utsikt-1.jpg`.
   kom ihåg att **inte döpa om/ta bort filer medan hyprpaper redan kör** utan
   att starta om den efteråt, se [[../03-felsokning/hyprpaper-nytt-config-schema]].
 
-## Undantag: ikonerna är alltid lövgröna (2026-12-24)
+## Undantag: ikoner och accent är fasta naturfärger (2026-12-24)
 
 Jakob gillade inte att ikonfärgen följde bakgrundsbilden och ville ha mörkgrönt
 som löv. `#4f8c3f` står fast på två ställen: `leaf` i
-`quickshell/components/Colors.qml` och `@leaf` i `waybar/style.css`. Staplar, aktiva
-brickor och glansen följer fortfarande bakgrunden.
+`quickshell/components/Colors.qml` och `@leaf` i `waybar/style.css`. 
+
+Accenten (guldet) plockades ur bilden (`color3`) och blev skrikigt gulgrön. Jakob
+vill ha naturliga färger och inte gult, så den är nu fast i alla mallar och ankare:
+
+| Roll | Hex | Används till |
+|---|---|---|
+| Lövgrön | `#4f8c3f` | ikoner |
+| Mossgrön (`accent`, swaync `@orange`, rofi `gold`) | `#6f8757` | staplar, aktiva brickor, markeringar, kittys markör |
+| Bark (`accent2`, swaync `@bark`) | `#a8835c` | glansen upptill |
+
+Bakgrund, ytor, text, kanter och rött följer fortfarande bilden. btop, starship,
+fastfetch, wlogout, hyprlock och Spotify har kvar bärnstensguldet `#d4a24a`.

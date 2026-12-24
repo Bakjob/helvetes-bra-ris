@@ -21,10 +21,10 @@
 }
 
 window#waybar {
-    background-color: alpha(@bg, 0.66);
+    background-color: alpha(@bg, 0.86);  /* tätt nog för mörkgröna ikoner mot ljus himmel */
     /* Guldglans längs överkanten + svag ljusning uppifrån, som i panelerna */
     background-image:
-        linear-gradient(to right, transparent 25%, alpha(@accent, 0.60) 50%, transparent 75%),
+        linear-gradient(to right, transparent 25%, alpha(@accent2, 0.70) 50%, transparent 75%),
         linear-gradient(to bottom, alpha(@fg, 0.08), transparent 70%);
     background-size: 100% 1px, 100% 100%;
     background-repeat: no-repeat;

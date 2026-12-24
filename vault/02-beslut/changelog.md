@@ -8,7 +8,8 @@ Nyast överst.
   filerna, färgmallen, Hyprland-regeln och `effects.sh sync` är borta.
 - Stapeln för volym och ljusstyrka ritas i Quickshell, wob är reserv, se
   [[../01-appar/quickshell]].
-- Ikonerna är alltid mörkt lövgröna, se [[../04-tema/dynamiskt-tema]].
+- Naturliga färger i stället för gult: lövgröna ikoner, mossgrön accent och
+  barkbrun glans, oavsett bakgrund, se [[../04-tema/dynamiskt-tema]].
 
 ## 2026-12-24 — Notiser och waybar i panelernas stil; volym, wifi och effekter i Quickshell
 

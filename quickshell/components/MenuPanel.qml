@@ -29,6 +29,8 @@ PanelWindow {
     readonly property bool shown: Menus.current === name
     // 0 = stängd, 1 = öppen. Går över 1 en kort stund när den öppnas (fjädring).
     property real progress: 0
+    property double openedAt: 0
+    property bool regrab: false
 
     // Fönstret är större än panelen för att få plats med skuggan. Marginalerna
     // mot skärmen får inte bli negativa, så det som inte ryms i marginalen
@@ -58,6 +60,7 @@ PanelWindow {
     onShownChanged: {
         if (shown) {
             outAnim.stop();
+            openedAt = Date.now();
             visible = true;
             inAnim.start();
         } else {
@@ -83,8 +86,17 @@ PanelWindow {
 
     HyprlandFocusGrab {
         windows: [win]
-        active: win.shown && win.visible
-        onCleared: Menus.closedOutside(win.name)
+        active: win.shown && win.visible && !win.regrab
+        // Direkt efter öppningen kan greppet släppas av att den förra panelen
+        // stängs. Då tas det om, i stället för att den nya panelen stängs.
+        onCleared: {
+            if (Date.now() - win.openedAt < 250) {
+                win.regrab = true;
+                Qt.callLater(() => win.regrab = false);
+            } else {
+                Menus.closedOutside(win.name);
+            }
+        }
     }
 
     Item {
@@ -140,7 +152,7 @@ PanelWindow {
                 gradient: Gradient {
                     orientation: Gradient.Horizontal
                     GradientStop { position: 0.0; color: "transparent" }
-                    GradientStop { position: 0.5; color: Qt.alpha(Colors.accent, 0.55) }
+                    GradientStop { position: 0.5; color: Qt.alpha(Colors.accent2, 0.65) }
                     GradientStop { position: 1.0; color: "transparent" }
                 }
             }
