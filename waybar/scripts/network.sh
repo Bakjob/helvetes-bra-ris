@@ -48,7 +48,8 @@ update() {
 [ "${1:-}" = --watch ] || { status; exit; }
 
 parent=$PPID
-coproc MONITOR { exec nmcli monitor 2>/dev/null; }
+# pdeathsig: monitorn dör med skriptet även om waybar dödar det med SIGKILL.
+coproc MONITOR { exec setpriv --pdeathsig TERM nmcli monitor 2>/dev/null; }
 monitor=$MONITOR_PID
 trap 'kill "$monitor" 2>/dev/null' EXIT
 trap 'exit 0' TERM INT HUP PIPE
