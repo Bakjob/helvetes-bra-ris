@@ -13,5 +13,8 @@ ShellRoot {
 
     // En rad per panel:
     BatteryMenu {}
+    VolumeMenu {}
+    WifiMenu {}
+    EffectsMenu {}
     Demo {}       // fas 0, tas bort i fas 5
 }

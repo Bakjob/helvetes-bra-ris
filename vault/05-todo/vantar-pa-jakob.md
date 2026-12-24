@@ -12,9 +12,8 @@ punkten är klar, eller flytta den till [[../02-beslut/changelog]] med datum.
   GPU-mätaren. Procenten i baren fungerar utan det. Behövs igen efter att
   `intel-gpu-tools` uppdaterats.
 
-- **Säg vad du tycker om Quickshell-stilen** (2026-12-24). Quickshell körs nu.
-  `qs ipc call menus toggle demo` öppnar och stänger demo-panelen. Testa hover,
-  klick utanför och Esc. Alla kommande paneler får samma stil.
+- **Testa de nya panelerna med mus** (2026-12-24): klicka på batteri, volym och
+  wifi i baren. Prova gärna att ansluta till ett nytt wifi-nät.
 
 - **Testa fusklappen: Super+H** (2026-12-19). Den är redan aktiv. Kolla att
   bredden och texten ser bra ut. Claude har bara sett listan som text, inte i rofi.

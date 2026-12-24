@@ -2,6 +2,15 @@
 
 Nyast överst.
 
+## 2026-12-24 — Notiser och waybar i panelernas stil; volym, wifi och effekter i Quickshell
+
+- Jakob gillar Quickshell-stilen ("allt ser väldigt bra ut") och ville ha
+  notiserna i samma stil, se [[../01-appar/swaync]].
+- waybar: ikoner i brickor, billigare skript och mjukare musikstaplar, se
+  [[../01-appar/waybar]].
+- Volym-, wifi- och effektpanelen är granskade och inkopplade, se
+  [[../01-appar/quickshell]].
+
 ## 2026-12-24 — GPU-status i waybar fungerar igen; fyra Quickshell-paneler parallellt
 
 - `gpu.sh` visade "N/A" (`intel_gpu_top` saknade `CAP_PERFMON`). Räknar nu på

@@ -1,187 +1,186 @@
-/* Färgerna själva ligger i colors.css (genereras om av wallust vid
-   bakgrundsbyte, eller kopieras från wallust/anchor/ för ankarbilden) -
-   se vault/04-tema/dynamiskt-tema.md. Alpha-varianter byggs med GTK-funktionen alpha(). */
+/* Samma stil som Quickshell-panelerna (quickshell/components/Theme.qml och
+   MenuPanel.qml): mörkt glas, tunn guldglans upptill, rundade kort och ikoner
+   i små färgade brickor.
+   Färgerna ligger i colors.css (genereras om av wallust vid bakgrundsbyte,
+   eller kopieras från wallust/anchor/ för ankarbilden), se
+   vault/04-tema/dynamiskt-tema.md. Alpha-varianter byggs med alpha(). */
 @import url("colors.css");
 
 * {
-    /* IBM Plex Mono saknar Nerd Font-ikonglyfer (t.ex. 󰘚/󰍛/󰔏 nedan) — Pango
-       faller tillbaka till JetBrainsMono Nerd Font per-glyf automatiskt. */
+    /* IBM Plex Mono saknar Nerd Font-ikoner, Pango faller tillbaka till
+       JetBrainsMono Nerd Font per tecken. */
     font-family: "IBM Plex Mono", "JetBrainsMono Nerd Font", sans-serif;
     font-size: 13px;
-    transition: background 150ms ease-out, color 150ms ease-out;
-    /* Mörk skugga bakom all text - garanterar läsbarhet oavsett vad som
-       lyser igenom barens genomskinliga bakgrund (varierar per wallpaper,
-       se vault/04-tema/dynamiskt-tema.md), utan att lägga till en synlig
-       platta bakom texten. */
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+    border: none;
+    box-shadow: none;
+    /* Ingen transition här: då animeras varje textbyte i hela baren. */
 }
 
 window#waybar {
-    /* Svag diagonal gradient (bakgrund → kant-ton → bakgrund) istället för
-       en helt platt yta — mer "rice", fortfarande tydligt genomskinlig. */
-    background: linear-gradient(100deg,
-        alpha(@bg, 0.42) 0%,
-        alpha(@border-c, 0.32) 45%,
-        alpha(@bg, 0.42) 100%);
-    border: 1px solid alpha(@fg, 0.12);
-    border-radius: 18px;
-    padding: 0 8px;
-    /* Varm accent-underglöd + vanlig djupskugga */
-    box-shadow: 0 1px 0 alpha(@accent, 0.22), 0 4px 18px rgba(0, 0, 0, 0.28);
-}
-
-/* Kapsel-gruppering: varje zon (vänster/center/höger) får en egen rundad
-   bakgrund, som separerar modulgrupperna visuellt utan separator-glyfer. */
-.modules-left,
-.modules-center,
-.modules-right {
-    background: alpha(@fg, 0.045);
-    border-radius: 12px;
-    margin: 3px 4px;
-    padding: 0 4px;
-}
-
-/* Workspaces: punkt-stil (inga siffror). Aktiv = tydligt större/accent med egen
-   badge-bakgrund, inaktiva = accent2 (mer färg/kontrast än grått mot bg). */
-#workspaces button {
-    padding: 0 6px;
-    border-radius: 50%;
-    color: @accent2;
-    font-size: 13px;
-    opacity: 0.8;
-    min-width: 22px;
-    min-height: 22px;
-}
-
-#workspaces button:hover {
-    background: alpha(@accent, 0.16);
-    opacity: 1;
-}
-
-#workspaces button.active {
-    color: @accent;
-    background: alpha(@accent, 0.2);
-    opacity: 1;
-    font-size: 18px;
-}
-
-#workspaces button.persistent {
-    opacity: 0.55;
-}
-
-#clock,
-#cpu,
-#custom-gpu,
-#custom-network,
-#custom-systemstats,
-#pulseaudio,
-#battery,
-#custom-dotfiles,
-#mpris {
-    padding: 0 10px;
-    border-radius: 8px;
+    background-color: alpha(@bg, 0.66);
+    /* Guldglans längs överkanten + svag ljusning uppifrån, som i panelerna */
+    background-image:
+        linear-gradient(to right, transparent 25%, alpha(@accent, 0.60) 50%, transparent 75%),
+        linear-gradient(to bottom, alpha(@fg, 0.08), transparent 70%);
+    background-size: 100% 1px, 100% 100%;
+    background-repeat: no-repeat;
+    border: 1px solid alpha(@border-c, 0.85);
+    border-radius: 17px;
     color: @fg;
 }
 
-/* "Knappar": klickbara moduler får en egen chip (bakgrund+kant), inte bara
-   text på en rad — tydlig hover-lyft (ljusare + liten uppåtrörelse). */
-#cpu,
-#custom-gpu,
-#custom-network,
-#custom-systemstats,
-#pulseaudio,
-#battery,
-#custom-dotfiles {
-    margin: 2px 2px;
-    padding: 2px 10px;
-    border-radius: 10px;
-    background: alpha(@fg, 0.05);
-    border: 1px solid alpha(@border-c, 0.5);
-    transition: background 150ms ease-out, border-color 150ms ease-out, margin-top 150ms ease-out;
+.modules-left { margin-left: 6px; }
+.modules-right { margin-right: 4px; }
+
+/* ===== Arbetsytor: prickar, den aktiva är ett guldpiller ===== */
+
+#workspaces {
+    background: alpha(@fg, 0.06);
+    border-radius: 12px;
+    margin: 3px 4px;
+    padding: 0 5px;
 }
 
-#cpu:hover,
-#custom-gpu:hover,
-#custom-network:hover,
-#custom-systemstats:hover,
-#pulseaudio:hover,
-#battery:hover,
-#custom-dotfiles:hover {
-    background: alpha(@accent, 0.14);
-    border-color: alpha(@accent, 0.55);
-    margin-top: 2px;
+#workspaces button {
+    background: alpha(@fg, 0.38);
+    color: transparent;
+    border-radius: 999px;
+    min-width: 9px;
+    min-height: 9px;
+    margin: 8px 3px;
+    padding: 0;
+    transition: min-width 200ms ease-out, background-color 200ms ease-out;
 }
 
-#custom-dotfiles {
-    color: @accent;
+/* Texten i knappen är tom men tar ändå en rads höjd */
+#workspaces button label { font-size: 1px; margin: -6px 0; }
+
+#workspaces button.empty { background: alpha(@fg, 0.16); }
+#workspaces button:hover { background: alpha(@accent, 0.65); }
+
+#workspaces button.active {
+    background: linear-gradient(to right, @accent, shade(@accent, 1.18));
+    min-width: 26px;
 }
 
-#custom-systemstats {
-    color: @accent2;
-    background: alpha(@accent2, 0.14);
-    border-color: alpha(@accent2, 0.6);
+#workspaces button.urgent { background: @red; }
+
+/* ===== Musik ===== */
+
+#mpris {
+    color: @fg;
+    padding: 0 8px 0 10px;
 }
 
-#custom-systemstats:hover {
-    background: alpha(@accent2, 0.24);
-    border-color: @accent2;
-}
-
-#temperature.critical {
-    color: @red;
-}
-
-#battery.warning {
-    color: @accent;
-}
-
-#battery.critical {
-    color: @red;
-}
-
-#battery.charging {
-    color: @green;
-}
+#mpris.paused { color: @fg-dim; }
 
 #custom-cava {
     color: @accent;
-    padding: 0 10px;
-    font-size: 13px;
+    padding: 0 8px;
 }
 
-#mpris {
-    color: @accent2;
-}
-
-#mpris.paused {
-    color: @fg-dim;
-}
+/* ===== Klocka ===== */
 
 #clock {
-    font-weight: 600;
+    color: @fg;
     font-size: 15px;
+    font-weight: 700;
     padding: 0 16px;
+}
+
+/* ===== Kort till höger: ikon i bricka + siffra ===== */
+
+/* Grupperna (group/<namn>) får namnet som id, och cpu och battery heter
+   likadant som modulen inuti. Därför box#cpu (gruppen) och label#cpu. */
+box#cpu, box#gpu, box#volume, box#battery,
+#custom-network, #custom-dotfiles, #custom-systemstats {
+    background: alpha(@fg, 0.07);
+    border: 1px solid alpha(@fg, 0.06);
+    border-radius: 12px;
+    margin: 2px 2px;
+    transition: background-color 140ms ease-out, border-color 140ms ease-out;
+}
+
+box#cpu:hover, box#gpu:hover, box#volume:hover, box#battery:hover,
+#custom-network:hover, #custom-dotfiles:hover, #custom-systemstats:hover {
+    background: alpha(@accent, 0.18);
+    border-color: alpha(@accent, 0.50);
+}
+
+/* Siffran */
+label#cpu, #custom-gpu, label#pulseaudio, label#battery {
+    color: @fg;
+    font-weight: 600;
+    padding: 0 9px 0 7px;
+}
+
+/* Brickan */
+#custom-cpu-icon, #custom-gpu-icon,
+label#pulseaudio.icon, label#battery.icon {
+    font-size: 16px;
+    font-weight: 400;
+    border-radius: 10px;
+    margin: 1px 0 1px 1px;
+    padding: 0 6px;
+    color: @accent;
+    background: linear-gradient(135deg, alpha(@accent, 0.34), alpha(@accent, 0.12));
+}
+
+#custom-cpu-icon, #custom-gpu-icon {
+    color: @accent2;
+    background: linear-gradient(135deg, alpha(@accent2, 0.34), alpha(@accent2, 0.12));
+}
+
+label#pulseaudio.icon.muted {
+    color: @fg-dim;
+    background: alpha(@fg, 0.08);
+}
+
+label#battery.icon.charging {
+    color: @green;
+    background: linear-gradient(135deg, alpha(@green, 0.42), alpha(@green, 0.15));
+}
+
+label#battery.icon.critical:not(.charging) {
+    color: @fg;
+    background: @red;
+}
+
+label#battery.critical:not(.charging):not(.icon) { color: @red; }
+
+/* Kort med bara en ikon */
+#custom-network, #custom-dotfiles, #custom-systemstats {
+    font-size: 16px;
+    padding: 0 9px;
     color: @accent;
 }
 
-/* Tooltips (used across every module) */
+#custom-dotfiles { color: @accent2; }
+
+/* Wifi: guld när det är anslutet, grått annars */
+#custom-network.off, #custom-network.disconnected { color: @fg-dim; }
+
+/* Systemmenyn: fylld, som den aktiva brickan i panelerna */
+#custom-systemstats {
+    color: @bg;
+    background: linear-gradient(135deg, shade(@accent, 1.12), shade(@accent, 0.88));
+    border-color: transparent;
+}
+
+#custom-systemstats:hover {
+    color: @bg;
+    background: shade(@accent, 1.22);
+}
+
+/* ===== Tooltips ===== */
+
 tooltip {
-    background: alpha(@bg, 0.92);
-    border: 1px solid alpha(@border-c, 0.6);
-    border-radius: 10px;
+    background: alpha(@bg, 0.94);
+    border: 1px solid alpha(@border-c, 0.9);
+    border-radius: 14px;
 }
 
 tooltip label {
     color: @fg;
-    padding: 4px 6px;
-}
-
-/* Wifi-knappen: guld när VPN är på, dämpad när wifi är av/frånkopplat */
-#custom-network.vpn {
-    color: @accent;
-}
-
-#custom-network.off,
-#custom-network.disconnected {
-    color: @fg-dim;
+    padding: 5px 8px;
 }

@@ -30,7 +30,7 @@ idle() { printf '{"text": "%s"}\n' "$FLAT"; }
 
 start_cava() {
     pgrep -f "$CAVA_PATTERN" >/dev/null && return
-    # sed i stället för bash-loop per tecken: mycket mindre CPU vid 15 bilder/s.
+    # sed i stället för bash-loop per tecken: mycket mindre CPU vid 30 bilder/s.
     # awk: skicka bara när raden ändrats (tyst = inga omritningar i waybar).
     { cava -p ~/.config/cava/waybar.conf 2>/dev/null \
         | sed -u 's/;//g; y/01234567/▁▂▃▄▅▆▇█/; s/.*/{"text": "&"}/' \

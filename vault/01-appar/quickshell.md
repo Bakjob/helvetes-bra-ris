@@ -13,7 +13,7 @@ quickshell/
   colors.json        från wallust (gitignorerad)
   components/        Theme, Colors, Menus (singletons) och designkomponenterna
     qmldir           en rad per komponent
-  panels/            en fil per panel (BatteryMenu.qml, Demo.qml)
+  panels/            en fil per panel (Battery-, Volume-, Wifi-, EffectsMenu, Demo)
     qmldir           en rad per panel
 ```
 
@@ -218,3 +218,20 @@ headless, inte lägre som antogs: ljussvepet ritar om ytan varje bildruta.
 och Quickshell varnar för krascher tills paketet är ombyggt. Inget nytt
 `quickshell` fanns i `extra` 2026-12-24. Ingen krasch sedd. Tjänsten har
 `Restart=on-failure`. Kraschar den: kolla efter ett nytt paket först.
+
+## Panelerna volym, wifi och effekter (2026-12-24)
+
+- **Volym** (`volume`): händelsestyrt från PipeWire. Reglaget går till 150 %,
+  strecket markerar 100 % och siffran blir röd över det. Ett programs alla
+  strömmar visas som en rad, högst fem program.
+- **Wifi** (`wifi`, `WifiMenu` + `WifiRow`): nät och anslutning från
+  `Quickshell.Networking`, sökning bara medan panelen är öppen. Lösenordet går
+  över D-Bus och hamnar aldrig i ett kommando. (eww-skriptet lade det i
+  `nmcli`-argumenten, synligt i processlistan.) VPN läses med `nmcli`. Nya
+  802.1X-nät hänvisas till GNOME:s inställningar.
+- **Effekter** (`effects`): läser `~/.cache/hypr-effects` direkt, och klick köar
+  `effects.sh`. Bilderna ligger i `images/effect-previews/`. Från fas 5 behövs
+  inte `effects.sh sync`.
+
+Inte testat: riktiga musklick, en riktig wifi-anslutning med nytt lösenord,
+aktiv VPN och hörlurar/HDMI.

@@ -1,3 +1,7 @@
 # En panel per fil. Ny panel = ny rad här och en rad i ../shell.qml.
 BatteryMenu 1.0 BatteryMenu.qml
+VolumeMenu 1.0 VolumeMenu.qml
+WifiRow 1.0 WifiRow.qml
+WifiMenu 1.0 WifiMenu.qml
+EffectsMenu 1.0 EffectsMenu.qml
 Demo 1.0 Demo.qml

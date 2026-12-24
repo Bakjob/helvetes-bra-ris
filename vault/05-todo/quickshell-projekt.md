@@ -15,6 +15,9 @@ animationstider) så att alla paneler får samma känsla.
 
 ## Hur arbetet körs
 
+**Läge 2026-12-24:** batteri, volym, wifi och effekter är inkopplade.
+System och inställningar byggs. Från fas 2 körs panelerna parallellt.
+
 Varje fas körs i en egen Claude-session (Jakobs önskan). Huvudsessionen startar
 dem **en i taget**, eftersom faserna delar filer (`quickshell/shell.qml`,
 `waybar/config.jsonc`, `session-ctl.sh`) och bygger på varandra. Alla jobbar

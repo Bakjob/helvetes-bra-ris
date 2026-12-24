@@ -1,7 +1,7 @@
 {
     "layer": "top",
     "position": "top",
-    "height": 30,
+    "height": 34,
     "margin-top": 1,
     "margin-left": 2,
     "margin-right": 2,
@@ -18,21 +18,60 @@
 
     "modules-right": [
         "custom/dotfiles",
-        "cpu",
-        "custom/gpu",
+        "group/cpu",
+        "group/gpu",
         "custom/network",
-        "pulseaudio",
-        "battery",
+        "group/volume",
+        "group/battery",
         "custom/systemstats"
     ],
+
+    // Ikon och siffra är två moduler i en grupp, så att ikonen kan ligga i en
+    // egen färgad bricka (style.css). En vanlig modul har bara en textfärg.
+    "group/cpu": { "orientation": "inherit", "modules": ["custom/cpu-icon", "cpu"] },
+    "group/gpu": { "orientation": "inherit", "modules": ["custom/gpu-icon", "custom/gpu"] },
+    "group/volume": { "orientation": "inherit", "modules": ["pulseaudio#icon", "pulseaudio"] },
+    "group/battery": { "orientation": "inherit", "modules": ["battery#icon", "battery"] },
+
+    "custom/cpu-icon": {
+        "format": "󰘚",
+        "tooltip": false,
+        "on-click": "kitty --class btop-float -e btop"
+    },
+    "custom/gpu-icon": {
+        "format": "󰢮",
+        "tooltip": false,
+        "on-click": "kitty --class btop-float -e intel_gpu_top"
+    },
+    "pulseaudio#icon": {
+        "format": "{icon}",
+        "format-muted": "󰝟",
+        "format-icons": {
+            "headphone": "󰋋",
+            "headset": "󰋎",
+            "default": ["󰕿", "󰖀", "󰕾"]
+        },
+        "tooltip": false,
+        "on-click": "qs ipc call menus toggle volume",
+        "on-click-right": "pactl set-sink-mute @DEFAULT_SINK@ toggle"
+    },
+    "battery#icon": {
+        "format": "{icon}",
+        "format-icons": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+        "format-charging": "󰂄",
+        "format-full": "󰁹",
+        "tooltip": false,
+        "states": { "warning": 25, "critical": 10 },
+        "on-click": "qs ipc call menus toggle battery"
+    },
 
     "hyprland/workspaces": {
         "tooltip": true,
         "format": "{icon}",
         "format-icons": {
-            "default": "●",
-            "active": "●",
-            "empty": "●"
+            "default": "",
+            "active": "",
+            "empty": ""
         },
         "persistent-workspaces": {
             "*": 3
@@ -43,17 +82,19 @@
         "format": "{player_icon} {dynamic}",
         "format-paused": "{status_icon} {dynamic}",
         "player-icons": {
-            "default": "♪"
+            "default": "󰎈",
+            "spotify": "󰓇",
+            "firefox": "󰈹"
         },
         "status-icons": {
-            "paused": "⏸"
+            "paused": "󰏤"
         },
         "tooltip-format": "{player} — {dynamic}",
         "max-length": 30
     },
 
     "custom/dotfiles": {
-        "format": "⚙",
+        "format": "󰣇",
         "tooltip": true,
         "tooltip-format": "Öppna dotfiles",
         "on-click": "code --new-window ~/dotfiles"
@@ -66,7 +107,7 @@
     },
 
     "cpu": {
-        "format": "󰘚 {usage}%",
+        "format": "{usage}%",
         "interval": 6,
         "tooltip": true,
         "tooltip-format": "CPU-användning: {usage}%\nFrekvens: {avg_frequency} GHz\n\nKlicka för detaljerad vy",
@@ -77,21 +118,21 @@
         "exec": "~/.config/waybar/scripts/gpu.sh",
         "return-type": "json",
         "interval": 15,
-        "format": "󰢮 {}",
+        "format": "{}",
         "on-click": "kitty --class btop-float -e intel_gpu_top"
     },
 
     "custom/network": {
-        "exec": "~/.config/waybar/scripts/network.sh",
+        "exec": "~/.config/waybar/scripts/network.sh --watch",
         "return-type": "json",
-        "interval": 5,
-        "on-click": "eww open wifi-menu --toggle"
+        "restart-interval": 5,
+        "on-click": "qs ipc call menus toggle wifi"
     },
 
     "custom/systemstats": {
         "exec": "~/.config/waybar/scripts/systemstats-tooltip.sh",
         "return-type": "json",
-        "interval": 6,
+        "interval": 10,
         "on-click": "eww open system-menu --toggle"
     },
 
@@ -102,19 +143,17 @@
     },
 
     "pulseaudio": {
-        "format": "󰕾 {volume}%",
-        "format-muted": "󰝟 Tyst",
+        "format": "{volume}%",
+        "format-muted": "Av",
         "tooltip": true,
         "tooltip-format": "{desc}\nVolym: {volume}%",
-        "on-click": "eww open volume-menu --toggle",
+        "on-click": "qs ipc call menus toggle volume",
         "on-click-right": "pactl set-sink-mute @DEFAULT_SINK@ toggle"
     },
 
     "battery": {
-        "format": "{icon} {capacity}%",
-        "format-icons": ["󰁻", "󰁽", "󰁿", "󰂁", "󰁹"],
-        "format-charging": "󰂄 {capacity}%",
-        "format-full": "󰁹 Fulladdad",
+        "format": "{capacity}%",
+        "format-full": "Full",
         "tooltip": true,
         "tooltip-format": "Återstår: {time}\nKapacitet: {capacity}%",
         "states": {

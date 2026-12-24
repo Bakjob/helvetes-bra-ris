@@ -2,9 +2,32 @@
 
 Statusbar. Config: `waybar/config.jsonc` + `waybar/style.css`.
 
+## Utseende och ikoner (2026-12-24)
+
+Jakob tyckte att baren såg halvgammal ut och hackade, och ville ha ikoner som är
+billiga men snygga. Baren har nu samma stil som Quickshell-panelerna: mörkt
+glas, guldglans upptill och ikoner i färgade brickor (blått = datorn, guld =
+det man styr). Arbetsytorna är prickar, den aktiva ett guldpiller.
+
+- Ikon och siffra är två moduler i en grupp (`group/cpu` osv.), för en modul har
+  bara en textfärg. Allt är text och CSS, inget animeras av sig självt.
+- `transition` låg på `*` och animerade varje textbyte. Den finns nu bara på
+  korten och prickarna.
+- `network.sh --watch` körs hela tiden och väcks av `nmcli monitor`, så ikonen
+  byts direkt. Förut startades nmcli och python var 5:e sekund. Utan `--watch`
+  skriver skriptet läget en gång.
+- `systemstats-tooltip.sh` läser kärnans filer direkt: ~4 ms i stället för ~80 ms.
+  Nätverksraden är borttagen där, den finns i wifi-ikonens tooltip.
+- De gamla skripten drog ungefär 4 % av en kärna.
+- cava ritar 30 bilder/s i stället för 15: 1,8 % av en kärna i stället för 1,4 %,
+  bara medan musik spelas.
+- **Prova en ändring utan att röra baren:** starta en andra waybar med en kopia av
+  configen (`"exclusive": false`, `"position": "bottom"`, utan `custom/cava`,
+  eftersom det skriptet dödar andra kopior av sig självt).
+
 ## Moduler (custom, vänster→höger ordning i bar)
 
-- **`custom/dotfiles`** (⚙) — öppnar `~/dotfiles` i VS Code (`code --new-window ~/dotfiles`).
+- **`custom/dotfiles`** (Arch-loggan) — öppnar `~/dotfiles` i VS Code (`code --new-window ~/dotfiles`).
   Bytte namn från `custom/hyprland-config` och slutade peka på `rice.code-workspace`
   2026-09-14 — workspace-filen togs bort, onödigt lager när mappen kan öppnas direkt.
 - **`custom/gpu`** — kör `scripts/gpu.sh`, klick öppnar `intel_gpu_top` i ett flytande
@@ -13,8 +36,8 @@ Statusbar. Config: `waybar/config.jsonc` + `waybar/style.css`.
   startar `cava -p ~/.config/cava/waybar.conf` (se [[cava]]).
 - **`custom/power-profile`** — klick kör `scripts/power-profile-cycle.sh`.
 - Batteriet öppnar Quickshell-panelen (`qs ipc call menus toggle battery`, sedan
-  2026-12-24, se [[quickshell]]). Wifi och volym öppnar fortfarande eww-widgets
-  (`eww open wifi-menu/volume-menu --toggle`) tills deras faser är klara.
+  2026-12-24, se [[quickshell]]). Wifi och volym gör likadant
+  (`wifi`, `volume`). Systemmenyn är fortfarande eww tills dess panel är klar.
 - Flera moduler öppnar `btop` i ett flytande kitty-fönster (`--class btop-float`) för
   snabb systemvy.
 
@@ -46,7 +69,7 @@ Tidigare togs fyra prov över ~2 s (`intel_gpu_top -n 4`). Fram till 2026-10-09 
 ## Wifi-knappen `custom/network` (2026-10-09)
 
 `scripts/network.sh` visar signalstaplar och en sköld 󰦝 när VPN är på, och
-tooltipen visar SSID, signal och VPN-namn. Klick öppnar eww-`wifi-menu`. Den
+tooltipen visar SSID, signal och VPN-namn. Klick öppnade då eww-`wifi-menu`. Den
 ligger före `pulseaudio`, vilket matchar `.align-wifi` (margin-right 256px) i
 `eww.scss`. Förut gick wifi-listan bara att nå via "Nätverk"-raden i
 systemmenyn, och Jakob hittade den inte.
