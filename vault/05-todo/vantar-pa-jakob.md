@@ -14,7 +14,9 @@ punkten är klar, eller flytta den till [[../02-beslut/changelog]] med datum.
 
 - **Testa de nya panelerna med mus** (2026-12-24): klicka på batteri, volym,
   wifi och systemmenyn i baren. Prova gärna att ansluta till ett nytt wifi-nät.
-  Säg till när allt känns bra, så tas eww bort.
+
+- **Avinstallera eww-paketet (frivilligt)** (2026-12-24): `sudo pacman -Rns eww`.
+  Tar bort själva programmet. Inget använder det längre, och inget annat följer med.
 
 - **Testa fusklappen: Super+H** (2026-12-19). Den är redan aktiv. Kolla att
   bredden och texten ser bra ut. Claude har bara sett listan som text, inte i rofi.
@@ -32,7 +34,7 @@ punkten är klar, eller flytta den till [[../02-beslut/changelog]] med datum.
   `lua54` inräknat.
 
 - **Kolla sessionen efter nästa inloggning** (2026-12-19). Då startas waybar,
-  swaync, eww m.fl. för första gången som systemd-tjänster. Allt ska se ut som
+  swaync, quickshell m.fl. för första gången som systemd-tjänster. Allt ska se ut som
   vanligt. En kritisk notis "Sessionstart" betyder att någon tjänst inte kom upp
   och startades direkt i stället (`journalctl --user -b` visar varför).
 - **Installera Timeshift** (2026-12-19, Jakob sa ja). Tre steg, i ordning:
@@ -49,9 +51,7 @@ punkten är klar, eller flytta den till [[../02-beslut/changelog]] med datum.
 - **Testa Stör ej i systemmenyn** (2026-12-19): slå på Stör ej i swaync eller
   i inställningspanelen och öppna systemmenyn. Brickan ska visa samma läge.
 
-- **Titta på eww-menyerna** (2026-10-09). Färgerna kommer nu från det dynamiska
-  temat, wifi-listan och volymmenyn (val av ljudenhet) är omgjorda, och det
-  finns nya genvägar längst ner. Claude har inte sett resultatet (inga skärmdumpar av menyerna).
+
 - **Starta Bluetooth om du vill använda det** (2026-10-09):
   `sudo systemctl enable --now bluetooth`. Tjänsten är avstängd, så
   Bluetooth-brickan i inställningspanelen visar "Bluetooth (av)" och gör inget.

@@ -207,7 +207,7 @@ MenuPanel {
                 anchors.centerIn: parent
                 glyph: "󰁍"
                 size: 16
-                color: back.containsMouse ? Colors.accent : Colors.fgDim
+                color: back.containsMouse ? Colors.leaf : Colors.fgDim
             }
             MouseArea {
                 id: back

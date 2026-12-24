@@ -1,19 +1,20 @@
 #!/bin/bash
-# Ändrar volym och skickar nya värdet till wobs overlay-bar.
-WOB_SOCK="$XDG_RUNTIME_DIR/wob.sock"
-
+# Ändrar volym och visar stapeln längst ner (quickshell/panels/Osd.qml).
+# Kör inte Quickshell används wob i stället.
+SINK=@DEFAULT_AUDIO_SINK@
 case "$1" in
-    up)   wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%+ ;;
-    down) wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%- ;;
-    mute) pactl set-sink-mute @DEFAULT_SINK@ toggle ;;
+    up)   wpctl set-volume -l 1.5 $SINK 5%+ ;;
+    down) wpctl set-volume $SINK 5%- ;;
+    mute) wpctl set-mute $SINK toggle ;;
 esac
 
-muted=$(pactl get-sink-mute @DEFAULT_SINK@ 2>/dev/null | awk '{print $2}')
-vol_frac=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ 2>/dev/null | grep -oP '(?<=Volume: )[0-9.]+')
-vol=$(python3 -c "print(min(100, round(${vol_frac:-0} * 100)))" 2>/dev/null || echo 0)
+state=$(wpctl get-volume $SINK 2>/dev/null)   # "Volume: 0.55 [MUTED]"
+pct=$(awk '{printf "%.0f", $2 * 100}' <<< "$state")
+pct=${pct:-0}
+kind=volume
+[[ $state == *MUTED* ]] && kind=muted
 
-if [ "$muted" = "yes" ]; then
-    echo 0 > "$WOB_SOCK"
-else
-    echo "${vol:-0}" > "$WOB_SOCK"
-fi
+qs ipc call osd display "$kind" "$pct" >/dev/null 2>&1 && exit
+[ "$kind" = muted ] && pct=0
+[ "$pct" -gt 100 ] && pct=100
+echo "$pct" > "$XDG_RUNTIME_DIR/wob.sock"

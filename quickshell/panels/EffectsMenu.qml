@@ -132,7 +132,7 @@ MenuPanel {
                 anchors.verticalCenter: parent.verticalCenter
                 glyph: button.glyph
                 size: 14
-                color: buttonMouse.containsMouse ? Colors.accent : Colors.fgDim
+                color: buttonMouse.containsMouse ? Colors.leaf : Colors.fgDim
             }
             Label {
                 anchors.verticalCenter: parent.verticalCenter

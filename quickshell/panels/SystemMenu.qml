@@ -219,7 +219,7 @@ MenuPanel {
                 anchors.verticalCenter: parent.verticalCenter
                 glyph: meter.glyph
                 size: 16
-                color: bar.warn ? Colors.red : Colors.accent
+                color: bar.warn ? Colors.red : Colors.leaf
             }
             Label {
                 anchors.verticalCenter: parent.verticalCenter
@@ -268,7 +268,7 @@ MenuPanel {
                 width: parent.width
                 glyph: button.glyph
                 size: 20
-                color: button.armed ? Colors.fg : (button.guarded ? Colors.red : Colors.accent)
+                color: button.armed ? Colors.fg : (button.guarded ? Colors.red : Colors.leaf)
                 scale: area.containsMouse ? 1.12 : 1
                 Behavior on scale { NumberAnimation { duration: Theme.normal; easing.type: Easing.OutBack } }
             }

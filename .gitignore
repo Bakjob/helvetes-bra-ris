@@ -19,7 +19,6 @@
 /swaync/colors.css
 /hypr/colors.lua
 /rofi/colors.rasi
-/eww/colors.scss
 /quickshell/colors.json
 
 # Symlink som pekar på vilken bakgrundsbild som visas just nu (skapas/ändras

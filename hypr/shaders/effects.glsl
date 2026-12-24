@@ -3,7 +3,7 @@
 // hypr/scripts/effects.sh sätter ihop den riktiga shadern: lägger till
 // `#version 300 es` och en `#define FX_<NAMN>` per vald effekt överst, plus
 // FX_TIME om någon vald effekt är rörlig. Resultatet skrivs till ~/.cache och
-// laddas live med hyprctl. Alla effekter kan kombineras. Väljs i eww-galleriet
+// laddas live med hyprctl. Alla effekter kan kombineras. Väljs i galleriet
 // "Effekter" (inställningspanelen) eller med Super+Shift+W (regn).
 //
 // Stillastående effekter (ingen `uniform float time`) är i princip gratis:

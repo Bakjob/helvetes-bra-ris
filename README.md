@@ -11,7 +11,6 @@ det som ligger här är alltså exakt det som faktiskt används, inte en kopia.
 | `hypr/` | `~/.config/hypr` | Hyprland (lua-config) |
 | `kitty/` | `~/.config/kitty` | terminal |
 | `waybar/` | `~/.config/waybar` | statusbar |
-| `eww/` | `~/.config/eww` | widgets (ersätts av Quickshell) |
 | `quickshell/` | `~/.config/quickshell` | paneler i QML (Quickshell) |
 | `rofi/` | `~/.config/rofi` | app-launcher |
 | `swaync/` | `~/.config/swaync` | notiser |
@@ -24,7 +23,7 @@ det som ligger här är alltså exakt det som faktiskt används, inte en kopia.
 | `bashrc` | `~/.bashrc` | shell |
 | `spicetify/Themes/SvenskSkog/` | `~/.config/spicetify/Themes/SvenskSkog` | Spotify-tema (via spicetify-cli) |
 | `wallust/` | `~/.config/wallust` | dynamiskt tema per bakgrundsbild |
-| `systemd/user/*.{service,timer}` | enskilda filer i `~/.config/systemd/user/` | `wallpaper-cycle` (bakgrundsbyte varje heltimme), `eww`, `quickshell`, `ac-sound-watch`, `cliphist` |
+| `systemd/user/*.{service,timer}` | enskilda filer i `~/.config/systemd/user/` | `wallpaper-cycle` (bakgrundsbyte varje heltimme), `quickshell`, `ac-sound-watch`, `cliphist` |
 
 ## vault/
 

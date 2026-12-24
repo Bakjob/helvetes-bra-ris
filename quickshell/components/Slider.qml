@@ -35,7 +35,7 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         glyph: slider.glyph
         size: 18
-        color: iconMouse.containsMouse ? Colors.accent : Colors.fg
+        color: iconMouse.containsMouse ? Colors.leaf : Colors.fg
         scale: iconMouse.pressed ? 0.85 : 1
         Behavior on scale { NumberAnimation { duration: Theme.fast } }
 

@@ -7,7 +7,7 @@
 - **Terminal:** [[../01-appar/kitty|kitty]]
 - **Shell:** bash ([[../01-appar/bash|.bashrc]]) med [[../01-appar/starship|starship]]-prompt
 - **Statusbar:** [[../01-appar/waybar|waybar]]
-- **Widgets:** [[../01-appar/eww|eww]] (daemon, wifi/volym/batteri-menyer)
+- **Widgets:** [[../01-appar/quickshell|Quickshell]] (alla paneler och volym-/ljusstapeln)
 - **App-launcher:** [[../01-appar/rofi|rofi]]
 - **Notiser:** [[../01-appar/swaync|swaync]]
 - **Power-meny:** [[../01-appar/wlogout|wlogout]]

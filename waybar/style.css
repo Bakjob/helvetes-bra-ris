@@ -6,6 +6,10 @@
    vault/04-tema/dynamiskt-tema.md. Alpha-varianter byggs med alpha(). */
 @import url("colors.css");
 
+/* Ikonerna är alltid mörkt lövgröna, oavsett bakgrundsbild (Jakobs val
+   2026-12-24). Samma färg som Colors.leaf i Quickshell. */
+@define-color leaf #4f8c3f;
+
 * {
     /* IBM Plex Mono saknar Nerd Font-ikoner, Pango faller tillbaka till
        JetBrainsMono Nerd Font per tecken. */
@@ -122,13 +126,8 @@ label#pulseaudio.icon, label#battery.icon {
     border-radius: 10px;
     margin: 1px 0 1px 1px;
     padding: 0 6px;
-    color: @accent;
-    background: linear-gradient(135deg, alpha(@accent, 0.34), alpha(@accent, 0.12));
-}
-
-#custom-cpu-icon, #custom-gpu-icon {
-    color: @accent2;
-    background: linear-gradient(135deg, alpha(@accent2, 0.34), alpha(@accent2, 0.12));
+    color: @leaf;
+    background: linear-gradient(135deg, alpha(@leaf, 0.38), alpha(@leaf, 0.14));
 }
 
 label#pulseaudio.icon.muted {
@@ -152,24 +151,22 @@ label#battery.critical:not(.charging):not(.icon) { color: @red; }
 #custom-network, #custom-dotfiles, #custom-systemstats {
     font-size: 16px;
     padding: 0 9px;
-    color: @accent;
+    color: @leaf;
 }
 
-#custom-dotfiles { color: @accent2; }
-
-/* Wifi: guld när det är anslutet, grått annars */
+/* Wifi: grönt när det är anslutet, grått annars */
 #custom-network.off, #custom-network.disconnected { color: @fg-dim; }
 
 /* Systemmenyn: fylld, som den aktiva brickan i panelerna */
 #custom-systemstats {
     color: @bg;
-    background: linear-gradient(135deg, shade(@accent, 1.12), shade(@accent, 0.88));
+    background: linear-gradient(135deg, @leaf, shade(@leaf, 0.78));
     border-color: transparent;
 }
 
 #custom-systemstats:hover {
     color: @bg;
-    background: shade(@accent, 1.22);
+    background: shade(@leaf, 1.15);
 }
 
 /* ===== Tooltips ===== */

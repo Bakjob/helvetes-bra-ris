@@ -7,4 +7,4 @@ EffectsMenu 1.0 EffectsMenu.qml
 SystemDnd 1.0 SystemDnd.qml
 SystemMenu 1.0 SystemMenu.qml
 SettingsMenu 1.0 SettingsMenu.qml
-Demo 1.0 Demo.qml
+Osd 1.0 Osd.qml

@@ -13,7 +13,7 @@ egna färger, **utom** en vald ankarbild som alltid behåller den handgjorda
   [[../02-beslut/changelog]] — het ursprungligen `vårskog-1.jpg`, jag gissade
   fel årstid).
 - **Vilka appar som får dynamiska färger just nu:** waybar, kitty, rofi,
-  swaync, Hyprlands kantfärger, eww-menyerna (sedan 2026-10-09), Quickshell-panelerna
+  swaync, Hyprlands kantfärger, Quickshell-panelerna
   (sedan 2026-12-19, `quickshell/colors.json`). **Inte**
   (ännu): wlogout, hyprlock, btop, fastfetch, starship, cava, wob. Hyprlock
   hålls medvetet statiskt, Jakob vill inte riskera att låsskärmen går sönder.
@@ -47,7 +47,7 @@ körning.
 
 De sex "colors"-filerna (`waybar/colors.css`, `kitty/colors.conf`,
 `swaync/colors.css`, `hypr/colors.lua`, `rofi/colors.rasi`,
-`eww/colors.scss`) är **inte
+`quickshell/colors.json`) är **inte
 längre gitspårade** — de skrivs om av antingen wallust eller en `cp` från
 `wallust/anchor/` varje bildbyte, så `wallust/anchor/*` är den faktiska
 källan till sanning i git (`git rm --cached`, `.gitignore`).
@@ -84,7 +84,6 @@ Varje körning:
      dödades och startades båda om. Det stängde av Stör ej och tömde
      notishistoriken varje timme, och processerna hamnade i
      `wallpaper-cycle.service`s cgroup.
-   - `eww`: läser om `colors.scss` själv när filen ändras.
    - `quickshell`: bevakar `colors.json` (`FileView` med `watchChanges`) och
      tonar över till de nya färgerna, se [[../01-appar/quickshell]].
    - `rofi`: **ingenting**, läser sina filer vid varje ny körning.
@@ -171,3 +170,10 @@ med riktiga körningar mot `höst-utsikt-1.jpg`.
   loopen automatiskt (skriptet läser mappen på nytt varje körning) — men
   kom ihåg att **inte döpa om/ta bort filer medan hyprpaper redan kör** utan
   att starta om den efteråt, se [[../03-felsokning/hyprpaper-nytt-config-schema]].
+
+## Undantag: ikonerna är alltid lövgröna (2026-12-24)
+
+Jakob gillade inte att ikonfärgen följde bakgrundsbilden och ville ha mörkgrönt
+som löv. `#4f8c3f` står fast på två ställen: `leaf` i
+`quickshell/components/Colors.qml` och `@leaf` i `waybar/style.css`. Staplar, aktiva
+brickor och glansen följer fortfarande bakgrunden.

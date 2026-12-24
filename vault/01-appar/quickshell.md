@@ -249,3 +249,12 @@ aktiv VPN och hörlurar/HDMI.
 
 Mätt med alla paneler inkopplade: 0 % CPU stängd, ~1 % av en kärna med
 systemmenyn öppen, 164 MB RSS. Inte testat: strömknapparna på riktigt.
+
+## Volym- och ljusstapeln: `Osd.qml` (2026-12-24)
+
+`qs ipc call osd display volume|muted|brightness <procent>`, från `osd-volume.sh` och
+`osd-brightness.sh` (~70 ms per tryck). Röd över 100 %, grå när ljudet är av.
+Fönstret finns bara medan stapeln syns och släpper igenom klick. Funktionen kan inte
+heta `show`, det krockar med `qs ipc show`.
+
+Demo-panelen (fas 0) och eww togs bort samma dag.

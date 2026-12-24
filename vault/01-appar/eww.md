@@ -1,5 +1,8 @@
 # eww (ElKowars Wacky Widgets)
 
+> **Borttaget 2026-12-24**, ersatt av [[quickshell]]. Filerna finns i git-historiken
+> före den commiten. Anteckningen är kvar som historik.
+
 Widget-daemon, startas via `eww daemon` i [[hyprland|Hyprlands autostart]].
 
 - `eww.yuck` — widget-definitioner (wifi-menu, volume-menu, battery-menu m.fl., som

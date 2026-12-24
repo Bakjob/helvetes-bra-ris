@@ -6,7 +6,6 @@
 #   effects.sh toggle <id>   slå på/av en effekt
 #   effects.sh off           stäng av alla
 #   effects.sh apply         ladda om valda effekter (efter `hyprctl reload`)
-#   effects.sh sync          skriv aktuellt läge till eww-galleriets fx_*-variabler
 #
 # Effekter (id: beskrivning, s = stillastående/gratis, r = rörlig/~2 W):
 #   grade s, evening s, groundfog s, grain s, frost s, rain s,
@@ -30,17 +29,6 @@ has() { case " $(enabled) " in *" $1 "*) return 0 ;; *) return 1 ;; esac; }
 save() { echo "$*" | tr ' ' '\n' | grep -v '^$' | sort -u | tr '\n' ' ' | sed 's/ $//' > "$STATE"; }
 set_cfg() { hyprctl eval "hl.config({ $1 })" >/dev/null; }
 
-sync() {
-    local args=()
-    for id in $ALL; do
-        has "$id" && args+=("fx_$id=true") || args+=("fx_$id=false")
-    done
-    local animated=false any=false
-    for id in $ANIMATED; do has "$id" && animated=true; done
-    [ -n "$(enabled)" ] && any=true
-    eww update "${args[@]}" fx_animated="$animated" fx_any="$any" 2>/dev/null || true
-}
-
 apply() {
     local ids animated=false defines="" id
     ids=$(enabled)
@@ -51,7 +39,6 @@ apply() {
     if [ -z "$ids" ]; then
         set_cfg 'decoration = { screen_shader = "" }'
         set_cfg 'debug = { damage_tracking = 2 }'
-        sync
         return
     fi
 
@@ -89,7 +76,6 @@ apply() {
         set_cfg "decoration = { screen_shader = \"$out\" }"
         set_cfg 'debug = { damage_tracking = 2 }'
     fi
-    sync
 }
 
 case "${1:-}" in
@@ -109,6 +95,5 @@ case "${1:-}" in
         ;;
     off)   rm -f "$STATE"; apply ;;
     apply) apply ;;
-    sync)  sync; date +%s ;;
-    *)     sed -n '2,12p' "$0"; exit 1 ;;
+    *)     sed -n '2,11p' "$0"; exit 1 ;;
 esac

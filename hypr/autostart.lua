@@ -1,7 +1,7 @@
 hl.on("hyprland.start", function()
     -- Cursor-tema (beslutat i temaomdesignen): Adwaita, 24px
     hl.exec_cmd("hyprctl setcursor Adwaita 24")
-    -- hyprpaper, hypridle, hyprsunset, swaync, waybar, eww, wob och
+    -- hyprpaper, hypridle, hyprsunset, swaync, waybar, quickshell, wob och
     -- ac-sound-watch körs som systemd --user-tjänster sedan 2026-12-19, så
     -- de startas om om de kraschar. Skriptet faller tillbaka på att starta
     -- dem direkt om en tjänst inte kommer upp. Se vault/01-appar/hyprland.md.

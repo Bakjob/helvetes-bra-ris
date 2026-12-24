@@ -20,17 +20,17 @@ Item {
         width: 40; height: 40; radius: 13
         anchors.verticalCenter: parent.verticalCenter
         gradient: Gradient {
-            GradientStop { position: 0.0; color: Qt.alpha(Colors.accent, 0.30) }
-            GradientStop { position: 1.0; color: Qt.alpha(Colors.accent, 0.12) }
+            GradientStop { position: 0.0; color: Qt.alpha(Colors.leaf, 0.30) }
+            GradientStop { position: 1.0; color: Qt.alpha(Colors.leaf, 0.12) }
         }
         border.width: 1
-        border.color: Qt.alpha(Colors.accent, 0.35)
+        border.color: Qt.alpha(Colors.leaf, 0.35)
 
         Icon {
             anchors.centerIn: parent
             glyph: header.glyph
             size: 20
-            color: Colors.accent
+            color: Colors.leaf
         }
     }
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Renderar förhandsbilder till eww-galleriet "Effekter".
+"""Renderar förhandsbilder till effektgalleriet i Quickshell.
 
 Python/numpy-kopia av matten i hypr/shaders/effects.glsl - HÅLL I SYNK om
 konstanterna eller effekterna ändras där. Renderas mot ankarbakgrunden i full

@@ -102,7 +102,7 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             glyph: row.glyph
             size: 18
-            color: row.active || row.busy || row.open || mouse.containsMouse ? Colors.accent : Colors.fgDim
+            color: row.active || row.busy || row.open || mouse.containsMouse ? Colors.leaf : Colors.fgDim
         }
 
         Column {
@@ -161,7 +161,7 @@ Rectangle {
                 anchors.verticalCenter: parent.verticalCenter
                 glyph: row.busy ? "󰝲" : (row.active ? "󰄬" : (row.locked ? "󰌾" : ""))
                 size: 15
-                color: row.busy || row.active ? Colors.accent : Colors.fgDim
+                color: row.busy || row.active ? Colors.leaf : Colors.fgDim
 
                 // Snurran går bara medan raden syns.
                 RotationAnimation on rotation {
@@ -271,7 +271,7 @@ Rectangle {
                     anchors.verticalCenter: parent.verticalCenter
                     glyph: reveal.on ? "󰈉" : "󰈈"
                     size: 16
-                    color: reveal.containsMouse || reveal.on ? Colors.accent : Colors.fgDim
+                    color: reveal.containsMouse || reveal.on ? Colors.leaf : Colors.fgDim
 
                     MouseArea {
                         id: reveal

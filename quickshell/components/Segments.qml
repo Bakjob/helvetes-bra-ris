@@ -74,7 +74,7 @@ Rectangle {
                         width: parent.width
                         glyph: cell.option.glyph ?? ""
                         size: 18
-                        color: cell.active ? Colors.bg : Colors.accent
+                        color: cell.active ? Colors.bg : Colors.leaf
                         scale: mouse.containsMouse ? 1.12 : 1
                         Behavior on scale { NumberAnimation { duration: Theme.normal; easing.type: Easing.OutBack } }
                     }

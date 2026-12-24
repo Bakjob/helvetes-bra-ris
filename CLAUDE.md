@@ -6,9 +6,9 @@ ligger i den här mappen är exakt det som faktiskt körs — inte en kopia.
 
 ## Viktigt att veta innan du gör något här
 
-- **Detta är en körande session.** Hyprland, waybar, eww, swaync, kitty m.fl. körs live
+- **Detta är en körande session.** Hyprland, waybar, quickshell, swaync, kitty m.fl. körs live
   medan du jobbar. Redigera filer fritt, men kör **aldrig** `hyprctl reload`, starta om
-  waybar/eww/swaync, eller logga ut/starta om utan att uttryckligen fråga användaren
+  waybar/quickshell/swaync, eller logga ut/starta om utan att uttryckligen fråga användaren
   först — oavsett hur trivial ändringen känns.
 - Filerna nås via symlinkar (`~/.config/hypr` -> `~/dotfiles/hypr` osv). Det är
   transparent för programmen (XDG Base Directory-spec), men tänk på att en `mv`/`rm`
@@ -42,12 +42,11 @@ förstå vad han kör innan han kör det, inte bara klistra in blint.
 | `hypr/` | `~/.config/hypr` | Hyprland (lua-config, se vault) |
 | `kitty/` | `~/.config/kitty` | terminal |
 | `waybar/` | `~/.config/waybar` | statusbar |
-| `eww/` | `~/.config/eww` | widgets (ersätts av Quickshell, se [[vault/05-todo/quickshell-projekt]]) |
-| `quickshell/` | `~/.config/quickshell` | paneler i QML, se [[vault/01-appar/quickshell]] |
+| `quickshell/` | `~/.config/quickshell` | paneler och volym-/ljusstapeln i QML, se [[vault/01-appar/quickshell]] |
 | `rofi/` | `~/.config/rofi` | app-launcher |
 | `swaync/` | `~/.config/swaync` | notiser |
 | `wlogout/` | `~/.config/wlogout` | power-meny |
-| `wob/` | `~/.config/wob` | volym/ljusstyrka-OSD |
+| `wob/` | `~/.config/wob` | reserv för volym-/ljusstapeln om Quickshell inte kör |
 | `cava/` | `~/.config/cava` | ljudvisualisering (i waybar) |
 | `btop/` | `~/.config/btop` | systemmonitor |
 | `fastfetch/` | `~/.config/fastfetch` | systeminfo-fetch |
@@ -55,7 +54,7 @@ förstå vad han kör innan han kör det, inte bara klistra in blint.
 | `bashrc` | `~/.bashrc` | shell |
 | `spicetify/Themes/SvenskSkog/` | `~/.config/spicetify/Themes/SvenskSkog` | Spotify-tema (via spicetify-cli) |
 | `wallust/` | `~/.config/wallust` | Dynamiskt tema per bakgrund, se [[vault/04-tema/dynamiskt-tema]] |
-| `systemd/user/*.{service,timer}` | enskilda filer symlinkade till `~/.config/systemd/user/` (inte hela mappen — den har annat innehåll, t.ex. `ssh-agent.socket`) | `wallpaper-cycle`, `eww`, `quickshell`, `ac-sound-watch`, `cliphist` (resten av sessionens tjänster är paketens egna, se [[vault/01-appar/hyprland]]) |
+| `systemd/user/*.{service,timer}` | enskilda filer symlinkade till `~/.config/systemd/user/` (inte hela mappen — den har annat innehåll, t.ex. `ssh-agent.socket`) | `wallpaper-cycle`, `quickshell`, `ac-sound-watch`, `cliphist` (resten av sessionens tjänster är paketens egna, se [[vault/01-appar/hyprland]]) |
 
 ## Hyprland laddar om sig själv
 

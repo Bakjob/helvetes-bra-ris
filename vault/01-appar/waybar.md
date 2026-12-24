@@ -6,8 +6,8 @@ Statusbar. Config: `waybar/config.jsonc` + `waybar/style.css`.
 
 Jakob tyckte att baren såg halvgammal ut och hackade, och ville ha ikoner som är
 billiga men snygga. Baren har nu samma stil som Quickshell-panelerna: mörkt
-glas, guldglans upptill och ikoner i färgade brickor (blått = datorn, guld =
-det man styr). Arbetsytorna är prickar, den aktiva ett guldpiller.
+glas, guldglans upptill och ikoner i färgade brickor. Ikonerna är alltid mörkt
+lövgröna (`@leaf`, Jakobs val), resten följer bakgrunden. Arbetsytorna är prickar, den aktiva ett guldpiller.
 
 - Ikon och siffra är två moduler i en grupp (`group/cpu` osv.), för en modul har
   bara en textfärg. Allt är text och CSS, inget animeras av sig självt.
@@ -50,7 +50,7 @@ det man styr). Arbetsytorna är prickar, den aktiva ett guldpiller.
 
 ## Relaterat
 
-[[cava]], [[btop]], [[eww]]
+[[cava]], [[btop]], [[quickshell]]
 
 ## GPU-modulen
 

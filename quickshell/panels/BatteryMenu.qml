@@ -89,7 +89,7 @@ MenuPanel {
                 anchors.verticalCenter: parent.verticalCenter
                 glyph: stat.glyph
                 size: 20
-                color: Colors.accent
+                color: Colors.leaf
             }
             Column {
                 spacing: 1

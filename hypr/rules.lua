@@ -9,7 +9,7 @@ hl.window_rule({
 
 -- Rofi 2.x är en layer-yta, inte ett fönster, så en window_rule på
 -- class Rofi träffade aldrig. Genomskinligheten kommer från rofi-temat
--- (alfa i rofi/colors.rasi); här läggs bara blur bakom, som för waybar/eww.
+-- (alfa i rofi/colors.rasi); här läggs bara blur bakom, som för waybar.
 hl.layer_rule({
     match = { namespace = "^(rofi)$" },
     blur = true,
@@ -50,18 +50,13 @@ hl.layer_rule({
     blur = true,
 })
 
-hl.layer_rule({
-    match = { namespace = "^(eww-dropdown)$" },
-    blur = true,
-})
 
-
--- Quickshell-panelerna (quickshell/components/MenuPanel.qml). Ytan är
+-- Quickshell-panelerna (MenuPanel.qml) och volymstapeln (Osd.qml). Ytan är
 -- större än panelen för att få plats med skuggan, så blur bara där
 -- pixlarna är minst halvt täckta (panelen, inte skuggkanten). no_anim:
 -- panelerna har egna in- och utanimationer.
 hl.layer_rule({
-    match = { namespace = "^(quickshell-menu)$" },
+    match = { namespace = "^(quickshell-(menu|osd))$" },
     blur = true,
     ignore_alpha = 0.5,
     no_anim = true,

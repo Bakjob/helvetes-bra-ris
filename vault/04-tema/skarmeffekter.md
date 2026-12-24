@@ -44,7 +44,7 @@ konstant, damage tracking står kvar på 2 och det kostar i princip ingenting.
 
 `rain` och `rain_anim` utesluter varandra.
 
-## Galleriet (eww `effects-menu`)
+## Galleriet (Quickshell `effects` sedan 2026-12-24, avsnittet beskriver eww-versionen)
 
 Öppnas från Inställningar → brickan "Effekter". Varje kort har förhandsbild,
 namn, kostnad (Gratis eller ~2 W) och beskrivning. Klick slår på/av, och kortet

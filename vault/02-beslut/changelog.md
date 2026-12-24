@@ -2,6 +2,14 @@
 
 Nyast överst.
 
+## 2026-12-24 — eww borttaget; ny volym-/ljusstapel; lövgröna ikoner
+
+- Jakob bad om att ta bort eww direkt i stället för efter en provvecka. Tjänsten,
+  filerna, färgmallen, Hyprland-regeln och `effects.sh sync` är borta.
+- Stapeln för volym och ljusstyrka ritas i Quickshell, wob är reserv, se
+  [[../01-appar/quickshell]].
+- Ikonerna är alltid mörkt lövgröna, se [[../04-tema/dynamiskt-tema]].
+
 ## 2026-12-24 — Notiser och waybar i panelernas stil; volym, wifi och effekter i Quickshell
 
 - Jakob gillar Quickshell-stilen ("allt ser väldigt bra ut") och ville ha

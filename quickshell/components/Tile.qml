@@ -50,7 +50,7 @@ Rectangle {
             anchors.centerIn: parent
             glyph: tile.glyph
             size: 18
-            color: tile.checked ? Colors.bg : Colors.accent
+            color: tile.checked ? Colors.bg : Colors.leaf
         }
 
         SequentialAnimation {

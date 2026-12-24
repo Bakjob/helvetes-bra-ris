@@ -1,5 +1,7 @@
 # Projekt: byt eww mot Quickshell
 
+> ✅ **Klart 2026-12-24.** eww är borttaget, se [[../01-appar/quickshell]].
+
 Beslutat 2026-12-19: Jakob vill byta ut alla eww-paneler mot Quickshell och köra
 Quickshell som standard.
 

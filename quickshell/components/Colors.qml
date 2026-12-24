@@ -24,6 +24,10 @@ Singleton {
     property color border: "#404437"   // bara kanter
     property color hover: "#495034"    // hover-yta
 
+    // Ikonerna är alltid mörkt lövgröna, oavsett bakgrundsbild (Jakobs val
+    // 2026-12-24). Samma färg som @leaf i waybar/style.css.
+    readonly property color leaf: "#4f8c3f"
+
     Behavior on bg { ColorAnimation { duration: Theme.themeFade } }
     Behavior on surface { ColorAnimation { duration: Theme.themeFade } }
     Behavior on fg { ColorAnimation { duration: Theme.themeFade } }

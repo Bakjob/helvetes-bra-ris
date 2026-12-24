@@ -41,7 +41,7 @@ hl.bind(mod .. " + SHIFT + S", hl.dsp.exec_cmd("~/.config/hypr/scripts/screensho
 hl.bind(mod .. " + SHIFT + F", hl.dsp.exec_cmd("~/.config/hypr/scripts/screenshot.sh full"), { description = "Skärmdump av hela skärmen" })
 
 -- Regn på skärmen (en av skärmeffekterna, se vault/04-tema/skarmeffekter.md -
--- övriga effekter väljs i eww-galleriet Inställningar → Effekter). Slås på/av
+-- övriga effekter väljs i galleriet Inställningar → Effekter). Slås på/av
 -- live, rör ingen config. Stillastående regn (i princip gratis). Gillar du inte den: ta bara bort den här raden.
 -- Se vault/04-tema/regn-shader.md.
 hl.bind(mod .. " + SHIFT + W", hl.dsp.exec_cmd("~/.config/hypr/scripts/effects.sh toggle rain"), { description = "Regn på skärmen (stilla)" })

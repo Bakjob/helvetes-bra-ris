@@ -41,7 +41,7 @@ Rectangle {
         width: 20
         glyph: row.glyph
         size: 16
-        color: row.active || row.hovered ? Colors.accent : Colors.fgDim
+        color: row.active || row.hovered ? Colors.leaf : Colors.fgDim
     }
 
     Text {
