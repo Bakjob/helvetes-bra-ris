@@ -26,7 +26,7 @@ punkten är klar, eller flytta den till [[../02-beslut/changelog]] med datum.
 - **Minecraft-LAN: öppna brandväggen och bekräfta att det fungerar** (2026-12-19),
   se [[../03-felsokning/minecraft-lan-brandvagg]].
 
-- **Starta om datorn** (2026-12-19). Kärnan uppgraderades till 7.3.9, och den
+- **Starta om datorn** (2026-12-19). Kärnan är uppgraderad till 7.3.10, och den
   körande 7.3.6 saknar sina moduler på disk. Omstarten är också första
   inloggningen där sessionens program startas som systemd-tjänster, se punkten nedan.
 - **Ta bort föräldralösa paket (frivilligt)** (2026-12-19):
@@ -52,9 +52,6 @@ punkten är klar, eller flytta den till [[../02-beslut/changelog]] med datum.
   i inställningspanelen och öppna systemmenyn. Brickan ska visa samma läge.
 
 
-- **Starta Bluetooth om du vill använda det** (2026-10-09):
-  `sudo systemctl enable --now bluetooth`. Tjänsten är avstängd, så
-  Bluetooth-brickan i inställningspanelen visar "Bluetooth (av)" och gör inget.
 - **Titta på inställningspanelen:** systemmenyn → Inställningar. Inte sedd av
   Claude.
 - **Testa effektgalleriet** (2026-10-09): Inställningar → Effekter. Kolla att
