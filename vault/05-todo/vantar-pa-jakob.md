@@ -7,6 +7,10 @@ punkten är klar, eller flytta den till [[../02-beslut/changelog]] med datum.
 
 ## Aktivt öppna
 
+- **Beslut: lägga på Spotify-temat igen?** (2026-12-24) Spotify har uppdaterats och
+  tappat temat. `spicetify backup apply` sparar en ny kopia av Spotifys filer och
+  lägger på temat. Claude kan köra det på ett ja.
+
 - **Prova låsskärmen och strömmenyn** (2026-12-24): Super+Shift+E, välj Lås och
   lås upp igen. Claude har sett utseendet i en testinstans, men inte låst upp med lösenord.
 - **Kolla att skärmen släcks efter 15 min** (2026-12-24), efter omstarten.

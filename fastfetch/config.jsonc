@@ -3,14 +3,14 @@
     "logo": {
         "source": "endeavouros",
         "color": {
-            "1": "#d4a24a",
-            "2": "#8a9a5b"
+            "1": "#5f9e4d",
+            "2": "#a8835c"
         }
     },
     "display": {
         "separator": "  ",
         "color": {
-            "keys": "#d4a24a"
+            "keys": "#5f9e4d"
         }
     },
     "modules": [

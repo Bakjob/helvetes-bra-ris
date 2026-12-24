@@ -155,4 +155,4 @@ Nytt och roligt (alla i `extra` om inget annat står):
 
 - [x] Skärmsläckning och "Logga ut", strömmeny, låsskärm, rofi, prompt, btop och
       batteripanelens förbrukning. Se changelogen.
-- [ ] Bärnsten finns kvar i fastfetch, cava (fristående) och Spotify-temat.
+- [x] Bärnsten borta även i fastfetch, cava (fristående) och Spotify-temats färgfil.

@@ -11,6 +11,9 @@ Nyast överst.
   mossgrönt/bark i stället för bärnsten.
 - Ljussvepet i batteripanelen pausar mellan svepen: cirka 2 % av en kärna i
   stället för 5–7 % medan panelen är öppen och datorn laddar.
+- Även fastfetch, cava och Spotify-temat har lövgrönt, moss och bark. Spotify har
+  uppdaterats och kör originalutseendet, så temat syns först efter
+  `spicetify backup apply`. Kittys `color3` är kvar: det är terminalens gula färg.
 
 ## 2026-12-24 — eww borttaget; ny volym-/ljusstapel; lövgröna ikoner
 
