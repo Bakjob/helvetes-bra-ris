@@ -133,7 +133,7 @@
         "exec": "~/.config/waybar/scripts/systemstats-tooltip.sh",
         "return-type": "json",
         "interval": 10,
-        "on-click": "eww open system-menu --toggle"
+        "on-click": "qs ipc call menus toggle system"
     },
 
     "custom/cava": {

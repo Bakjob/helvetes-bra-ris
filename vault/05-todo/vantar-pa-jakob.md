@@ -12,8 +12,9 @@ punkten är klar, eller flytta den till [[../02-beslut/changelog]] med datum.
   GPU-mätaren. Procenten i baren fungerar utan det. Behövs igen efter att
   `intel-gpu-tools` uppdaterats.
 
-- **Testa de nya panelerna med mus** (2026-12-24): klicka på batteri, volym och
-  wifi i baren. Prova gärna att ansluta till ett nytt wifi-nät.
+- **Testa de nya panelerna med mus** (2026-12-24): klicka på batteri, volym,
+  wifi och systemmenyn i baren. Prova gärna att ansluta till ett nytt wifi-nät.
+  Säg till när allt känns bra, så tas eww bort.
 
 - **Testa fusklappen: Super+H** (2026-12-19). Den är redan aktiv. Kolla att
   bredden och texten ser bra ut. Claude har bara sett listan som text, inte i rofi.

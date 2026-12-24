@@ -37,7 +37,7 @@ det man styr). Arbetsytorna är prickar, den aktiva ett guldpiller.
 - **`custom/power-profile`** — klick kör `scripts/power-profile-cycle.sh`.
 - Batteriet öppnar Quickshell-panelen (`qs ipc call menus toggle battery`, sedan
   2026-12-24, se [[quickshell]]). Wifi och volym gör likadant
-  (`wifi`, `volume`). Systemmenyn är fortfarande eww tills dess panel är klar.
+  (`wifi`, `volume`), liksom systemmenyn (`system`).
 - Flera moduler öppnar `btop` i ett flytande kitty-fönster (`--class btop-float`) för
   snabb systemvy.
 

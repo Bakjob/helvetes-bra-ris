@@ -15,8 +15,9 @@ animationstider) så att alla paneler får samma känsla.
 
 ## Hur arbetet körs
 
-**Läge 2026-12-24:** batteri, volym, wifi och effekter är inkopplade.
-System och inställningar byggs. Från fas 2 körs panelerna parallellt.
+**Läge 2026-12-24:** alla paneler är inkopplade och waybar öppnar bara
+Quickshell. Fas 2-4 kördes parallellt. Kvar är fas 5 (ta bort eww och demo-panelen),
+när Jakob har använt panelerna och är nöjd.
 
 Varje fas körs i en egen Claude-session (Jakobs önskan). Huvudsessionen startar
 dem **en i taget**, eftersom faserna delar filer (`quickshell/shell.qml`,

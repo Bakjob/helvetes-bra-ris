@@ -16,5 +16,7 @@ ShellRoot {
     VolumeMenu {}
     WifiMenu {}
     EffectsMenu {}
+    SystemMenu {}
+    SettingsMenu {}
     Demo {}       // fas 0, tas bort i fas 5
 }

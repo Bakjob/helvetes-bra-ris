@@ -8,7 +8,8 @@ Nyast överst.
   notiserna i samma stil, se [[../01-appar/swaync]].
 - waybar: ikoner i brickor, billigare skript och mjukare musikstaplar, se
   [[../01-appar/waybar]].
-- Volym-, wifi- och effektpanelen är granskade och inkopplade, se
+- Alla Quickshell-paneler (volym, wifi, effekter, system, inställningar) är
+  granskade och inkopplade. Kvar är att ta bort eww, se
   [[../01-appar/quickshell]].
 
 ## 2026-12-24 — GPU-status i waybar fungerar igen; fyra Quickshell-paneler parallellt

@@ -13,7 +13,7 @@ quickshell/
   colors.json        från wallust (gitignorerad)
   components/        Theme, Colors, Menus (singletons) och designkomponenterna
     qmldir           en rad per komponent
-  panels/            en fil per panel (Battery-, Volume-, Wifi-, EffectsMenu, Demo)
+  panels/            en fil per panel (Battery-, Volume-, Wifi-, Effects-, System-, SettingsMenu, Demo)
     qmldir           en rad per panel
 ```
 
@@ -235,3 +235,17 @@ och Quickshell varnar för krascher tills paketet är ombyggt. Inget nytt
 
 Inte testat: riktiga musklick, en riktig wifi-anslutning med nytt lösenord,
 aktiv VPN och hörlurar/HDMI.
+
+## Systemmenyn och inställningarna (2026-12-24)
+
+- **System** (`system`): minne, GPU och temperatur läses var tredje sekund, bara
+  medan panelen syns. GPU = vaken tid ur kärnans vilotid (RC6). Frekvensen är en
+  ögonblicksbild, så "Vilar nu" kan stå under t.ex. 18 %. Panelen håller själv
+  GPU:n lite vaken. Omstart och avstängning kräver ett andra klick inom 4 s, och
+  ett dubbelklick räknas inte.
+- **Inställningar** (`settings`): öppnas från systemmenyn. Ljusstyrkan går aldrig
+  under 5 %. Nattljus och Håll vaken läses var femte sekund, resten är händelsestyrt.
+- `SystemDnd` delar Stör ej mellan panelerna via `swaync-client --subscribe`.
+
+Mätt med alla paneler inkopplade: 0 % CPU stängd, ~1 % av en kärna med
+systemmenyn öppen, 164 MB RSS. Inte testat: strömknapparna på riktigt.
