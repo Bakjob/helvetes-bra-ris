@@ -7,8 +7,6 @@ punkten är klar, eller flytta den till [[../02-beslut/changelog]] med datum.
 
 ## Aktivt öppna
 
-- **Beslut: rensa Rust-byggfiler i `~/Projekt/space-clash`** (2026-12-26). Tolv
-  `target/`-mappar tar cirka 90 GB. De går att bygga om. Rör dem inte medan ett bygge kör.
 - **Beslut: skydda sessionen mot minnesbrist** (2026-12-26), se
   [[../03-felsokning/oomd-dodade-sessionen]].
 - **Prova strömmenyn** (Super+Shift+E). Låsskärm och upplåsning fungerar enligt loggen.

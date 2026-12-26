@@ -156,3 +156,13 @@ Nytt och roligt (alla i `extra` om inget annat står):
 - [x] Skärmsläckning och "Logga ut", strömmeny, låsskärm, rofi, prompt, btop och
       batteripanelens förbrukning. Se changelogen.
 - [x] Bärnsten borta även i fastfetch, cava (fristående) och Spotify-temats färgfil.
+
+## Genomgång 2026-12-26 — förslag, inget beslutat
+
+- [ ] Starta program i egna grupper, se [[../03-felsokning/oomd-dodade-sessionen]].
+- [ ] Quickshell: mediepanel (omslag, låt, spola) från musiken i baren.
+- [ ] Quickshell: kalender när man klickar på klockan.
+- [ ] Quickshell: Bluetooth-panel med anslutna och parade enheter.
+- [ ] Quickshell: strömmenyn i samma stil, i stället för wlogout.
+- [ ] Space Clash: varje worktree får egen `target/` (tolv gav 90 GB på två dygn).
+      Delad byggmapp eller mindre debuginfo minskar det.
