@@ -2,6 +2,13 @@
 
 Nyast överst.
 
+## 2026-12-26 — Kontroll efter omstarten
+
+- Kärna 7.3.10 kör och alla sessionstjänster kom upp via systemd utan omstarter.
+- Skärmsläckningen körs efter 15 min, och låsning/upplåsning fungerar (hypridle-loggen).
+- Spotify-temat är borttaget: Jakob körde `spicetify restore`. Lägg inte på det igen oombedd.
+- Sessionen dödades 24/12 av minnesbrist, se [[../03-felsokning/oomd-dodade-sessionen]].
+
 ## 2026-12-24 — Strömmeny, låsskärm, rofi, prompt och btop i naturfärgerna; två trasiga kommandon
 
 - `hyprctl dispatch dpms off` och `hyprctl dispatch exit` slutade fungera med

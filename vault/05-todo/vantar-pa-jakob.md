@@ -7,12 +7,11 @@ punkten är klar, eller flytta den till [[../02-beslut/changelog]] med datum.
 
 ## Aktivt öppna
 
-- **Öppna Spotify och kolla temat** (2026-12-24). Temat är pålagt igen, men Claude
-  har inte sett det på bild. Ångra med `spicetify restore`.
-
-- **Prova låsskärmen och strömmenyn** (2026-12-24): Super+Shift+E, välj Lås och
-  lås upp igen. Claude har sett utseendet i en testinstans, men inte låst upp med lösenord.
-- **Kolla att skärmen släcks efter 15 min** (2026-12-24), efter omstarten.
+- **Beslut: rensa Rust-byggfiler i `~/Projekt/space-clash`** (2026-12-26). Tolv
+  `target/`-mappar tar cirka 90 GB. De går att bygga om. Rör dem inte medan ett bygge kör.
+- **Beslut: skydda sessionen mot minnesbrist** (2026-12-26), se
+  [[../03-felsokning/oomd-dodade-sessionen]].
+- **Prova strömmenyn** (Super+Shift+E). Låsskärm och upplåsning fungerar enligt loggen.
 
 - **Frivilligt: detaljvyn när du klickar på GPU:n** (2026-12-24).
   `sudo setcap cap_perfmon+ep /usr/bin/intel_gpu_top` ger programmet rätt att läsa
@@ -27,17 +26,10 @@ punkten är klar, eller flytta den till [[../02-beslut/changelog]] med datum.
 - **Minecraft-LAN: öppna brandväggen och bekräfta att det fungerar** (2026-12-19),
   se [[../03-felsokning/minecraft-lan-brandvagg]].
 
-- **Starta om datorn** (2026-12-19). Kärnan är uppgraderad till 7.3.10, och den
-  körande 7.3.6 saknar sina moduler på disk. Omstarten är också första
-  inloggningen där sessionens program startas som systemd-tjänster, se punkten nedan.
 - **Ta bort föräldralösa paket (frivilligt)** (2026-12-19):
   `sudo pacman -Rns granite7 hyprwayland-scanner lua54 rust`. Inget använder dem,
   `lua54` inräknat.
 
-- **Kolla sessionen efter nästa inloggning** (2026-12-19). Då startas waybar,
-  swaync, quickshell m.fl. för första gången som systemd-tjänster. Allt ska se ut som
-  vanligt. En kritisk notis "Sessionstart" betyder att någon tjänst inte kom upp
-  och startades direkt i stället (`journalctl --user -b` visar varför).
 - **Installera Timeshift** (2026-12-19, Jakob sa ja). Tre steg, i ordning:
   1. `sudo pacman -S timeshift` (officiella `extra`, drar in `cronie`).
   2. `yay -S timeshift-autosnap` (AUR). PKGBUILD är granskad av Claude: den
