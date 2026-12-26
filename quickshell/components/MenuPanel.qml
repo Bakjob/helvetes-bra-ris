@@ -9,6 +9,7 @@ import Quickshell.Hyprland
 //   MenuPanel {
 //       name: "battery"          // qs ipc call menus toggle battery
 //       rightOffset: 96          // avstånd från skärmens högerkant (under ikonen)
+//       // eller side: "left" + leftOffset, eller side: "center"
 //       Header { ... }
 //       Card { ... }
 //   }
@@ -22,7 +23,9 @@ PanelWindow {
     id: win
 
     required property string name
+    property string side: "right"   // "right", "left" eller "center"
     property int rightOffset: 16
+    property int leftOffset: 16
     property int contentWidth: Theme.panelWidth
     default property alias content: column.data
 
@@ -36,16 +39,18 @@ PanelWindow {
     // mot skärmen får inte bli negativa, så det som inte ryms i marginalen
     // läggs som luft inne i fönstret.
     readonly property int marginTop: Math.max(0, Theme.barGap - Theme.shadowPad)
-    readonly property int marginRight: Math.max(0, rightOffset - Theme.shadowPad)
+    readonly property int sideOffset: side === "left" ? leftOffset : rightOffset
+    readonly property int marginSide: side === "center" ? 0 : Math.max(0, sideOffset - Theme.shadowPad)
     readonly property int padTop: Theme.barGap - marginTop
-    readonly property int padRight: rightOffset - marginRight
+    readonly property int padSide: side === "center" ? Theme.shadowPad : sideOffset - marginSide
 
     visible: false
     color: "transparent"
-    anchors { top: true; right: true }
-    margins { top: marginTop; right: marginRight }
+    // Utan sidoankare centrerar Hyprland fönstret.
+    anchors { top: true; right: win.side === "right"; left: win.side === "left" }
+    margins { top: marginTop; right: marginSide; left: marginSide }
     exclusionMode: ExclusionMode.Ignore
-    implicitWidth: Theme.shadowPad + contentWidth + padRight
+    implicitWidth: Theme.shadowPad + contentWidth + padSide
     implicitHeight: padTop + frame.height + Theme.shadowPad
 
     WlrLayershell.namespace: "quickshell-menu"
@@ -101,7 +106,7 @@ PanelWindow {
 
     Item {
         id: frame
-        x: Theme.shadowPad
+        x: win.side === "left" ? win.padSide : Theme.shadowPad
         y: win.padTop
         width: win.contentWidth
         height: column.implicitHeight + 2 * Theme.lg
@@ -111,7 +116,7 @@ PanelWindow {
 
         opacity: Math.min(1, win.progress)
         scale: 0.94 + 0.06 * win.progress
-        transformOrigin: Item.TopRight
+        transformOrigin: win.side === "left" ? Item.TopLeft : (win.side === "center" ? Item.Top : Item.TopRight)
         transform: Translate { y: -14 * (1 - win.progress) }
 
         RectangularShadow {

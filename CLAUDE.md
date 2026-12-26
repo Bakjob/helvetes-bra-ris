@@ -45,7 +45,7 @@ förstå vad han kör innan han kör det, inte bara klistra in blint.
 | `quickshell/` | `~/.config/quickshell` | paneler och volym-/ljusstapeln i QML, se [[vault/01-appar/quickshell]] |
 | `rofi/` | `~/.config/rofi` | app-launcher |
 | `swaync/` | `~/.config/swaync` | notiser |
-| `wlogout/` | `~/.config/wlogout` | power-meny |
+| `wlogout/` | `~/.config/wlogout` | reserv för strömmenyn om Quickshell inte kör |
 | `wob/` | `~/.config/wob` | reserv för volym-/ljusstapeln om Quickshell inte kör |
 | `cava/` | `~/.config/cava` | ljudvisualisering (i waybar) |
 | `btop/` | `~/.config/btop` | systemmonitor |

@@ -80,13 +80,6 @@ MenuPanel {
         const connected = bt.devices.values.filter(d => d.connected);
         return connected.length === 0 ? "På" : (connected.length === 1 ? connected[0].name : connected.length + " enheter");
     }
-    function toggleBluetooth(): void {
-        if (bt)
-            bt.enabled = !bt.enabled;
-        else
-            Quickshell.execDetached(["notify-send", "Bluetooth är inte igång",
-                "Tjänsten bluetooth.service körs inte. Starta den med: sudo systemctl enable --now bluetooth"]);
-    }
 
     // --- Effekter ---
     property int effectCount: 0
@@ -275,7 +268,8 @@ MenuPanel {
                 title: "Bluetooth"
                 subtitle: menu.btText
                 checked: menu.bt !== null && menu.bt.enabled
-                onToggled: menu.toggleBluetooth()
+                // Av/på och enheterna finns i panelen.
+                onToggled: Menus.open("bluetooth")
             }
             Tile {
                 width: parent.cell

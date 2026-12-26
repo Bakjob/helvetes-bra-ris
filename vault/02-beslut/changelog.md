@@ -2,6 +2,10 @@
 
 Nyast överst.
 
+## 2026-12-26 — Fyra nya Quickshell-paneler
+
+- Media, kalender, Bluetooth och strömmeny, se [[../01-appar/quickshell]]. wlogout är kvar som reserv.
+
 ## 2026-12-26 — Kontroll efter omstarten
 
 - Kärna 7.3.10 kör och alla sessionstjänster kom upp via systemd utan omstarter.

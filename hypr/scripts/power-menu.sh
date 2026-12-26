@@ -1,5 +1,11 @@
 #!/usr/bin/env bash
-# Strömmenyn (wlogout): fem kort på rad mitt på skärmen. wlogout fyller annars
+# Strömmenyn. Quickshell ritar den (quickshell/panels/PowerMenu.qml). Kör inte
+# Quickshell används wlogout i stället, så att menyn alltid går att öppna.
+if [ $# -eq 0 ] && timeout 2 qs ipc call menus toggle power 2>/dev/null; then
+    exit 0
+fi
+
+# Reserven (wlogout): fem kort på rad mitt på skärmen. wlogout fyller annars
 # hela skärmen, så marginalerna räknas ut från den aktiva skärmens storlek.
 # Används av Super+Shift+E och strömknappen (power-button.sh).
 #   power-menu.sh [layoutfil]

@@ -9,7 +9,9 @@ punkten är klar, eller flytta den till [[../02-beslut/changelog]] med datum.
 
 - **Beslut: skydda sessionen mot minnesbrist** (2026-12-26), se
   [[../03-felsokning/oomd-dodade-sessionen]].
-- **Prova strömmenyn** (Super+Shift+E). Låsskärm och upplåsning fungerar enligt loggen.
+- **Prova den nya strömmenyn** (2026-12-26): Super+Shift+E.
+- **Ladda om waybar** (2026-12-26), så att klick på låten och klockan fungerar.
+- **Para ihop en Bluetooth-enhet** (2026-12-26) från den nya panelen.
 
 - **Frivilligt: detaljvyn när du klickar på GPU:n** (2026-12-24).
   `sudo setcap cap_perfmon+ep /usr/bin/intel_gpu_top` ger programmet rätt att läsa

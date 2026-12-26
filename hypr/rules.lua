@@ -56,7 +56,7 @@ hl.layer_rule({
 -- pixlarna är minst halvt täckta (panelen, inte skuggkanten). no_anim:
 -- panelerna har egna in- och utanimationer.
 hl.layer_rule({
-    match = { namespace = "^(quickshell-(menu|osd))$" },
+    match = { namespace = "^(quickshell-(menu|osd|power))$" },
     blur = true,
     ignore_alpha = 0.5,
     no_anim = true,

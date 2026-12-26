@@ -7,4 +7,8 @@ EffectsMenu 1.0 EffectsMenu.qml
 SystemDnd 1.0 SystemDnd.qml
 SystemMenu 1.0 SystemMenu.qml
 SettingsMenu 1.0 SettingsMenu.qml
+MediaMenu 1.0 MediaMenu.qml
+CalendarMenu 1.0 CalendarMenu.qml
+BluetoothMenu 1.0 BluetoothMenu.qml
+PowerMenu 1.0 PowerMenu.qml
 Osd 1.0 Osd.qml

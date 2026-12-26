@@ -90,7 +90,9 @@
             "paused": "󰏤"
         },
         "tooltip-format": "{player} — {dynamic}",
-        "max-length": 30
+        "max-length": 30,
+        "on-click": "qs ipc call menus toggle media",
+        "on-click-right": "playerctl play-pause"
     },
 
     "custom/dotfiles": {
@@ -103,7 +105,8 @@
     "clock": {
         "format": "{:%H:%M}",
         "tooltip": true,
-        "tooltip-format": "{:%A %d %B %Y}\n\n{calendar}"
+        "tooltip-format": "{:%A %d %B %Y}",
+        "on-click": "qs ipc call menus toggle calendar"
     },
 
     "cpu": {

@@ -18,6 +18,11 @@ ShellRoot {
     EffectsMenu {}
     SystemMenu {}
     SettingsMenu {}
+    MediaMenu {}
+    CalendarMenu {}
+    BluetoothMenu {}
+
+    PowerMenu {}    // helskärm: lås, logga ut, vila, starta om, stäng av
 
     Osd {}      // stapeln för volym- och ljustangenterna
 }

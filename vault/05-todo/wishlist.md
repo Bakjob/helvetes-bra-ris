@@ -160,9 +160,9 @@ Nytt och roligt (alla i `extra` om inget annat står):
 ## Genomgång 2026-12-26 — förslag, inget beslutat
 
 - [ ] Starta program i egna grupper, se [[../03-felsokning/oomd-dodade-sessionen]].
-- [ ] Quickshell: mediepanel (omslag, låt, spola) från musiken i baren.
-- [ ] Quickshell: kalender när man klickar på klockan.
-- [ ] Quickshell: Bluetooth-panel med anslutna och parade enheter.
-- [ ] Quickshell: strömmenyn i samma stil, i stället för wlogout.
+- [x] (klart 2026-12-26) Quickshell: mediepanel (omslag, låt, spola) från musiken i baren.
+- [x] (klart 2026-12-26) Quickshell: kalender när man klickar på klockan.
+- [x] (klart 2026-12-26) Quickshell: Bluetooth-panel med anslutna och parade enheter.
+- [x] (klart 2026-12-26) Quickshell: strömmenyn i samma stil, i stället för wlogout.
 - [ ] Space Clash: varje worktree får egen `target/` (tolv gav 90 GB på två dygn).
       Delad byggmapp eller mindre debuginfo minskar det.

@@ -15,3 +15,5 @@ Fem kort på rad i panelernas stil. Bakgrundsfärgerna importeras från
 `waybar/colors.css` och följer därför bakgrundsbilden. `hypr/scripts/power-menu.sh`
 räknar ut marginalerna och används av både Super+Shift+E och strömknappen.
 Knapparna har id (`#lock`), inte klass, i CSS:en. Omstart och avstängning är röda.
+
+Sedan 2026-12-26 är wlogout bara **reserv**: strömmenyn ritas av Quickshell, se [[quickshell]].

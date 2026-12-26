@@ -393,6 +393,13 @@ MenuPanel {
                 onClicked: Menus.open("volume")
             }
             IconRow {
+                glyph: "󰂯"
+                text: "Bluetooth"
+                value: "󰅂"
+                interactive: true
+                onClicked: Menus.open("bluetooth")
+            }
+            IconRow {
                 glyph: "󰓃"
                 text: "Ljudinställningar"
                 value: "󰏌"

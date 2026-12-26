@@ -12,4 +12,5 @@ ProgressBar 1.0 ProgressBar.qml
 Header 1.0 Header.qml
 IconRow 1.0 IconRow.qml
 Icon 1.0 Icon.qml
+RoundButton 1.0 RoundButton.qml
 Segments 1.0 Segments.qml

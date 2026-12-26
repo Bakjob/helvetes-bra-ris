@@ -262,3 +262,23 @@ Demo-panelen (fas 0) och eww togs bort samma dag.
 **Byte mellan paneler:** vid ett av 30 snabba byten stängdes den nya panelen. Troligen
 släpptes fokusgreppet när den gamla stängdes, eller så var det ett klick. `MenuPanel`
 tar nu om greppet om det släpps inom 250 ms efter öppning (30 av 30 lyckades efteråt).
+
+## Media, kalender, Bluetooth och strömmeny (2026-12-26)
+
+- **Media** (`media`, klick på låten i waybar, högerklick = spela/pausa): omslag, spolning,
+  blanda/upprepa och val av spelare, från MPRIS. `playerctld` filtreras bort (den speglar
+  bara de andra). Tiden läses varje sekund, bara medan panelen syns.
+- **Kalender** (`calendar`, klick på klockan): ISO-veckor och svenska röda dagar, uträknade
+  lokalt. Kontrollerat mot Python för 2020–2040.
+- **Bluetooth** (`bluetooth`, från systemmenyn och inställningarna): anslut, koppla från,
+  glöm (två klick) och sök. Sökningen stoppas efter 30 s eller när panelen stängs.
+  Enheter som kräver en kod paras via "Fler inställningar" (GNOME).
+- **Strömmeny** (`power`, helskärm): `hypr/scripts/power-menu.sh` öppnar den och faller
+  tillbaka på wlogout om Quickshell inte svarar. Logga ut, starta om och stäng av kräver
+  ett andra tryck inom 4 s. En stillastående mus väljer inget kort.
+- `MenuPanel` har `side: "right" | "left" | "center"`. Ny komponent: `RoundButton`.
+- CPU med panelen öppen: media ~2 % av en kärna, övriga 0 %.
+
+Provat i en gömd Hyprland-instans med låtsasspelare och ofarliga strömkommandon. `qs ipc`
+hittar bara instansen på samma `WAYLAND_DISPLAY`. Inte testat: att para en riktig
+Bluetooth-enhet och de riktiga strömkommandona från den nya menyn.
